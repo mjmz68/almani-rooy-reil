@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>آلمانی روی ریل</title>
+<script>
+try{
+  var savedTheme = JSON.parse(localStorage.getItem("almny-rwy-ryl-progress-v1") || "{}").theme;
+  if(savedTheme === "dark" || savedTheme === "light"){
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9eff4; --surface:#ffffff; --surface2:#f2f6f9; --ink:#122b3a; --muted:#5a7182;
+  --line:#d3dee7; --navy:#0e2c40; --navy2:#16425e; --amber:#f2a007; --amber-ink:#7a5200;
+  --teal:#0e7c86; --red:#d64541; --green:#1d8a56; --green-bg:#e2f4ea; --red-bg:#fdecea;
+  --chip:#e3edf4; --shadow:0 10px 30px rgba(14,44,64,.12); --radius:18px;
+  --ico-stroke:#16425e; --tab-sel-bg:#16425e; --tab-sel-ink:#ffffff;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a1a26; --surface:#12293a; --surface2:#0f2333; --ink:#e8f1f7; --muted:#9db4c4;
+  --line:#24445c; --navy:#081521; --navy2:#123349; --amber:#f7b733; --amber-ink:#ffd27a;
+  --teal:#2bb3bf; --red:#ff7a72; --green:#4cc38a; --green-bg:#123528; --red-bg:#3d1d1b;
+  --chip:#1a3a52; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --ico-stroke:#f7b733; --tab-sel-bg:#f7b733; --tab-sel-ink:#231600;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a1a26; --surface:#12293a; --surface2:#0f2333; --ink:#e8f1f7; --muted:#9db4c4;
+    --line:#24445c; --navy:#081521; --navy2:#123349; --amber:#f7b733; --amber-ink:#ffd27a;
+    --teal:#2bb3bf; --red:#ff7a72; --green:#4cc38a; --green-bg:#123528; --red-bg:#3d1d1b;
+    --chip:#1a3a52; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --ico-stroke:#f7b733; --tab-sel-bg:#f7b733; --tab-sel-ink:#231600;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;line-height:1.8;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px)}
+button{font:inherit;cursor:pointer;min-height:40px}
+.de{direction:ltr;unicode-bidi:isolate;text-align:left;font-weight:700;letter-spacing:.1px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 48px}
+
+/* ---------- app controls: theme ---------- */
+.app-controls{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);
+  box-shadow:0 2px 10px rgba(14,44,64,.06)}
+.app-controls-inner{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;
+  gap:8px 14px;align-items:center;justify-content:space-between}
+.ctl-group{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;min-width:0}
+.pill-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);
+  background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 15px;
+  font-weight:800;font-size:.94rem;line-height:1.5;white-space:nowrap}
+.pill-btn svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.pill-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#ffffff}
+.pill-btn:active{transform:scale(.97)}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 78%);color:#eef6fb;border-radius:0 0 28px 28px;
+  padding:26px 0 0;overflow:hidden;position:relative}
+.hero .wrap{padding-bottom:0}
+.hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{background:var(--amber);color:#231600;font-weight:800;font-size:.82rem;padding:3px 12px;border-radius:999px}
+.hero-level{color:#bcd6e6;font-size:.9rem;font-weight:500}
+.hero h1{margin:10px 0 4px;font-size:clamp(1.9rem,6vw,2.9rem);font-weight:900;line-height:1.35}
+.hero h1 .rail{color:var(--amber)}
+.hero p.lead{margin:0;color:#cfe2ee;max-width:34rem;font-size:1.02rem}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.btn{border:0;border-radius:14px;padding:10px 20px;font-weight:800;font-size:1rem;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-amber{background:var(--amber);color:#231600}
+.btn-ghost{background:rgba(255,255,255,.1);color:#eef6fb;border:1px solid rgba(255,255,255,.35)}
+.train-scene{display:block;width:100%;height:auto;margin-top:10px}
+.train-move{animation:roll 9s ease-in-out infinite alternate}
+@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-46px)}}
+@media (prefers-reduced-motion:reduce){.train-move{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- progress ---------- */
+.progress-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px 18px;margin:-6px 0 22px;position:relative;z-index:2}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.progress-head strong{font-size:1.05rem}
+.progress-head span{color:var(--muted);font-size:.9rem}
+.bar{height:12px;background:var(--chip);border-radius:999px;overflow:hidden;margin:10px 0 8px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:999px;transition:width .5s}
+.progress-stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.progress-stats b{color:var(--ink)}
+.progress-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.saved-note{color:var(--muted);font-size:.85rem}
+.reset-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);
+  border-radius:999px;padding:4px 14px;font-weight:700;font-size:.85rem;min-height:36px}
+.reset-btn.armed{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+
+/* ---------- lesson path ---------- */
+h2.section{font-size:1.35rem;font-weight:900;margin:26px 0 4px}
+p.section-sub{color:var(--muted);margin:0 0 16px}
+.path{position:relative;margin:0;padding:0;list-style:none}
+.path::before{content:"";position:absolute;top:14px;bottom:14px;right:27px;width:4px;border-radius:4px;
+  background:repeating-linear-gradient(to bottom,var(--muted) 0 10px,transparent 10px 22px);opacity:.55}
+.station{position:relative;padding-right:70px;margin-bottom:14px}
+.station-dot{position:absolute;right:14px;top:20px;width:30px;height:30px;border-radius:50%;background:var(--surface);
+  border:4px solid var(--teal);display:grid;place-items:center;font-weight:900;font-size:.85rem;z-index:1;color:var(--ink)}
+.station.done .station-dot{background:var(--green);border-color:var(--green);color:#fff}
+.lesson-card{width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;display:flex;gap:14px;align-items:center;color:var(--ink);box-shadow:0 3px 12px rgba(14,44,64,.06)}
+.lesson-card:hover{border-color:var(--teal)}
+.lesson-ico{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:var(--chip);display:grid;place-items:center}
+.lesson-ico svg{width:30px;height:30px;stroke:var(--ico-stroke);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lesson-meta{flex:1;min-width:0}
+.lesson-meta h3{margin:0;font-size:1.12rem;font-weight:800;line-height:1.6}
+.lesson-meta .de-sub{color:var(--muted);font-size:.92rem}
+.lesson-meta .mini{color:var(--teal);font-size:.88rem;font-weight:700}
+.lesson-arrow{flex:0 0 auto;color:var(--muted);font-size:1.3rem}
+
+/* ---------- lesson view ---------- */
+.back-btn{background:none;border:0;color:var(--teal);font-weight:800;padding:10px 4px;font-size:1rem}
+.lesson-head{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#eef6fb;border-radius:var(--radius);padding:20px}
+.lesson-head h2{margin:0;font-size:1.5rem;font-weight:900}
+.lesson-head .de{color:#bcd6e6;font-weight:500}
+.lesson-head p{margin:6px 0 0;color:#cfe2ee}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:96px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:14px;padding:10px 8px;font-weight:800}
+.tab[aria-selected="true"]{background:var(--tab-sel-bg);color:var(--tab-sel-ink);border-color:var(--tab-sel-bg)}
+.role-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.phrase{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;
+  display:flex;gap:12px;align-items:flex-start}
+.phrase-body{flex:1;min-width:0}
+.phrase .de{font-size:1.14rem}
+.phrase .fa{color:var(--muted)}
+.role-tag{display:inline-block;background:var(--chip);color:var(--muted);font-size:.78rem;font-weight:700;
+  border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.speak{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--amber);display:grid;place-items:center}
+.speak svg{width:22px;height:22px;fill:#231600}
+.speak:active{transform:scale(.93)}
+.tip{background:var(--surface2);border:1px solid var(--line);border-inline-start:5px solid var(--amber);
+  border-radius:14px;padding:14px 16px;margin-top:16px}
+.tip strong{color:var(--amber-ink)}
+.tip .de{display:inline-block}
+
+/* flashcards */
+.card-stage{perspective:1200px;margin:6px auto 14px;max-width:520px}
+.flash{position:relative;width:100%;min-height:290px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer;
+  background:none;border:0;padding:0;color:var(--ink)}
+.flash.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;
+  border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);padding:24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.face.back{transform:rotateY(180deg);background:var(--surface2)}
+.face .article{font-size:1rem;font-weight:900;padding:2px 16px;border-radius:999px;color:#fff}
+.art-der{background:#2f6fb2}.art-die{background:#c2497d}.art-das{background:#1d8a56}
+.face .word{font-size:2.1rem;font-weight:900;direction:ltr}
+.face .plural{color:var(--muted);direction:ltr}
+.face .meaning{font-size:1.5rem;font-weight:800}
+.face .example{color:var(--muted);font-size:.98rem}
+.face .example .de{font-weight:600;color:var(--ink)}
+.face .hint{color:var(--muted);font-size:.85rem;margin-top:8px}
+.card-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.card-count{color:var(--muted);font-weight:700;min-width:74px;text-align:center}
+.ctl{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:10px 18px;font-weight:800}
+.ctl.know{background:var(--green);border-color:var(--green);color:#fff}
+.ctl.notyet{background:var(--surface)}
+.known-note{text-align:center;color:var(--green);font-weight:800;min-height:1.8em}
+
+/* exercises */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px}
+.ex .ex-type{color:var(--teal);font-weight:800;font-size:.85rem}
+.ex .ex-q{font-weight:800;font-size:1.05rem;margin:2px 0 12px}
+.ex .ex-q .de{font-size:1.12rem}
+.opts{display:grid;gap:8px}
+@media(min-width:640px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{text-align:right;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
+  border-radius:14px;padding:10px 16px;font-weight:700}
+.opt .de{font-weight:700}
+.opt.correct{background:var(--green-bg);border-color:var(--green);color:var(--ink)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--ink)}
+.feedback{margin-top:12px;border-radius:12px;padding:10px 14px;font-weight:700;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-bg);color:var(--green)}
+.feedback.no{background:var(--red-bg);color:var(--red)}
+.score-line{text-align:center;font-weight:900;font-size:1.1rem;margin:18px 0 4px}
+.hidden{display:none!important}
+@media(max-width:480px){
+  .station{padding-right:58px}.path::before{right:21px}.station-dot{right:8px}
+  .lesson-ico{width:44px;height:44px}
+  .face .word{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<div class="app-controls" role="region" aria-label="تنظیمات تم">
+  <div class="app-controls-inner">
+    <div class="ctl-group">
+      <button class="pill-btn" id="themeToggle" aria-pressed="false" aria-label="تغییر تم روز و شب">
+        <span id="themeIcon" aria-hidden="true"></span><span id="themeLabel">حالت شب</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HOME ===================== -->
+<div id="homeView">
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge">تمرین شخصی</span>
+        <span class="hero-level">سطح A1 · مخصوص مهماندار و مسافر قطار</span>
+      </div>
+      <h1>آلمانی روی <span class="rail">ریل</span></h1>
+      <p class="lead">جمله‌های واقعی قطار را یاد بگیر؛ از خوش‌آمد و کنترل بلیت تا تأخیر و شرایط اضطراری. با فلش‌کارت، تلفظ صوتی و تمرین‌هایی که همان لحظه تصحیح می‌شوند.</p>
+      <div class="hero-actions">
+        <button class="btn btn-amber" id="startBtn">شروع درس اول</button>
+        <button class="btn btn-ghost" id="reviewBtn">مرور همهٔ واژه‌ها</button>
+      </div>
+    </div>
+    <svg class="train-scene" viewBox="0 0 980 150" role="img" aria-label="تصویر قطار روی ریل">
+      <rect x="0" y="118" width="980" height="32" fill="rgba(0,0,0,.25)"/>
+      <g stroke="#8fb4c9" stroke-width="3"><line x1="0" y1="122" x2="980" y2="122"/></g>
+      <g stroke="#5d84a0" stroke-width="5">
+        <line x1="30" y1="130" x2="30" y2="140"/><line x1="110" y1="130" x2="110" y2="140"/><line x1="190" y1="130" x2="190" y2="140"/>
+        <line x1="270" y1="130" x2="270" y2="140"/><line x1="350" y1="130" x2="350" y2="140"/><line x1="430" y1="130" x2="430" y2="140"/>
+        <line x1="510" y1="130" x2="510" y2="140"/><line x1="590" y1="130" x2="590" y2="140"/><line x1="670" y1="130" x2="670" y2="140"/>
+        <line x1="750" y1="130" x2="750" y2="140"/><line x1="830" y1="130" x2="830" y2="140"/><line x1="910" y1="130" x2="910" y2="140"/>
+      </g>
+      <g class="train-move">
+        <rect x="300" y="34" width="470" height="74" rx="16" fill="#e8f1f7"/>
+        <rect x="300" y="78" width="470" height="14" fill="#d64541"/>
+        <path d="M770 50 q64 8 66 40 l0 18 -66 0 z" fill="#cfe2ee"/>
+        <rect x="322" y="50" width="52" height="30" rx="6" fill="#16425e"/>
+        <rect x="390" y="50" width="52" height="30" rx="6" fill="#16425e"/>
+        <rect x="458" y="50" width="52" height="30" rx="6" fill="#16425e"/>
+        <rect x="526" y="50" width="52" height="30" rx="6" fill="#16425e"/>
+        <rect x="594" y="50" width="52" height="30" rx="6" fill="#16425e"/>
+        <rect x="662" y="50" width="52" height="30" rx="6" fill="#16425e"/>
+        <circle cx="800" cy="96" r="7" fill="#f2a007"/>
+        <circle cx="360" cy="114" r="13" fill="#0e2c40"/><circle cx="360" cy="114" r="5" fill="#8fb4c9"/>
+        <circle cx="520" cy="114" r="13" fill="#0e2c40"/><circle cx="520" cy="114" r="5" fill="#8fb4c9"/>
+        <circle cx="700" cy="114" r="13" fill="#0e2c40"/><circle cx="700" cy="114" r="5" fill="#8fb4c9"/>
+      </g>
+      <circle cx="120" cy="42" r="17" fill="#f2a007" opacity=".9"/>
+      <g fill="#ffffff" opacity=".75"><ellipse cx="180" cy="34" rx="42" ry="12"/><ellipse cx="880" cy="28" rx="50" ry="13"/></g>
+    </svg>
+  </header>
+
+  <div class="wrap">
+    <section class="progress-card" aria-label="پیشرفت شما">
+      <div class="progress-head">
+        <strong>پیشرفت شما</strong>
+        <span id="progressPct">۰ درصد</span>
+      </div>
+      <div class="bar"><i id="progressBar"></i></div>
+      <div class="progress-stats">
+        <span>تمرین درست: <b id="statEx">۰ از ۲۴</b></span>
+        <span>واژهٔ بلدم: <b id="statWords">۰ از ۳۵</b></span>
+        <span>درس کامل‌شده: <b id="statLessons">۰ از ۶</b></span>
+      </div>
+      <div class="progress-foot">
+        <span class="saved-note">پیشرفت روی همین مرورگر ذخیره می‌شود و بعد از بستن صفحه هم می‌ماند.</span>
+        <button class="reset-btn" id="resetProgress">پاک‌کردن پیشرفت</button>
+      </div>
+    </section>
+
+    <h2 class="section">مسیر درس‌ها</h2>
+    <p class="section-sub">شش ایستگاه؛ هر ایستگاه جمله‌ها، فلش‌کارت و تمرین خودش را دارد. روی هر درس بزن تا شروع کنی.</p>
+    <ol class="path" id="lessonPath"></ol>
+
+    <footer class="note">همهٔ جمله‌ها و تمرین‌ها مخصوص تمرین شخصی نوشته شده‌اند.</footer>
+  </div>
+</div>
+
+<!-- ===================== LESSON ===================== -->
+<div id="lessonView" class="hidden">
+  <div class="wrap" style="padding-top:10px">
+    <button class="back-btn" id="backBtn">→ برگشت به مسیر درس‌ها</button>
+    <div class="lesson-head">
+      <h2 id="lessonTitle"></h2>
+      <div class="de" id="lessonTitleDe"></div>
+      <p id="lessonIntro"></p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="بخش‌های درس">
+      <button class="tab" role="tab" data-tab="phrases" aria-selected="true">جمله‌ها</button>
+      <button class="tab" role="tab" data-tab="cards" aria-selected="false">فلش‌کارت</button>
+      <button class="tab" role="tab" data-tab="exercises" aria-selected="false">تمرین</button>
+    </div>
+
+    <section id="tab-phrases">
+      <div class="role-filter" id="roleFilter">
+        <button class="chip" data-role="all" aria-pressed="true">همه</button>
+        <button class="chip" data-role="attendant" aria-pressed="false">جمله‌های مهماندار</button>
+        <button class="chip" data-role="passenger" aria-pressed="false">جمله‌های مسافر</button>
+      </div>
+      <div id="phraseList"></div>
+      <div class="tip" id="grammarTip"></div>
+    </section>
+
+    <section id="tab-cards" class="hidden">
+      <div class="card-stage">
+        <button class="flash" id="flashCard" aria-label="فلش‌کارت؛ برای دیدن معنی بزن">
+          <span class="face front" id="cardFront"></span>
+          <span class="face back" id="cardBack"></span>
+        </button>
+      </div>
+      <div class="known-note" id="knownNote"></div>
+      <div class="card-controls">
+        <button class="ctl" id="prevCard">قبلی</button>
+        <span class="card-count" id="cardCount"></span>
+        <button class="ctl" id="nextCard">بعدی</button>
+        <button class="ctl" id="speakCard">تلفظ</button>
+      </div>
+      <div class="card-controls" style="margin-top:10px">
+        <button class="ctl know" id="knowBtn">✓ بلدم</button>
+        <button class="ctl notyet" id="notYetBtn">هنوز نه</button>
+        <button class="ctl" id="shuffleBtn">بر بزن</button>
+      </div>
+    </section>
+
+    <section id="tab-exercises" class="hidden">
+      <div id="exerciseList"></div>
+      <p class="score-line" id="scoreLine"></p>
+    </section>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ===== دادهٔ درس‌ها — محتوای اصل، نوشته‌شده برای همین اپ =====
+   phrases: [آلمانی, فارسی, نقش]  role: attendant | passenger | both
+   vocab:   [حرف تعریف, واژه, جمع, معنی فارسی, مثال آلمانی, ترجمهٔ مثال]
+   exercises: {type, q (HTML), opts:[HTML], answer: index, why}        */
+var LESSONS = [
+{
+  title:"سلام و خوش‌آمد", titleDe:"Guten Tag im Zug",
+  intro:"اولین برخورد با مسافر؛ سلام، معرفی خودت و پیشنهاد کمک.",
+  icon:'<path d="M4 20v-6a8 8 0 0 1 16 0v6"/><path d="M2 20h20"/><circle cx="12" cy="9" r="2.4"/>',
+  phrases:[
+    ["Guten Tag! Willkommen im Zug.","روز بخیر! به قطار خوش آمدید.","attendant"],
+    ["Ich bin Ihr Zugbegleiter.","من مهماندار قطار شما هستم.","attendant"],
+    ["Wie geht es Ihnen?","حال شما چطور است؟ (رسمی)","attendant"],
+    ["Mir geht es gut, danke.","خوبم، ممنون.","passenger"],
+    ["Brauchen Sie Hilfe?","کمک لازم دارید؟","attendant"],
+    ["Ja, bitte. Wo ist mein Platz?","بله، لطفاً. جای من کجاست؟","passenger"],
+    ["Gute Reise!","سفر خوبی داشته باشید!","attendant"]
+  ],
+  vocab:[
+    ["der","Zug","die Züge","قطار","Der Zug fährt um neun Uhr ab.","قطار ساعت نه حرکت می‌کند."],
+    ["der","Fahrgast","die Fahrgäste","مسافر","Der Fahrgast sitzt am Fenster.","مسافر کنار پنجره نشسته است."],
+    ["der","Zugbegleiter","die Zugbegleiter","مهماندار قطار","Der Zugbegleiter hilft den Fahrgästen.","مهماندار به مسافرها کمک می‌کند."],
+    ["die","Reise","die Reisen","سفر","Die Reise dauert sechs Stunden.","سفر شش ساعت طول می‌کشد."],
+    ["das","Gepäck","— (جمع ندارد)","بار و چمدان","Das Gepäck ist schwer.","بار سنگین است."],
+    ["die","Hilfe","die Hilfen","کمک","Ich brauche Hilfe.","من کمک لازم دارم."]
+  ],
+  tip:"با مسافر همیشه رسمی حرف بزن: <span class='de'>Sie</span> یعنی «شما». مثلاً <span class='de'>Brauchen Sie Hilfe?</span> — فعل <span class='de'>brauchen</span> با <span class='de'>Sie</span> به شکل <span class='de'>brauchen</span> می‌آید.",
+  exercises:[
+    {type:"معنی جمله",q:"«به قطار خوش آمدید» به آلمانی چه می‌شود؟",
+     opts:["<span class='de'>Willkommen im Zug.</span>","<span class='de'>Gute Nacht.</span>","<span class='de'>Auf Wiedersehen.</span>","<span class='de'>Bis morgen.</span>"],
+     answer:0,why:"willkommen یعنی «خوش آمدید» و im Zug یعنی «در قطار»."},
+    {type:"حرف تعریف",q:"حرف تعریف <span class='de'>Zug</span> کدام است؟",
+     opts:["<span class='de'>die</span>","<span class='de'>der</span>","<span class='de'>das</span>"],
+     answer:1,why:"قطار مذکر است: der Zug، جمعش die Züge."},
+    {type:"جای خالی",q:"<span class='de'>Ich ___ Ihr Zugbegleiter.</span>",
+     opts:["<span class='de'>bist</span>","<span class='de'>ist</span>","<span class='de'>bin</span>"],
+     answer:2,why:"با ich همیشه bin می‌آید: Ich bin …"},
+    {type:"معنی جمله",q:"<span class='de'>Brauchen Sie Hilfe?</span> یعنی چه؟",
+     opts:["بلیت دارید؟","کمک لازم دارید؟","کجا می‌روید؟","چای میل دارید؟"],
+     answer:1,why:"brauchen یعنی «لازم داشتن» و Hilfe یعنی «کمک»."}
+  ]
+},
+{
+  title:"بلیت و کنترل", titleDe:"Die Fahrkarte, bitte",
+  intro:"کنترل بلیت، پیدا کردن صندلی و راهنمایی مسافر برای تعویض قطار.",
+  icon:'<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M13 7v10" stroke-dasharray="2.5 2.5"/><path d="M6.5 11h3M6.5 14h3"/>',
+  phrases:[
+    ["Ihre Fahrkarte, bitte.","بلیت‌تان را لطفاً نشان دهید.","attendant"],
+    ["Hier ist meine Fahrkarte.","بفرمایید، این بلیت من است.","passenger"],
+    ["Die Fahrkarte ist gültig.","بلیت معتبر است.","attendant"],
+    ["Wo ist Ihr Sitzplatz?","صندلی شما کجاست؟","attendant"],
+    ["Der Platz ist reserviert.","این صندلی رزرو شده است.","attendant"],
+    ["Sie steigen in Berlin um.","در برلین قطار عوض می‌کنید.","attendant"],
+    ["Einen Moment, bitte.","یک لحظه لطفاً.","both"]
+  ],
+  vocab:[
+    ["die","Fahrkarte","die Fahrkarten","بلیت","Die Fahrkarte ist gültig.","بلیت معتبر است."],
+    ["der","Sitzplatz","die Sitzplätze","صندلی / جای نشستن","Mein Sitzplatz ist am Fenster.","صندلی من کنار پنجره است."],
+    ["der","Wagen","die Wagen","واگن","Der Wagen ist voll.","واگن پر است."],
+    ["der","Platz","die Plätze","جا / صندلی","Ist der Platz frei?","این جا خالی است؟"],
+    ["die","Reservierung","die Reservierungen","رزرو","Die Reservierung ist für heute.","رزرو برای امروز است."],
+    ["der","Ausweis","die Ausweise","کارت شناسایی","Ihr Ausweis, bitte.","کارت شناسایی‌تان لطفاً."]
+  ],
+  tip:"<span class='de'>bitte</span> در پایان جمله یعنی «لطفاً» و جمله را مؤدبانه می‌کند: <span class='de'>Ihre Fahrkarte, bitte.</span> فعل <span class='de'>umsteigen</span> جداشدنی است: <span class='de'>Sie steigen … um.</span>",
+  exercises:[
+    {type:"معنی جمله",q:"<span class='de'>Ihre Fahrkarte, bitte.</span> یعنی چه؟",
+     opts:["بلیت‌تان را لطفاً نشان دهید.","بلیت ندارم.","صندلی شما اینجاست.","قطار حرکت می‌کند."],
+     answer:0,why:"Fahrkarte یعنی «بلیت» و bitte یعنی «لطفاً»."},
+    {type:"حرف تعریف",q:"حرف تعریف <span class='de'>Fahrkarte</span> کدام است؟",
+     opts:["<span class='de'>der</span>","<span class='de'>das</span>","<span class='de'>die</span>"],
+     answer:2,why:"بلیت مؤنث است: die Fahrkarte، جمعش die Fahrkarten."},
+    {type:"جای خالی",q:"<span class='de'>Der Platz ist ___.</span> (این صندلی رزرو شده است)",
+     opts:["<span class='de'>schwer</span>","<span class='de'>reserviert</span>","<span class='de'>oben</span>"],
+     answer:1,why:"reserviert یعنی «رزرو شده»."},
+    {type:"معنی واژه",q:"<span class='de'>umsteigen</span> یعنی چه؟",
+     opts:["سوار شدن","پیاده شدن","قطار عوض کردن","خوابیدن"],
+     answer:2,why:"umsteigen یعنی در ایستگاه از یک قطار به قطار دیگر رفتن."}
+  ]
+},
+{
+  title:"کوپه و صندلی", titleDe:"Im Abteil",
+  intro:"راهنمایی مسافر به کوپه، تخت، بالش و پتو؛ جمله‌های شبانهٔ قطار خواب.",
+  icon:'<path d="M3 18v-8"/><path d="M3 14h18v4"/><path d="M3 14c3-3 7-3 9 0"/><path d="M21 18v-4"/><circle cx="7" cy="11" r="1.6"/>',
+  phrases:[
+    ["Ihr Abteil ist in Wagen drei.","کوپهٔ شما در واگن سه است.","attendant"],
+    ["Das Bett ist unten.","تخت پایین است.","attendant"],
+    ["Möchten Sie ein Kissen?","بالش می‌خواهید؟","attendant"],
+    ["Ja, und eine Decke, bitte.","بله، و یک پتو لطفاً.","passenger"],
+    ["Die Decke liegt auf dem Bett.","پتو روی تخت است.","attendant"],
+    ["Bitte schließen Sie die Tür.","لطفاً در را ببندید.","attendant"],
+    ["Das Licht ist aus.","چراغ خاموش است.","both"]
+  ],
+  vocab:[
+    ["das","Abteil","die Abteile","کوپه","Das Abteil ist ruhig.","کوپه آرام است."],
+    ["das","Bett","die Betten","تخت","Das Bett ist bequem.","تخت راحت است."],
+    ["das","Kissen","die Kissen","بالش","Das Kissen ist weich.","بالش نرم است."],
+    ["die","Decke","die Decken","پتو","Die Decke ist warm.","پتو گرم است."],
+    ["die","Tür","die Türen","در","Die Tür ist offen.","در باز است."],
+    ["das","Fenster","die Fenster","پنجره","Das Fenster ist zu.","پنجره بسته است."]
+  ],
+  tip:"برای پیشنهاد مؤدبانه از <span class='de'>Möchten Sie …?</span> استفاده کن: <span class='de'>Möchten Sie ein Kissen?</span> یعنی «بالش می‌خواهید؟» — خیلی مؤدبانه‌تر از <span class='de'>Wollen Sie …?</span> است.",
+  exercises:[
+    {type:"معنی جمله",q:"<span class='de'>Möchten Sie ein Kissen?</span> یعنی چه؟",
+     opts:["پتو می‌خواهید؟","بالش می‌خواهید؟","چای می‌خواهید؟","تخت می‌خواهید؟"],
+     answer:1,why:"Kissen یعنی «بالش»."},
+    {type:"حرف تعریف",q:"حرف تعریف <span class='de'>Abteil</span> کدام است؟",
+     opts:["<span class='de'>das</span>","<span class='de'>der</span>","<span class='de'>die</span>"],
+     answer:0,why:"کوپه خنثی است: das Abteil، جمعش die Abteile."},
+    {type:"جای خالی",q:"<span class='de'>Bitte ___ Sie die Tür.</span>",
+     opts:["<span class='de'>schließe</span>","<span class='de'>schließt</span>","<span class='de'>schließen</span>"],
+     answer:2,why:"در دستور رسمی، فعل با Sie به شکل مصدر می‌آید: schließen Sie."},
+    {type:"معنی واژه",q:"<span class='de'>die Decke</span> یعنی چه؟",
+     opts:["بالش","پتو","در","پنجره"],
+     answer:1,why:"Decke یعنی «پتو»؛ بالش می‌شود Kissen."}
+  ]
+},
+{
+  title:"رستوران و پذیرایی", titleDe:"Im Speisewagen",
+  intro:"سفارش گرفتن در واگن رستوران؛ چای، قهوه، صبحانه و صورت‌حساب.",
+  icon:'<path d="M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v3M12 3v3"/>',
+  phrases:[
+    ["Möchten Sie Tee oder Kaffee?","چای میل دارید یا قهوه؟","attendant"],
+    ["Einen Tee, bitte.","یک چای لطفاً.","passenger"],
+    ["Was möchten Sie essen?","چه چیزی میل دارید بخورید؟","attendant"],
+    ["Das Frühstück ist um sieben Uhr.","صبحانه ساعت هفت است.","attendant"],
+    ["Hier ist Ihr Wasser.","بفرمایید، آب‌تان.","attendant"],
+    ["Die Rechnung, bitte.","صورت‌حساب لطفاً.","passenger"],
+    ["Guten Appetit!","نوش جان!","attendant"]
+  ],
+  vocab:[
+    ["der","Speisewagen","die Speisewagen","واگن رستوران","Der Speisewagen ist in der Mitte.","واگن رستوران وسط قطار است."],
+    ["das","Frühstück","die Frühstücke","صبحانه","Das Frühstück ist um sieben Uhr.","صبحانه ساعت هفت است."],
+    ["der","Tee","die Tees","چای","Der Tee ist heiß.","چای داغ است."],
+    ["der","Kaffee","die Kaffees","قهوه","Der Kaffee ist stark.","قهوه غلیظ است."],
+    ["das","Wasser","die Wasser","آب","Das Wasser ist kalt.","آب سرد است."],
+    ["die","Rechnung","die Rechnungen","صورت‌حساب","Die Rechnung ist hier.","صورت‌حساب اینجاست."]
+  ],
+  tip:"سؤال «یا» با <span class='de'>oder</span> ساخته می‌شود: <span class='de'>Tee oder Kaffee?</span> ساعت هم با <span class='de'>um</span> می‌آید: <span class='de'>um sieben Uhr</span> یعنی «ساعت هفت».",
+  exercises:[
+    {type:"معنی جمله",q:"<span class='de'>Möchten Sie Tee oder Kaffee?</span> یعنی چه؟",
+     opts:["چای میل دارید یا قهوه؟","آب میل دارید؟","صبحانه خوردید؟","صورت‌حساب را می‌خواهید؟"],
+     answer:0,why:"oder یعنی «یا»."},
+    {type:"حرف تعریف",q:"حرف تعریف <span class='de'>Rechnung</span> کدام است؟",
+     opts:["<span class='de'>das</span>","<span class='de'>die</span>","<span class='de'>der</span>"],
+     answer:1,why:"واژه‌های پایان‌یافته به -ung همیشه مؤنث‌اند: die Rechnung."},
+    {type:"جای خالی",q:"برای «نوش جان» می‌گوییم: <span class='de'>Guten ___!</span>",
+     opts:["<span class='de'>Reise</span>","<span class='de'>Tag</span>","<span class='de'>Appetit</span>"],
+     answer:2,why:"Guten Appetit یعنی «نوش جان»."},
+    {type:"معنی واژه",q:"<span class='de'>das Frühstück</span> یعنی چه؟",
+     opts:["شام","ناهار","صبحانه","میان‌وعده"],
+     answer:2,why:"Frühstück یعنی «صبحانه»."}
+  ]
+},
+{
+  title:"تأخیر و تغییر برنامه", titleDe:"Verspätung",
+  intro:"خبر تأخیر را آرام و روشن بگو؛ سکو، ساعت حرکت و ایستگاه بعدی.",
+  icon:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  phrases:[
+    ["Der Zug hat zehn Minuten Verspätung.","قطار ده دقیقه تأخیر دارد.","attendant"],
+    ["Entschuldigung für die Verspätung.","بابت تأخیر عذر می‌خواهم.","attendant"],
+    ["Wir kommen später an.","دیرتر می‌رسیم.","attendant"],
+    ["Der nächste Halt ist Hannover.","ایستگاه بعدی هانوفر است.","attendant"],
+    ["Der Zug fährt von Gleis fünf ab.","قطار از سکوی پنج حرکت می‌کند.","attendant"],
+    ["Bitte bleiben Sie sitzen.","لطفاً سر جایتان بنشینید.","attendant"],
+    ["Wann kommen wir an?","کی می‌رسیم؟","passenger"]
+  ],
+  vocab:[
+    ["die","Verspätung","die Verspätungen","تأخیر","Die Verspätung ist kurz.","تأخیر کوتاه است."],
+    ["der","Bahnhof","die Bahnhöfe","ایستگاه قطار","Der Bahnhof ist groß.","ایستگاه بزرگ است."],
+    ["das","Gleis","die Gleise","سکو / خط ریل","Das Gleis ist frei.","سکو خالی است."],
+    ["die","Ankunft","die Ankünfte","رسیدن / ورود","Die Ankunft ist um acht Uhr.","رسیدن ساعت هشت است."],
+    ["die","Abfahrt","die Abfahrten","حرکت / خروج از ایستگاه","Die Abfahrt ist um neun Uhr.","حرکت ساعت نه است."],
+    ["der","Fahrplan","die Fahrpläne","جدول حرکت قطارها","Der Fahrplan hängt hier.","جدول حرکت اینجاست."]
+  ],
+  tip:"تأخیر را با فعل <span class='de'>haben</span> می‌گویند: <span class='de'>Der Zug hat Verspätung.</span> فعل <span class='de'>ankommen</span> جداشدنی است: <span class='de'>Wir kommen später an.</span>",
+  exercises:[
+    {type:"معنی جمله",q:"<span class='de'>Der Zug hat zehn Minuten Verspätung.</span> یعنی چه؟",
+     opts:["قطار ده دقیقه زود می‌رسد.","قطار ده دقیقه تأخیر دارد.","قطار ده واگن دارد.","قطار ساعت ده حرکت می‌کند."],
+     answer:1,why:"Verspätung یعنی «تأخیر» و zehn یعنی «ده»."},
+    {type:"حرف تعریف",q:"حرف تعریف <span class='de'>Gleis</span> کدام است؟",
+     opts:["<span class='de'>die</span>","<span class='de'>der</span>","<span class='de'>das</span>"],
+     answer:2,why:"سکو خنثی است: das Gleis، جمعش die Gleise."},
+    {type:"جای خالی",q:"<span class='de'>Wir kommen später ___.</span> (دیرتر می‌رسیم)",
+     opts:["<span class='de'>ab</span>","<span class='de'>an</span>","<span class='de'>aus</span>"],
+     answer:1,why:"ankommen یعنی «رسیدن»؛ بخش an به پایان جمله می‌رود."},
+    {type:"معنی واژه",q:"<span class='de'>die Abfahrt</span> یعنی چه؟",
+     opts:["رسیدن قطار","حرکت قطار از ایستگاه","تأخیر","جدول حرکت"],
+     answer:1,why:"Abfahrt یعنی «حرکت/خروج» و Ankunft یعنی «رسیدن»."}
+  ]
+},
+{
+  title:"کمک و شرایط اضطراری", titleDe:"Hilfe und Notfall",
+  intro:"وقتی مسافر حالش بد است یا خطر هست؛ جمله‌های کوتاه، روشن و آرام.",
+  icon:'<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>',
+  phrases:[
+    ["Brauchen Sie einen Arzt?","پزشک لازم دارید؟","attendant"],
+    ["Mir ist schlecht.","حالم بد است.","passenger"],
+    ["Rufen Sie bitte Hilfe!","لطفاً کمک خبر کنید!","both"],
+    ["Wo ist der Notausgang?","خروجی اضطراری کجاست؟","passenger"],
+    ["Bleiben Sie ruhig.","آرام بمانید.","attendant"],
+    ["Vorsicht, bitte!","مراقب باشید لطفاً!","attendant"],
+    ["Ich habe Schmerzen.","درد دارم.","passenger"]
+  ],
+  vocab:[
+    ["der","Arzt","die Ärzte","پزشک (مرد)","Der Arzt kommt gleich.","پزشک الان می‌آید."],
+    ["die","Ärztin","die Ärztinnen","پزشک (زن)","Die Ärztin hilft dem Fahrgast.","پزشک به مسافر کمک می‌کند."],
+    ["der","Notausgang","die Notausgänge","خروجی اضطراری","Der Notausgang ist hinten.","خروجی اضطراری عقب است."],
+    ["der","Schmerz","die Schmerzen","درد","Der Schmerz ist stark.","درد شدید است."],
+    ["das","Krankenhaus","die Krankenhäuser","بیمارستان","Das Krankenhaus ist nah.","بیمارستان نزدیک است."]
+  ],
+  tip:"برای حال بد می‌گویند <span class='de'>Mir ist schlecht.</span> — ساختارش با فارسی فرق دارد و باید همین‌طور حفظش کنی. دستور آرام و مؤدبانه: <span class='de'>Bleiben Sie ruhig.</span>",
+  exercises:[
+    {type:"معنی جمله",q:"<span class='de'>Brauchen Sie einen Arzt?</span> یعنی چه؟",
+     opts:["دارو لازم دارید؟","پزشک لازم دارید؟","آب لازم دارید؟","کمک لازم دارید؟"],
+     answer:1,why:"Arzt یعنی «پزشک»."},
+    {type:"حرف تعریف",q:"حرف تعریف <span class='de'>Notausgang</span> کدام است؟",
+     opts:["<span class='de'>der</span>","<span class='de'>die</span>","<span class='de'>das</span>"],
+     answer:0,why:"خروجی اضطراری مذکر است: der Notausgang."},
+    {type:"جای خالی",q:"<span class='de'>Bleiben Sie ___.</span> (آرام بمانید)",
+     opts:["<span class='de'>gültig</span>","<span class='de'>reserviert</span>","<span class='de'>ruhig</span>"],
+     answer:2,why:"ruhig یعنی «آرام»."},
+    {type:"معنی جمله",q:"<span class='de'>Mir ist schlecht.</span> یعنی چه؟",
+     opts:["حالم خوب است.","حالم بد است.","خسته‌ام.","گرسنه‌ام."],
+     answer:1,why:"Mir ist schlecht یعنی «حالم بد است / تهوع دارم»."}
+  ]
+}
+];
+
+var ORDINALS=["اول","دوم","سوم","چهارم","پنجم","ششم"];
+var FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+function faNum(n){ return String(n).replace(/\d/g,function(d){return FA_DIGITS[d];}); }
+function $(id){ return document.getElementById(id); }
+
+/* ===== تم روز و شب — پیش‌فرض از سیستم، انتخاب دستی در همین جلسه ===== */
+var ICON_MOON = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
+var ICON_SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg>';
+function effectiveTheme(){
+  var manual = document.documentElement.getAttribute("data-theme");
+  if(manual) return manual;
+  return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+}
+function renderThemeToggle(){
+  var dark = effectiveTheme() === "dark";
+  $("themeToggle").setAttribute("aria-pressed", dark ? "true" : "false");
+  $("themeIcon").innerHTML = dark ? ICON_SUN : ICON_MOON;
+  $("themeLabel").textContent = dark ? "حالت روز" : "حالت شب";
+}
+$("themeToggle").addEventListener("click",function(){
+  var next = effectiveTheme()==="dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  saveProgress();
+  renderThemeToggle();
+});
+if(window.matchMedia){
+  var schemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  if(schemeQuery.addEventListener) schemeQuery.addEventListener("change", renderThemeToggle);
+}
+renderThemeToggle();
+
+
+/* ===== وضعیت و ذخیرهٔ پیشرفت روی همین مرورگر (localStorage) =====
+   تمرین‌های درست، واژه‌های «بلدم» و تم روز/شب ذخیره می‌شوند تا بعد از
+   بستن و بازکردن صفحه بمانند. اگر مرورگر اجازهٔ ذخیره ندهد، اپ بدون
+   ذخیره و فقط در همان جلسه کار می‌کند. */
+var STORAGE_KEY = "almny-rwy-ryl-progress-v1";
+function loadSaved(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return {};
+    var data = JSON.parse(raw);
+    return (data && typeof data === "object") ? data : {};
+  }catch(e){ return {}; }
+}
+var savedProgress = loadSaved();
+function cleanCorrect(obj){
+  var out = {};
+  if(obj && typeof obj === "object"){
+    Object.keys(obj).forEach(function(k){
+      var m = /^(\d+)-(\d+)$/.exec(k);
+      if(m && obj[k] === true && LESSONS[+m[1]] && LESSONS[+m[1]].exercises[+m[2]]) out[k] = true;
+    });
+  }
+  return out;
+}
+function cleanKnown(obj){
+  var words = {};
+  LESSONS.forEach(function(l){ l.vocab.forEach(function(v){ words[v[1]] = true; }); });
+  var out = {};
+  if(obj && typeof obj === "object"){
+    Object.keys(obj).forEach(function(k){ if(obj[k] === true && words[k]) out[k] = true; });
+  }
+  return out;
+}
+var state = {
+  lesson: 0, tab: "phrases", role: "all",
+  cardIndex: 0, cardOrder: [], reviewAll: false,
+  correct: cleanCorrect(savedProgress.correct),
+  known: cleanKnown(savedProgress.known)
+};
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      correct: state.correct,
+      known: state.known,
+      theme: document.documentElement.getAttribute("data-theme") || undefined
+    }));
+  }catch(e){}
+}
+var TOTAL_EX = LESSONS.reduce(function(s,l){return s+l.exercises.length;},0);
+var TOTAL_WORDS = LESSONS.reduce(function(s,l){return s+l.vocab.length;},0);
+
+function lessonDone(i){
+  return LESSONS[i].exercises.every(function(_,j){ return state.correct[i+"-"+j]; });
+}
+function updateProgress(){
+  var ex = Object.keys(state.correct).length;
+  var words = Object.keys(state.known).length;
+  var done = LESSONS.filter(function(_,i){return lessonDone(i);}).length;
+  var pct = Math.round((ex+words)/(TOTAL_EX+TOTAL_WORDS)*100);
+  $("progressBar").style.width = pct+"%";
+  $("progressPct").textContent = faNum(pct)+" درصد";
+  $("statEx").textContent = faNum(ex)+" از "+faNum(TOTAL_EX);
+  $("statWords").textContent = faNum(words)+" از "+faNum(TOTAL_WORDS);
+  $("statLessons").textContent = faNum(done)+" از "+faNum(LESSONS.length);
+  renderPath();
+}
+
+/* ===== تلفظ آلمانی ===== */
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "de-DE"; u.rate = 0.85;
+  var voices = window.speechSynthesis.getVoices();
+  for(var i=0;i<voices.length;i++){
+    if(voices[i].lang && voices[i].lang.toLowerCase().indexOf("de")===0){ u.voice = voices[i]; break; }
+  }
+  window.speechSynthesis.speak(u);
+}
+if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); }
+
+/* ===== مسیر درس‌ها ===== */
+function renderPath(){
+  var ol = $("lessonPath"); ol.innerHTML = "";
+  LESSONS.forEach(function(l,i){
+    var li = document.createElement("li");
+    li.className = "station" + (lessonDone(i) ? " done" : "");
+    var correctCount = l.exercises.filter(function(_,j){return state.correct[i+"-"+j];}).length;
+    li.innerHTML =
+      '<span class="station-dot">'+(lessonDone(i)?"✓":faNum(i+1))+'</span>'+
+      '<button class="lesson-card" data-lesson="'+i+'">'+
+        '<span class="lesson-ico"><svg viewBox="0 0 24 24">'+l.icon+'</svg></span>'+
+        '<span class="lesson-meta"><h3>'+l.title+'</h3>'+
+        '<span class="de-sub de">'+l.titleDe+'</span><br>'+
+        '<span class="mini">'+faNum(l.phrases.length)+' جمله · '+faNum(l.vocab.length)+' واژه · تمرین '+faNum(correctCount)+' از '+faNum(l.exercises.length)+'</span></span>'+
+        '<span class="lesson-arrow">‹</span>'+
+      '</button>';
+    ol.appendChild(li);
+  });
+  ol.querySelectorAll("[data-lesson]").forEach(function(btn){
+    btn.addEventListener("click",function(){ openLesson(+btn.getAttribute("data-lesson")); });
+  });
+}
+
+/* ===== باز کردن درس ===== */
+function currentVocab(){
+  if(state.reviewAll){
+    var all=[]; LESSONS.forEach(function(l){ all=all.concat(l.vocab); }); return all;
+  }
+  return LESSONS[state.lesson].vocab;
+}
+function openLesson(i){
+  state.lesson=i; state.reviewAll=false; state.role="all"; state.cardIndex=0;
+  state.cardOrder = LESSONS[i].vocab.map(function(_,j){return j;});
+  var l=LESSONS[i];
+  $("lessonTitle").textContent = "ایستگاه "+ORDINALS[i]+": "+l.title;
+  $("lessonTitleDe").textContent = l.titleDe;
+  $("lessonIntro").textContent = l.intro;
+  $("grammarTip").innerHTML = "<strong>نکتهٔ دستوری:</strong> "+l.tip;
+  document.querySelectorAll("#roleFilter .chip").forEach(function(c){
+    c.setAttribute("aria-pressed", c.getAttribute("data-role")==="all" ? "true":"false");
+  });
+  renderPhrases(); renderCard(); renderExercises();
+  setTab("phrases");
+  $("homeView").classList.add("hidden");
+  $("lessonView").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function openReview(){
+  state.reviewAll=true; state.cardIndex=0;
+  var all=currentVocab();
+  state.cardOrder = all.map(function(_,j){return j;});
+  $("lessonTitle").textContent = "مرور همهٔ واژه‌ها";
+  $("lessonTitleDe").textContent = "Alle Wörter wiederholen";
+  $("lessonIntro").textContent = faNum(all.length)+" واژه از هر شش درس؛ کارت را بزن تا معنی‌اش را ببینی.";
+  renderCard();
+  setTab("cards");
+  $("homeView").classList.add("hidden");
+  $("lessonView").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function setTab(tab){
+  state.tab=tab;
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.getAttribute("data-tab")===tab ? "true":"false");
+  });
+  ["phrases","cards","exercises"].forEach(function(name){
+    $("tab-"+name).classList.toggle("hidden", name!==tab);
+  });
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){
+    if(state.reviewAll && t.getAttribute("data-tab")!=="cards"){ openLesson(0); }
+    setTab(t.getAttribute("data-tab"));
+  });
+});
+$("backBtn").addEventListener("click",function(){
+  $("lessonView").classList.add("hidden");
+  $("homeView").classList.remove("hidden");
+  updateProgress(); window.scrollTo(0,0);
+});
+$("startBtn").addEventListener("click",function(){ openLesson(0); });
+$("reviewBtn").addEventListener("click",openReview);
+
+/* ===== جمله‌ها ===== */
+var ROLE_FA = {attendant:"مهماندار", passenger:"مسافر", both:"هر دو"};
+function renderPhrases(){
+  var l=LESSONS[state.lesson], box=$("phraseList"); box.innerHTML="";
+  l.phrases.forEach(function(p){
+    if(state.role!=="all" && p[2]!==state.role && p[2]!=="both") return;
+    var div=document.createElement("div"); div.className="phrase";
+    div.innerHTML =
+      '<div class="phrase-body"><span class="role-tag">'+ROLE_FA[p[2]]+'</span>'+
+      '<div class="de">'+p[0]+'</div><div class="fa">'+p[1]+'</div></div>'+
+      '<button class="speak" aria-label="تلفظ جمله"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6" fill="none" stroke="#231600" stroke-width="2" stroke-linecap="round"/></svg></button>';
+    div.querySelector(".speak").addEventListener("click",function(){ speak(p[0]); });
+    box.appendChild(div);
+  });
+}
+document.querySelectorAll("#roleFilter .chip").forEach(function(c){
+  c.addEventListener("click",function(){
+    state.role=c.getAttribute("data-role");
+    document.querySelectorAll("#roleFilter .chip").forEach(function(x){
+      x.setAttribute("aria-pressed", x===c ? "true":"false");
+    });
+    renderPhrases();
+  });
+});
+
+/* ===== فلش‌کارت ===== */
+function currentCard(){
+  var vocab=currentVocab();
+  return vocab[state.cardOrder[state.cardIndex]];
+}
+function renderCard(){
+  var vocab=currentVocab(), v=currentCard();
+  var card=$("flashCard"); card.classList.remove("flipped");
+  $("cardFront").innerHTML =
+    '<span class="article art-'+v[0]+'">'+v[0]+'</span>'+
+    '<span class="word">'+v[1]+'</span>'+
+    '<span class="plural">جمع: '+v[2]+'</span>'+
+    '<span class="hint">برای دیدن معنی، روی کارت بزن</span>';
+  $("cardBack").innerHTML =
+    '<span class="meaning">'+v[3]+'</span>'+
+    '<span class="example"><span class="de">'+v[4]+'</span><br>'+v[5]+'</span>'+
+    '<span class="hint">'+v[0]+" "+v[1]+' · جمع: '+v[2]+'</span>';
+  $("cardCount").textContent = faNum(state.cardIndex+1)+" از "+faNum(vocab.length);
+  $("knownNote").textContent = state.known[v[1]] ? "✓ این واژه را بلدی" : "";
+}
+$("flashCard").addEventListener("click",function(){ $("flashCard").classList.toggle("flipped"); });
+$("nextCard").addEventListener("click",function(){
+  state.cardIndex=(state.cardIndex+1)%state.cardOrder.length; renderCard();
+});
+$("prevCard").addEventListener("click",function(){
+  state.cardIndex=(state.cardIndex-1+state.cardOrder.length)%state.cardOrder.length; renderCard();
+});
+$("speakCard").addEventListener("click",function(){
+  var v=currentCard(); speak(v[0]+" "+v[1]+". "+v[4]);
+});
+$("knowBtn").addEventListener("click",function(){
+  state.known[currentCard()[1]]=true; saveProgress(); updateProgress();
+  state.cardIndex=(state.cardIndex+1)%state.cardOrder.length; renderCard();
+});
+$("notYetBtn").addEventListener("click",function(){
+  delete state.known[currentCard()[1]]; saveProgress(); updateProgress();
+  state.cardIndex=(state.cardIndex+1)%state.cardOrder.length; renderCard();
+});
+$("shuffleBtn").addEventListener("click",function(){
+  for(var i=state.cardOrder.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=state.cardOrder[i]; state.cardOrder[i]=state.cardOrder[j]; state.cardOrder[j]=t;
+  }
+  state.cardIndex=0; renderCard();
+});
+
+/* ===== تمرین‌ها ===== */
+function renderExercises(){
+  var l=LESSONS[state.lesson], box=$("exerciseList"); box.innerHTML="";
+  l.exercises.forEach(function(ex,j){
+    var div=document.createElement("div"); div.className="ex";
+    var optsHtml = ex.opts.map(function(o,k){
+      return '<button class="opt" data-opt="'+k+'">'+o+'</button>';
+    }).join("");
+    div.innerHTML =
+      '<div class="ex-type">تمرین '+ORDINALS[j]+' · '+ex.type+'</div>'+
+      '<div class="ex-q">'+ex.q+'</div>'+
+      '<div class="opts'+(ex.opts.length===4?' two':'')+'">'+optsHtml+'</div>'+
+      '<div class="feedback" role="status"></div>';
+    var fb=div.querySelector(".feedback");
+    if(state.correct[state.lesson+"-"+j]){
+      div.querySelector('[data-opt="'+ex.answer+'"]').classList.add("correct");
+      fb.className="feedback show ok";
+      fb.textContent="این تمرین را قبلاً درست حل کرده‌ای. "+ex.why;
+    }
+    div.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var picked=+btn.getAttribute("data-opt");
+        div.querySelectorAll(".opt").forEach(function(b){ b.classList.remove("correct","wrong"); });
+        if(picked===ex.answer){
+          btn.classList.add("correct");
+          state.correct[state.lesson+"-"+j]=true; saveProgress();
+          fb.className="feedback show ok";
+          fb.textContent="آفرین، درست است! "+ex.why;
+        }else{
+          btn.classList.add("wrong");
+          div.querySelector('[data-opt="'+ex.answer+'"]').classList.add("correct");
+          fb.className="feedback show no";
+          fb.textContent="نه، این نیست. پاسخ درست مشخص شد. "+ex.why;
+        }
+        updateScore(); updateProgress();
+      });
+    });
+    box.appendChild(div);
+  });
+  updateScore();
+}
+function updateScore(){
+  var l=LESSONS[state.lesson];
+  var n=l.exercises.filter(function(_,j){return state.correct[state.lesson+"-"+j];}).length;
+  $("scoreLine").textContent = n===l.exercises.length
+    ? "هر "+faNum(n)+" تمرین این درس درست شد؛ ایستگاه کامل شد!"
+    : "امتیاز این درس: "+faNum(n)+" از "+faNum(l.exercises.length);
+}
+
+
+/* ===== پاک‌کردن پیشرفت ذخیره‌شده ===== */
+var resetArmed = false, resetTimer = null;
+$("resetProgress").addEventListener("click",function(){
+  var btn = $("resetProgress");
+  if(!resetArmed){
+    resetArmed = true;
+    btn.classList.add("armed");
+    btn.textContent = "مطمئنی؟ دوباره بزن تا پاک شود";
+    resetTimer = setTimeout(function(){
+      resetArmed = false;
+      btn.classList.remove("armed");
+      btn.textContent = "پاک‌کردن پیشرفت";
+    }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer);
+  resetArmed = false;
+  btn.classList.remove("armed");
+  btn.textContent = "پاک‌کردن پیشرفت";
+  state.correct = {};
+  state.known = {};
+  saveProgress();
+  updateProgress();
+});
+
+updateProgress();
+</script>
+</body>
+</html>
