@@ -132,8 +132,8 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 .lesson-head h2{margin:0;font-size:1.5rem;font-weight:900}
 .lesson-head .de{color:#bcd6e6;font-weight:500}
 .lesson-head p{margin:6px 0 0;color:#cfe2ee}
-.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
-.tab{flex:1;min-width:96px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.tab{min-width:0;font-size:.95rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
   border-radius:14px;padding:10px 8px;font-weight:800}
 .tab[aria-selected="true"]{background:var(--tab-sel-bg);color:var(--tab-sel-ink);border-color:var(--tab-sel-bg)}
 .role-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -200,6 +200,43 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 .feedback.no{background:var(--red-bg);color:var(--red)}
 .score-line{text-align:center;font-weight:900;font-size:1.1rem;margin:18px 0 4px}
 .hidden{display:none!important}
+/* ===== بازی تعاملی ===== */
+.xp-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.xp-pill{flex:1;min-width:130px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#eef6fb;
+  border-radius:14px;padding:10px 14px;font-weight:900;text-align:center}
+.xp-pill b{color:var(--amber);font-size:1.25rem}
+.play-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.play-mode{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;
+  padding:12px 8px;font-weight:900}
+.play-mode[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#231600}
+.play-stage{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+  padding:20px 16px;text-align:center;min-height:340px}
+.play-kicker{color:var(--teal);font-weight:900;font-size:.9rem}
+.play-q{font-size:1.7rem;font-weight:900;direction:ltr;margin:14px 0 4px;line-height:1.5}
+.play-fa{color:var(--muted);font-weight:700;margin-bottom:14px}
+.play-progress{display:flex;gap:6px;justify-content:center;margin:8px 0 4px}
+.play-dot{width:26px;height:6px;border-radius:99px;background:var(--chip)}
+.play-dot.on{background:var(--amber)}.play-dot.done{background:var(--green)}
+.timerbar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin:10px auto;max-width:420px}
+.timerbar>i{display:block;height:100%;background:var(--red);width:100%}
+.art-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.art-btn{border:0;border-radius:16px;padding:16px 30px;font-size:1.35rem;font-weight:900;color:#fff;direction:ltr}
+.art-btn:active{transform:scale(.95)}
+.art-btn:disabled{opacity:.55}
+.token-bank,.token-built{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;direction:ltr;margin:14px 0;min-height:52px}
+.token{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;
+  padding:10px 16px;font-weight:800;direction:ltr}
+.token.used{opacity:.3;pointer-events:none}
+.token-built{border:2px dashed var(--line);border-radius:16px;padding:10px;align-items:center}
+.token-built .token{background:var(--chip)}
+.play-feedback{border-radius:14px;padding:12px 14px;font-weight:900;margin-top:16px;display:none}
+.play-feedback.show{display:block}
+.play-feedback.ok{background:var(--green-bg);color:var(--green)}
+.play-feedback.no{background:var(--red-bg);color:var(--red)}
+.play-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.big-speak{width:76px;height:76px;border-radius:50%;border:0;background:var(--amber);font-size:2rem}
+.listen-opts{display:grid;gap:8px;max-width:460px;margin:16px auto 0}
+@media(max-width:480px){.play-q{font-size:1.45rem}.art-btn{padding:14px 22px}}
 @media(max-width:480px){
   .station{padding-right:58px}.path::before{right:21px}.station-dot{right:8px}
   .lesson-ico{width:44px;height:44px}
@@ -233,6 +270,7 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
         <button class="btn btn-amber" id="startBtn">شروع درس اول A1</button>
         <button class="btn btn-ghost" id="startA2Btn">شروع درس اول A2</button>
         <button class="btn btn-ghost" id="reviewBtn">مرور همهٔ واژه‌ها</button>
+        <button class="btn btn-ghost" id="dailyBtn">چالش ۵تایی امروز</button>
       </div>
     </div>
     <svg class="train-scene" viewBox="0 0 980 150" role="img" aria-label="تصویر قطار روی ریل">
@@ -276,6 +314,11 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
         <span>واژهٔ بلدم: <b id="statWords">۰ از ۰</b></span>
         <span>درس کامل‌شده: <b id="statLessons">۰ از ۰</b></span>
       </div>
+      <div class="xp-row">
+        <div class="xp-pill">امتیاز XP<br><b id="statXp">۰</b></div>
+        <div class="xp-pill">روزهای پشت سر هم<br><b id="statStreak">۰ روز</b></div>
+        <div class="xp-pill">چالش امروز<br><b id="statDaily">انجام نشده</b></div>
+      </div>
       <div class="progress-foot">
         <span class="saved-note">پیشرفت روی همین مرورگر ذخیره می‌شود و بعد از بستن صفحه هم می‌ماند.</span>
         <button class="reset-btn" id="resetProgress">پاک‌کردن پیشرفت (تیک‌ها و تمرین‌ها)</button>
@@ -304,6 +347,7 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
       <button class="tab" role="tab" data-tab="phrases" aria-selected="true">جمله‌ها</button>
       <button class="tab" role="tab" data-tab="cards" aria-selected="false">فلش‌کارت</button>
       <button class="tab" role="tab" data-tab="exercises" aria-selected="false">تمرین</button>
+      <button class="tab" role="tab" data-tab="play" aria-selected="false">بازی تعاملی</button>
     </div>
 
     <section id="tab-phrases">
@@ -352,6 +396,16 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
     <section id="tab-exercises" class="hidden">
       <div id="exerciseList"></div>
       <p class="score-line" id="scoreLine"></p>
+    </section>
+
+    <section id="tab-play" class="hidden">
+      <div class="play-modes" role="group" aria-label="حالت‌های بازی">
+        <button class="play-mode" data-mode="artikel" aria-pressed="true">آرتیکل سرعتی<br><span class="de">der · die · das</span></button>
+        <button class="play-mode" data-mode="build" aria-pressed="false">جمله بساز<br>با ضربه روی کلمه‌ها</button>
+        <button class="play-mode" data-mode="listen" aria-pressed="false">گوش کن و انتخاب کن</button>
+        <button class="play-mode" data-mode="roleplay" aria-pressed="false">نقش‌بازی گفتاری<br>تو مهمانداری</button>
+      </div>
+      <div class="play-stage" id="playStage"></div>
     </section>
   </div>
 </div>
@@ -6463,7 +6517,12 @@ var state = {
   lesson: 0, tab: "phrases", role: "all",
   cardIndex: 0, cardOrder: [], reviewAll: false,
   correct: cleanCorrect(savedProgress.correct),
-  known: cleanKnown(savedProgress.known)
+  known: cleanKnown(savedProgress.known),
+  xp: (typeof savedProgress.xp === "number" && savedProgress.xp >= 0) ? savedProgress.xp : 0,
+  streak: (typeof savedProgress.streak === "number" && savedProgress.streak >= 0) ? savedProgress.streak : 0,
+  lastPlayDay: savedProgress.lastPlayDay || "",
+  dailyDoneDay: savedProgress.dailyDoneDay || "",
+  playDone: (savedProgress.playDone && typeof savedProgress.playDone === "object") ? savedProgress.playDone : {}
 };
 function saveProgress(){
   try{
@@ -6471,6 +6530,8 @@ function saveProgress(){
       version: 2,
       correct: state.correct,
       known: state.known,
+      xp: state.xp, streak: state.streak, lastPlayDay: state.lastPlayDay,
+      dailyDoneDay: state.dailyDoneDay, playDone: state.playDone,
       theme: document.documentElement.getAttribute("data-theme") || savedProgress.theme || undefined
     }));
     localStorage.removeItem(LEGACY_STORAGE_KEY);
@@ -6493,6 +6554,9 @@ function updateProgress(){
   $("statEx").textContent = faNum(ex)+" از "+faNum(TOTAL_EX);
   $("statWords").textContent = faNum(words)+" از "+faNum(TOTAL_WORDS);
   $("statLessons").textContent = faNum(done)+" از "+faNum(LESSONS.length);
+  if($("statXp")) $("statXp").textContent = faNum(state.xp);
+  if($("statStreak")) $("statStreak").textContent = faNum(state.streak)+" روز";
+  if($("statDaily")) $("statDaily").textContent = state.dailyDoneDay === todayKey() ? "تمام شد ✓" : "انجام نشده";
   renderPath();
 }
 
@@ -6679,6 +6743,7 @@ function openLesson(i){
     c.setAttribute("aria-pressed", c.getAttribute("data-role")==="all" ? "true":"false");
   });
   renderPhrases(); renderCard(); renderExercises();
+  playMode = "artikel"; syncPlayModes(); startPlay("artikel", false);
   setTab("phrases");
   $("homeView").classList.add("hidden");
   $("lessonView").classList.remove("hidden");
@@ -6702,7 +6767,7 @@ function setTab(tab){
   document.querySelectorAll(".tab").forEach(function(t){
     t.setAttribute("aria-selected", t.getAttribute("data-tab")===tab ? "true":"false");
   });
-  ["phrases","cards","exercises"].forEach(function(name){
+  ["phrases","cards","exercises","play"].forEach(function(name){
     $("tab-"+name).classList.toggle("hidden", name!==tab);
   });
 }
@@ -6723,6 +6788,13 @@ $("startA2Btn").addEventListener("click",function(){
   openLesson(idx>=0?idx:0);
 });
 $("reviewBtn").addEventListener("click",openReview);
+$("dailyBtn").addEventListener("click",function(){
+  var seed = 0, key = todayKey();
+  for(var i=0;i<key.length;i++) seed += key.charCodeAt(i);
+  openLesson(seed % LESSONS.length);
+  setTab("play");
+  startPlay("artikel", true);
+});
 
 /* ===== جمله‌ها ===== */
 var ROLE_FA = {attendant:"مهماندار (مرد)", passenger:"مسافر (خانم)", both:"هر دو"};
@@ -6845,6 +6917,259 @@ function updateScore(){
 }
 
 
+/* ===== بازی تعاملی: آرتیکل سرعتی، جمله‌سازی، شنیداری، نقش‌بازی =====
+   ایدهٔ «حدس بزن، بعد جواب و تلفظ» با محتوای اصل همین اپ.
+   XP فقط بار اولِ هر آیتم داده می‌شود تا امتیاز باد نکند. */
+function todayKey(){
+  var d = new Date();
+  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+function touchStreak(){
+  var today = todayKey();
+  if(state.lastPlayDay === today) return;
+  var y = new Date(); y.setDate(y.getDate()-1);
+  var yKey = y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+  state.streak = (state.lastPlayDay === yKey) ? state.streak + 1 : 1;
+  state.lastPlayDay = today;
+}
+function awardXp(key, points){
+  touchStreak();
+  if(!state.playDone[key]){ state.playDone[key] = true; state.xp += points; }
+  saveProgress(); updateProgress();
+}
+function shuffleArr(a){
+  a = a.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+var playMode = "artikel", playDaily = false, playRound = 0, playScore = 0, playItems = [], playTimer = null;
+function syncPlayModes(){
+  document.querySelectorAll(".play-mode").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-mode")===playMode ? "true":"false");
+  });
+}
+document.querySelectorAll(".play-mode").forEach(function(b){
+  b.addEventListener("click",function(){ startPlay(b.getAttribute("data-mode"), false); });
+});
+function playDots(total){
+  var h = '<div class="play-progress" aria-hidden="true">';
+  for(var i=0;i<total;i++) h += '<span class="play-dot'+(i<playRound?" done":i===playRound?" on":"")+'"></span>';
+  return h + "</div>";
+}
+function startPlay(mode, daily){
+  playMode = mode; playDaily = !!daily; playRound = 0; playScore = 0;
+  syncPlayModes();
+  var l = LESSONS[state.lesson];
+  if(mode === "artikel") playItems = shuffleArr(l.vocab).slice(0,5);
+  else if(mode === "build") playItems = shuffleArr(l.phrases.filter(function(p){ return p[0].split(/\s+/).length >= 3; })).slice(0,5);
+  else if(mode === "listen") playItems = shuffleArr(l.phrases.map(function(p,pi){ return {p:p, pi:pi}; })).slice(0,5);
+  else playItems = shuffleArr(l.phrases.map(function(p,pi){ return {p:p, pi:pi}; })
+    .filter(function(x){ return x.p[2]==="passenger" && l.phrases[x.pi+1] && l.phrases[x.pi+1][2]==="attendant"; })).slice(0,5);
+  if(!playItems.length && mode === "roleplay")
+    playItems = shuffleArr(l.phrases.map(function(p,pi){ return {p:p, pi:pi}; })
+      .filter(function(x){ return x.p[2] !== "passenger"; })).slice(0,5);
+  if(!playItems.length) playItems = shuffleArr(l.phrases.map(function(p,pi){ return {p:p, pi:pi}; })).slice(0,5);
+  renderPlay();
+}
+function playFeedback(ok, html){
+  var fb = $("playFeedback");
+  fb.className = "play-feedback show " + (ok ? "ok" : "no");
+  fb.innerHTML = html;
+  $("playNext").classList.remove("hidden");
+}
+function playShell(kicker, inner){
+  $("playStage").innerHTML =
+    '<div class="play-kicker">'+kicker+" · سؤال "+faNum(playRound+1)+" از "+faNum(playItems.length)+
+    " · امتیاز این دور: "+faNum(playScore)+"</div>" + playDots(playItems.length) + inner +
+    '<div class="play-feedback" id="playFeedback" role="status"></div>'+
+    '<div class="play-actions"><button class="btn btn-amber hidden" id="playNext">بعدی</button></div>';
+  $("playNext").addEventListener("click",function(){
+    playRound++;
+    if(playRound >= playItems.length) finishPlay(); else renderPlay();
+  });
+}
+function finishPlay(){
+  clearInterval(playTimer);
+  if(playDaily && playScore >= 3){ state.dailyDoneDay = todayKey(); saveProgress(); }
+  updateProgress();
+  $("playStage").innerHTML =
+    '<div class="play-kicker">دور تمام شد</div>'+
+    '<div class="play-q">'+faNum(playScore)+" از "+faNum(playItems.length)+'</div>'+
+    '<div class="play-fa">'+(playScore===playItems.length ? "بی‌نقص! مهماندار آمادهٔ حرکت است." :
+      playScore>=3 ? "خوب بود؛ یک دور دیگر بزن تا جا بیفتد." : "اشکالی ندارد؛ همین دور را دوباره بزن.")+
+    '<br>مجموع XP: '+faNum(state.xp)+" · روزهای پشت سر هم: "+faNum(state.streak)+'</div>'+
+    '<div class="play-actions"><button class="btn btn-amber" id="playAgain">یک دور دیگر</button></div>';
+  $("playAgain").addEventListener("click",function(){ startPlay(playMode, playDaily); });
+}
+function renderPlay(){
+  clearInterval(playTimer);
+  if(playMode === "artikel") renderArtikel();
+  else if(playMode === "build") renderBuild();
+  else if(playMode === "listen") renderListen();
+  else renderRoleplay();
+}
+/* --- آرتیکل سرعتی: Wie heißt das? حدس قبل از جواب، با شمارش معکوس --- */
+function renderArtikel(){
+  var v = playItems[playRound];
+  playShell("Wie heißt das? آرتیکل درست کدام است؟",
+    '<div class="timerbar"><i id="playTimerBar"></i></div>'+
+    '<div class="play-q">'+v[1]+'</div>'+
+    '<div class="play-fa">معنی: '+v[3]+'</div>'+
+    '<div class="art-opts">'+
+      ["der","die","das"].map(function(a){
+        return '<button class="art-btn art-'+a+'" data-art="'+a+'">'+a+'</button>';
+      }).join("")+
+    '</div>');
+  var left = 80, answered = false;
+  playTimer = setInterval(function(){
+    left--;
+    var bar = $("playTimerBar");
+    if(!bar){ clearInterval(playTimer); return; }
+    bar.style.width = (left/80*100)+"%";
+    if(left <= 0){ clearInterval(playTimer); if(!answered) answerArtikel(null); }
+  },100);
+  function answerArtikel(picked){
+    if(answered) return; answered = true; clearInterval(playTimer);
+    var ok = picked === v[0];
+    document.querySelectorAll(".art-btn").forEach(function(b){
+      b.disabled = true;
+      if(b.getAttribute("data-art") !== v[0]) b.style.opacity = ".35";
+    });
+    if(ok){ playScore++; awardXp("art|"+v._id, 10); }
+    speak(v[0]+" "+v[1]+". "+v[4]);
+    playFeedback(ok, (ok ? "آفرین! +۱۰ XP · " : picked ? "نه! " : "وقت تمام شد! ") +
+      '<span class="de">'+v[0]+" "+v[1]+'</span> یعنی «'+v[3]+'» · جمع: <span class="de">'+v[2]+'</span>');
+  }
+  document.querySelectorAll(".art-btn").forEach(function(b){
+    b.addEventListener("click",function(){ answerArtikel(b.getAttribute("data-art")); });
+  });
+}
+/* --- جمله بساز: ضربه روی کلمه‌ها به ترتیب درست --- */
+function renderBuild(){
+  var p = playItems[playRound];
+  var tokens = p[0].replace(/([.!?])/g," $1").split(/\s+/).filter(Boolean);
+  var built = [];
+  playShell("جمله را بساز",
+    '<div class="play-fa" style="margin-top:12px">معنی: '+p[1]+'</div>'+
+    '<div class="token-built" id="builtBox"><span style="color:var(--muted)">کلمه‌ها را به ترتیب بزن</span></div>'+
+    '<div class="token-bank" id="bankBox">'+
+      shuffleArr(tokens.map(function(t,i){ return {t:t,i:i}; })).map(function(x){
+        return '<button class="token" data-i="'+x.i+'">'+x.t+'</button>';
+      }).join("")+
+    '</div>'+
+    '<div class="play-actions"><button class="ctl" id="buildUndo">برگردان</button>'+
+    '<button class="ctl" id="buildCheck">بررسی کن</button></div>');
+  function drawBuilt(){
+    $("builtBox").innerHTML = built.length
+      ? built.map(function(t){ return '<span class="token">'+t+'</span>'; }).join("")
+      : '<span style="color:var(--muted)">کلمه‌ها را به ترتیب بزن</span>';
+  }
+  document.querySelectorAll("#bankBox .token").forEach(function(b){
+    b.addEventListener("click",function(){
+      b.classList.add("used"); built.push(b.textContent); drawBuilt();
+    });
+  });
+  $("buildUndo").addEventListener("click",function(){
+    var last = built.pop();
+    if(last){
+      var btns = document.querySelectorAll("#bankBox .token.used");
+      for(var i=btns.length-1;i>=0;i--) if(btns[i].textContent===last){ btns[i].classList.remove("used"); break; }
+    }
+    drawBuilt();
+  });
+  $("buildCheck").addEventListener("click",function(){
+    var ok = built.join(" ") === tokens.join(" ");
+    if(ok){ playScore++; awardXp("build|"+LESSONS[state.lesson].titleDe+"|"+p[0], 15); }
+    speakPhrase(state.lesson, LESSONS[state.lesson].phrases.indexOf(p), p[0],
+      p[2]==="both" ? "attendant" : p[2]);
+    playFeedback(ok, (ok ? "درست ساختی! +۱۵ XP · " : "ترتیب درست این است: ") +
+      '<span class="de">'+p[0]+'</span>');
+  });
+}
+/* --- گوش کن و انتخاب کن --- */
+function renderListen(){
+  var item = playItems[playRound], p = item.p;
+  var others = shuffleArr(LESSONS[state.lesson].phrases.filter(function(x){ return x[1] !== p[1]; })).slice(0,2);
+  var opts = shuffleArr([p].concat(others));
+  playShell("گوش کن؛ معنی درست کدام است؟",
+    '<div style="margin:16px 0"><button class="big-speak" id="listenPlay" aria-label="پخش جمله">▶</button></div>'+
+    '<div class="play-fa">اول گوش کن، بعد انتخاب کن. متن آلمانی بعد از جواب نشان داده می‌شود.</div>'+
+    '<div class="listen-opts">'+opts.map(function(o,i){
+      return '<button class="opt" data-i="'+i+'">'+o[1]+'</button>';
+    }).join("")+'</div>');
+  function playIt(){ speakPhrase(state.lesson, item.pi, p[0], p[2]==="both" ? "attendant" : p[2]); }
+  $("listenPlay").addEventListener("click", playIt);
+  setTimeout(playIt, 350);
+  document.querySelectorAll(".listen-opts .opt").forEach(function(b){
+    b.addEventListener("click",function(){
+      var ok = opts[+b.getAttribute("data-i")] === p;
+      document.querySelectorAll(".listen-opts .opt").forEach(function(x,i){
+        x.disabled = true;
+        if(opts[i] === p) x.classList.add("correct");
+      });
+      if(!ok) b.classList.add("wrong");
+      if(ok){ playScore++; awardXp("listen|"+LESSONS[state.lesson].titleDe+"|"+p[0], 10); }
+      playFeedback(ok, (ok ? "آفرین! +۱۰ XP · " : "نه! ") + 'جمله این بود: <span class="de">'+p[0]+'</span>');
+    });
+  });
+}
+/* --- نقش‌بازی گفتاری: مسافر می‌گوید، تو جواب بده --- */
+function normalizeDe(t){
+  return (t||"").toLowerCase().replace(/ß/g,"ss").replace(/[äöü]/g,function(c){
+    return {"ä":"a","ö":"o","ü":"u"}[c];
+  }).replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
+}
+function renderRoleplay(){
+  var item = playItems[playRound];
+  var phrases = LESSONS[state.lesson].phrases;
+  var isDialogue = item.p[2] === "passenger" && phrases[item.pi+1] && phrases[item.pi+1][2] === "attendant";
+  var replyIdx = isDialogue ? item.pi + 1 : item.pi;
+  var reply = phrases[replyIdx];
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  playShell("نقش‌بازی: تو مهمانداری",
+    (isDialogue
+      ? '<div class="play-fa" style="margin-top:12px">مسافر (خانم) می‌گوید:</div>'+
+        '<div class="play-q">'+item.p[0]+'</div>'+
+        '<div class="play-fa">'+item.p[1]+'</div>'+
+        '<div class="play-actions"><button class="ctl" id="rpListen">▶ شنیدن مسافر</button></div>'+
+        '<div class="play-fa" style="margin-top:16px">حالا جواب مهماندار را با صدای بلند بگو:</div>'
+      : '<div class="play-fa" style="margin-top:12px">در نقش مهماندار، این را به آلمانی بگو:</div>'+
+        '<div class="play-q" style="direction:rtl">'+reply[1]+'</div>')+
+    '<div class="play-q" id="rpHint" style="filter:blur(7px);user-select:none">'+reply[0]+'</div>'+
+    '<div class="play-actions">'+
+      (SR ? '<button class="btn btn-amber" id="rpMic">🎤 بگو و بررسی کن</button>' : '')+
+      '<button class="ctl" id="rpReveal">نشانم بده</button>'+
+      '<button class="ctl" id="rpSaid">گفتم ✓</button>'+
+    '</div>'+
+    '<p class="mini" id="rpStatus">'+(SR ? "میکروفن آلمانی گوشی‌ات بررسی می‌کند." :
+      "این مرورگر تشخیص گفتار ندارد؛ بلند بگو، بعد «گفتم» را بزن و با جواب مقایسه کن.")+'</p>');
+  if($("rpListen")) $("rpListen").addEventListener("click",function(){
+    speakPhrase(state.lesson, item.pi, item.p[0], "passenger");
+  });
+  function reveal(ok, msg){
+    $("rpHint").style.filter = "none";
+    if(ok){ playScore++; awardXp("rp|"+LESSONS[state.lesson].titleDe+"|"+reply[0], 20); }
+    speakPhrase(state.lesson, replyIdx, reply[0], "attendant");
+    playFeedback(ok, msg + ' جواب مهماندار: <span class="de">'+reply[0]+'</span> · '+reply[1]);
+  }
+  $("rpReveal").addEventListener("click",function(){ $("rpHint").style.filter = "none"; });
+  $("rpSaid").addEventListener("click",function(){ reveal(true, "خودارزیابی ثبت شد. +۲۰ XP ·"); });
+  if(SR) $("rpMic").addEventListener("click",function(){
+    var rec = new SR(); rec.lang = "de-DE"; rec.interimResults = false;
+    $("rpStatus").textContent = "گوش می‌دهم… آلمانی بگو.";
+    rec.onresult = function(e){
+      var heard = e.results[0][0].transcript;
+      var want = normalizeDe(reply[0]), got = normalizeDe(heard);
+      var hit = want.filter(function(w){ return got.indexOf(w) >= 0; }).length;
+      var ratio = want.length ? hit / want.length : 0;
+      reveal(ratio >= 0.6, "شنیدم: «"+heard+"» · "+(ratio >= 0.6 ? "آفرین! +۲۰ XP ·" : "نزدیک بود، دوباره تمرین کن."));
+    };
+    rec.onerror = function(){ $("rpStatus").textContent = "میکروفن جواب نداد؛ بلند بگو و «گفتم» را بزن."; };
+    try{ rec.start(); }catch(e){ $("rpStatus").textContent = "میکروفن شروع نشد؛ «گفتم» را بزن."; }
+  });
+}
+
+
 /* ===== پاک‌کردن پیشرفت ذخیره‌شده ===== */
 var resetArmed = false, resetTimer = null;
 $("resetProgress").addEventListener("click",function(){
@@ -6866,6 +7191,7 @@ $("resetProgress").addEventListener("click",function(){
   btn.textContent = "پاک‌کردن پیشرفت (تیک‌ها و تمرین‌ها)";
   state.correct = {};
   state.known = {};
+  state.xp = 0; state.streak = 0; state.lastPlayDay = ""; state.dailyDoneDay = ""; state.playDone = {};
   saveProgress();
   updateProgress();
   if(state.cardOrder.length) renderCard();
