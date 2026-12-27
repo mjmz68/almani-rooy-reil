@@ -108,6 +108,10 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 .path::before{content:"";position:absolute;top:14px;bottom:14px;right:27px;width:4px;border-radius:4px;
   background:repeating-linear-gradient(to bottom,var(--muted) 0 10px,transparent 10px 22px);opacity:.55}
 .station{position:relative;padding-right:70px;margin-bottom:14px}
+.path-heading{position:relative;padding-right:70px;margin:24px 0 12px;list-style:none}
+.path-heading h3{margin:0;font-size:1.18rem;font-weight:900}
+.path-heading p{margin:0;color:var(--muted);font-size:.92rem}
+.level-tag{display:inline-block;background:var(--amber);color:#231600;font-weight:900;font-size:.78rem;border-radius:999px;padding:0 10px;margin-inline-end:6px}
 .station-dot{position:absolute;right:14px;top:20px;width:30px;height:30px;border-radius:50%;background:var(--surface);
   border:4px solid var(--teal);display:grid;place-items:center;font-weight:900;font-size:.85rem;z-index:1;color:var(--ink)}
 .station.done .station-dot{background:var(--green);border-color:var(--green);color:#fff}
@@ -218,12 +222,13 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
     <div class="wrap">
       <div class="hero-top">
         <span class="badge">تمرین شخصی</span>
-        <span class="hero-level">سطح A1 · مخصوص مهماندار و مسافر قطار</span>
+        <span class="hero-level">سطح A1 و A2 · مخصوص مهماندار و مسافر قطار</span>
       </div>
       <h1>آلمانی روی <span class="rail">ریل</span></h1>
-      <p class="lead">جمله‌های واقعی قطار را یاد بگیر؛ از خوش‌آمد و کنترل بلیت تا تأخیر و شرایط اضطراری. با فلش‌کارت، تلفظ صوتی و تمرین‌هایی که همان لحظه تصحیح می‌شوند.</p>
+      <p class="lead">جمله‌های واقعی قطار را یاد بگیر؛ از خوش‌آمد و کنترل بلیت تا گذشته، دلیل گفتن با weil و برنامه‌های زندگی در A2. با فلش‌کارت، تلفظ صوتی و تمرین‌هایی که همان لحظه تصحیح می‌شوند.</p>
       <div class="hero-actions">
-        <button class="btn btn-amber" id="startBtn">شروع درس اول</button>
+        <button class="btn btn-amber" id="startBtn">شروع درس اول A1</button>
+        <button class="btn btn-ghost" id="startA2Btn">شروع درس اول A2</button>
         <button class="btn btn-ghost" id="reviewBtn">مرور همهٔ واژه‌ها</button>
       </div>
     </div>
@@ -264,9 +269,9 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
       </div>
       <div class="bar"><i id="progressBar"></i></div>
       <div class="progress-stats">
-        <span>تمرین درست: <b id="statEx">۰ از ۲۴</b></span>
-        <span>واژهٔ بلدم: <b id="statWords">۰ از ۳۵</b></span>
-        <span>درس کامل‌شده: <b id="statLessons">۰ از ۶</b></span>
+        <span>تمرین درست: <b id="statEx">۰ از ۰</b></span>
+        <span>واژهٔ بلدم: <b id="statWords">۰ از ۰</b></span>
+        <span>درس کامل‌شده: <b id="statLessons">۰ از ۰</b></span>
       </div>
       <div class="progress-foot">
         <span class="saved-note">پیشرفت روی همین مرورگر ذخیره می‌شود و بعد از بستن صفحه هم می‌ماند.</span>
@@ -275,10 +280,10 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
     </section>
 
     <h2 class="section">مسیر درس‌ها</h2>
-    <p class="section-sub">شش ایستگاه؛ هر ایستگاه جمله‌ها، فلش‌کارت و تمرین خودش را دارد. روی هر درس بزن تا شروع کنی.</p>
+    <p class="section-sub">اول شش ایستگاه A1، بعد بخش A2؛ هر درس جمله‌ها، فلش‌کارت و تمرین خودش را دارد. روی هر درس بزن تا شروع کنی.</p>
     <ol class="path" id="lessonPath"></ol>
 
-    <footer class="note">همهٔ جمله‌ها و تمرین‌ها مخصوص تمرین شخصی نوشته شده‌اند.</footer>
+    <footer class="note">همهٔ جمله‌ها، مثال‌ها و تمرین‌ها اصل و مخصوص تمرین شخصی نوشته شده‌اند؛ فقط از موضوع‌های کلی سطح A2 الهام گرفته شده است.</footer>
   </div>
 </div>
 
@@ -563,10 +568,138 @@ var LESSONS = [
      opts:["حالم خوب است.","حالم بد است.","خسته‌ام.","گرسنه‌ام."],
      answer:1,why:"Mir ist schlecht یعنی «حالم بد است / تهوع دارم»."}
   ]
+},
+{
+  level:"A2",
+  title:"آلمانی در جهان", titleDe:"Deutsch global",
+  intro:"از گذشته و برنامه‌هایت بگو: از کی آلمانی می‌خوانی، چرا می‌خوانی و دیروز چه کار کردی.",
+  icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  phrases:[
+    ["Ich lerne seit drei Monaten Deutsch.","سه ماه است که آلمانی یاد می‌گیرم.","both"],
+    ["Gestern habe ich im Zug Deutsch gesprochen.","دیروز در قطار آلمانی صحبت کردم.","attendant"],
+    ["Der Zug ist pünktlich angekommen.","قطار سر وقت رسید.","both"],
+    ["Ich bin heute um sechs Uhr aufgestanden.","امروز ساعت شش از خواب بیدار شدم و بلند شدم.","both"],
+    ["Ich lerne Deutsch, weil ich gern reise.","آلمانی یاد می‌گیرم، چون دوست دارم سفر کنم.","both"],
+    ["Wir fahren mit dem Zug, weil er bequem ist.","با قطار می‌رویم، چون راحت است.","both"],
+    ["Hilfst du mir bitte?","می‌شود لطفاً به من کمک کنی؟","both"],
+    ["Ich helfe dir gern.","با کمال میل به تو کمک می‌کنم.","both"]
+  ],
+  vocab:[
+    ["die","Sprache","die Sprachen","زبان","Deutsch ist eine schöne Sprache.","آلمانی زبان زیبایی است."],
+    ["das","Land","die Länder","کشور","Ich möchte viele Länder sehen.","دوست دارم کشورهای زیادی را ببینم."],
+    ["die","Welt","die Welten","جهان / دنیا","Die Welt ist groß.","جهان بزرگ است."],
+    ["der","Monat","die Monate","ماه","Ein Monat hat vier Wochen.","یک ماه چهار هفته دارد."],
+    ["die","Zukunft","— (جمع ندارد)","آینده","Ich plane meine Zukunft.","برای آینده‌ام برنامه‌ریزی می‌کنم."],
+    ["das","Ziel","die Ziele","هدف / مقصد","Mein Ziel ist klar.","هدف من روشن است."]
+  ],
+  tip:"سه نکتهٔ این درس: ۱) گذشتهٔ <span class='de'>Perfekt</span> با <span class='de'>haben</span> یا <span class='de'>sein</span> و اسم مفعول در پایان جمله ساخته می‌شود: <span class='de'>Ich habe gesprochen.</span> و <span class='de'>Der Zug ist angekommen.</span> فعل‌های حرکتی مثل <span class='de'>ankommen</span> و <span class='de'>aufstehen</span> با <span class='de'>sein</span> می‌آیند و پیشوندشان در اسم مفعول می‌ماند. ۲) بعد از <span class='de'>weil</span> فعل به پایان جمله می‌رود: <span class='de'>…, weil er bequem ist.</span> ۳) <span class='de'>seit</span> یعنی «از … تا حالا» و با داتیو می‌آید، ولی فعل حال می‌ماند: <span class='de'>Ich lerne seit drei Monaten Deutsch.</span> ضمیر داتیو «به من» <span class='de'>mir</span> و «به تو» <span class='de'>dir</span> است.",
+  exercises:[
+    {type:"Perfekt",q:"<span class='de'>Gestern ___ ich Deutsch gesprochen.</span>",
+     opts:["<span class='de'>bin</span>","<span class='de'>habe</span>","<span class='de'>ist</span>"],
+     answer:1,why:"sprechen در Perfekt با haben می‌آید: Ich habe gesprochen."},
+    {type:"Perfekt با sein",q:"<span class='de'>Der Zug ___ pünktlich angekommen.</span>",
+     opts:["<span class='de'>hat</span>","<span class='de'>ist</span>","<span class='de'>habe</span>"],
+     answer:1,why:"ankommen فعل حرکتی و جداشدنی است و با sein می‌آید: ist angekommen."},
+    {type:"weil",q:"کدام جمله درست است؟",
+     opts:["<span class='de'>Ich lerne Deutsch, weil ich reise gern.</span>","<span class='de'>Ich lerne Deutsch, weil ich gern reise.</span>","<span class='de'>Ich lerne Deutsch, weil gern ich reise.</span>"],
+     answer:1,why:"بعد از weil فعل به پایان جمله می‌رود: weil ich gern reise."},
+    {type:"seit",q:"«دو ماه است که آلمانی می‌خوانم» کدام است؟",
+     opts:["<span class='de'>Ich lerne seit zwei Monaten Deutsch.</span>","<span class='de'>Ich habe seit zwei Monaten Deutsch gelernt gestern.</span>","<span class='de'>Ich lerne für zwei Monate Deutsch gestern.</span>"],
+     answer:0,why:"seit + داتیو و فعل حال: seit zwei Monaten."},
+    {type:"ضمیر داتیو",q:"<span class='de'>Hilfst du ___ bitte?</span> (به من)",
+     opts:["<span class='de'>mich</span>","<span class='de'>mir</span>","<span class='de'>ich</span>"],
+     answer:1,why:"helfen با داتیو می‌آید: Hilfst du mir? یعنی «به من کمک می‌کنی؟»"},
+    {type:"معنی جمله",q:"<span class='de'>Ich bin um sechs Uhr aufgestanden.</span> یعنی چه؟",
+     opts:["ساعت شش خوابیدم.","ساعت شش بلند شدم.","ساعت شش رسیدم."],
+     answer:1,why:"aufstehen یعنی «بلند شدن از خواب» و Perfekt آن ist aufgestanden است."}
+  ]
+},
+{
+  level:"A2",
+  title:"خوب دیده شدن و لباس", titleDe:"Gut aussehen",
+  intro:"دربارهٔ لباس، اندازه و سلیقه حرف بزن و دو چیز را با هم مقایسه کن.",
+  icon:'<path d="M8 4 3 8l3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
+  phrases:[
+    ["Welche Größe brauchen Sie?","چه اندازه‌ای لازم دارید؟","attendant"],
+    ["Diese Jacke ist wärmer als jene.","این کاپشن گرم‌تر از آن یکی است.","both"],
+    ["Der Mantel passt mir gut.","این پالتو اندازه‌ام است و به من می‌آید.","both"],
+    ["Ich suche ein schwarzes Hemd.","دنبال یک پیراهن مشکی می‌گردم.","passenger"],
+    ["Diese Schuhe sind bequemer als die anderen.","این کفش‌ها راحت‌تر از آن‌های دیگرند.","both"],
+    ["Am liebsten trage ich Blau.","بیشتر از همه دوست دارم آبی بپوشم.","both"],
+    ["Die Farbe steht Ihnen gut.","این رنگ به شما می‌آید.","attendant"]
+  ],
+  vocab:[
+    ["die","Kleidung","— (جمع ندارد)","لباس / پوشاک","Die Kleidung ist warm.","لباس گرم است."],
+    ["die","Jacke","die Jacken","کاپشن / ژاکت","Diese Jacke ist neu.","این کاپشن نو است."],
+    ["der","Mantel","die Mäntel","پالتو","Der Mantel ist lang.","پالتو بلند است."],
+    ["das","Hemd","die Hemden","پیراهن مردانه","Das Hemd ist weiß.","پیراهن سفید است."],
+    ["die","Hose","die Hosen","شلوار","Die Hose passt mir.","شلوار اندازه‌ام است."],
+    ["die","Größe","die Größen","اندازه / سایز","Welche Größe ist das?","این چه سایزی است؟"]
+  ],
+  tip:"مقایسه با <span class='de'>-er als</span> ساخته می‌شود: <span class='de'>wärmer als</span> یعنی «گرم‌تر از». برترین حالت با <span class='de'>am …-sten</span> است: <span class='de'>am bequemsten</span>. سه شکل بی‌قاعدهٔ مهم: <span class='de'>gut – besser – am besten</span> و <span class='de'>gern – lieber – am liebsten</span> و <span class='de'>viel – mehr – am meisten</span>. <span class='de'>dies-</span> یعنی «این» و <span class='de'>welch-</span> یعنی «کدام».",
+  exercises:[
+    {type:"مقایسه",q:"<span class='de'>Diese Jacke ist ___ als jene.</span> (گرم‌تر)",
+     opts:["<span class='de'>warm</span>","<span class='de'>wärmer</span>","<span class='de'>am wärmsten</span>"],
+     answer:1,why:"قبل از als شکل مقایسه‌ای می‌آید: wärmer als."},
+    {type:"بی‌قاعده",q:"شکل مقایسه‌ای <span class='de'>gut</span> کدام است؟",
+     opts:["<span class='de'>guter</span>","<span class='de'>besser</span>","<span class='de'>mehr gut</span>"],
+     answer:1,why:"gut بی‌قاعده است: gut – besser – am besten."},
+    {type:"برترین حالت",q:"«بیشتر از همه آبی دوست دارم بپوشم» کدام است؟",
+     opts:["<span class='de'>Am liebsten trage ich Blau.</span>","<span class='de'>Gern trage ich Blau als.</span>","<span class='de'>Ich trage Blau besser.</span>"],
+     answer:0,why:"am liebsten یعنی «بیشتر از همه دوست دارم»."},
+    {type:"معنی جمله",q:"<span class='de'>Welche Größe brauchen Sie?</span> یعنی چه؟",
+     opts:["چه رنگی می‌خواهید؟","چه اندازه‌ای لازم دارید؟","چند تا می‌خواهید؟"],
+     answer:1,why:"Größe یعنی «اندازه/سایز» و welche یعنی «کدام»."},
+    {type:"حرف تعریف",q:"حرف تعریف <span class='de'>Mantel</span> کدام است؟",
+     opts:["<span class='de'>die</span>","<span class='de'>das</span>","<span class='de'>der</span>"],
+     answer:2,why:"پالتو مذکر است: der Mantel، جمعش die Mäntel."}
+  ]
+},
+{
+  level:"A2",
+  title:"خانواده و دوستان", titleDe:"Familie und Freunde",
+  intro:"از گذشته، خانواده و دوستانت بگو و پیشنهاد مؤدبانه بده.",
+  icon:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5"/>',
+  phrases:[
+    ["Als Kind war ich oft bei meinen Großeltern.","بچگی زیاد پیش پدربزرگ و مادربزرگم بودم.","both"],
+    ["Gestern hatte ich keine Zeit.","دیروز وقت نداشتم.","both"],
+    ["Wir haben uns im Zug kennengelernt.","ما در قطار با هم آشنا شدیم.","both"],
+    ["Wir schreiben uns jeden Tag.","هر روز به هم پیام می‌دهیم.","both"],
+    ["Du solltest mehr schlafen.","بهتر است بیشتر بخوابی.","both"],
+    ["Meine Schwester ist freundlich und hilfsbereit.","خواهرم مهربان و کمک‌رسان است.","both"],
+    ["Früher wohnten wir in einer kleinen Stadt.","قبلاً در شهر کوچکی زندگی می‌کردیم.","both"]
+  ],
+  vocab:[
+    ["der","Freund","die Freunde","دوست (مرد)","Mein Freund wohnt hier.","دوستم اینجا زندگی می‌کند."],
+    ["die","Freundin","die Freundinnen","دوست (زن)","Meine Freundin ist Lehrerin.","دوستم معلم است."],
+    ["die","Großeltern","— (همیشه جمع)","پدربزرگ و مادربزرگ","Die Großeltern sind nett.","پدربزرگ و مادربزرگ مهربان‌اند."],
+    ["die","Kindheit","— (جمع ندارد)","دوران کودکی","Meine Kindheit war schön.","دوران کودکی‌ام زیبا بود."],
+    ["der","Nachbar","die Nachbarn","همسایه (مرد)","Der Nachbar hilft uns.","همسایه به ما کمک می‌کند."],
+    ["der","Charakter","die Charaktere","شخصیت / اخلاق","Sie hat einen guten Charakter.","او اخلاق خوبی دارد."]
+  ],
+  tip:"در گفتار روزمره گذشتهٔ <span class='de'>sein</span> و <span class='de'>haben</span> بیشتر با <span class='de'>Präteritum</span> گفته می‌شود: <span class='de'>ich war</span> یعنی «بودم» و <span class='de'>ich hatte</span> یعنی «داشتم». برای پیشنهاد نرم از <span class='de'>solltest</span> استفاده کن: <span class='de'>Du solltest mehr schlafen.</span> فعل‌های دوسویه مثل <span class='de'>sich kennenlernen</span> و <span class='de'>sich schreiben</span> با <span class='de'>uns</span> یعنی «با هم / به هم».",
+  exercises:[
+    {type:"گذشته",q:"<span class='de'>Als Kind ___ ich oft bei meinen Großeltern.</span>",
+     opts:["<span class='de'>bin</span>","<span class='de'>war</span>","<span class='de'>ist</span>"],
+     answer:1,why:"گذشتهٔ sein برای ich می‌شود war."},
+    {type:"گذشته",q:"<span class='de'>Gestern ___ ich keine Zeit.</span>",
+     opts:["<span class='de'>hatte</span>","<span class='de'>habe</span>","<span class='de'>war</span>"],
+     answer:0,why:"گذشتهٔ haben برای ich می‌شود hatte."},
+    {type:"پیشنهاد",q:"«بهتر است بیشتر بخوابی» کدام است؟",
+     opts:["<span class='de'>Du musst mehr schlafen!</span>","<span class='de'>Du solltest mehr schlafen.</span>","<span class='de'>Du schläfst mehr gestern.</span>"],
+     answer:1,why:"solltest پیشنهاد نرم و مؤدبانه می‌سازد."},
+    {type:"دوسویه",q:"<span class='de'>Wir haben uns im Zug kennengelernt.</span> یعنی چه؟",
+     opts:["در قطار همدیگر را گم کردیم.","در قطار با هم آشنا شدیم.","در قطار خوابیدیم."],
+     answer:1,why:"sich kennenlernen یعنی «با هم آشنا شدن»."},
+    {type:"معنی واژه",q:"<span class='de'>die Kindheit</span> یعنی چه؟",
+     opts:["دوران کودکی","خانواده","همسایه"],
+     answer:0,why:"Kindheit یعنی «دوران کودکی»."}
+  ]
 }
+
 ];
 
-var ORDINALS=["اول","دوم","سوم","چهارم","پنجم","ششم"];
+var ORDINALS=["اول","دوم","سوم","چهارم","پنجم","ششم","هفتم","هشتم","نهم"];
 var FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 function faNum(n){ return String(n).replace(/\d/g,function(d){return FA_DIGITS[d];}); }
 function $(id){ return document.getElementById(id); }
@@ -682,15 +815,27 @@ if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); }
 /* ===== مسیر درس‌ها ===== */
 function renderPath(){
   var ol = $("lessonPath"); ol.innerHTML = "";
+  var lastLevel = null, levelCount = {};
   LESSONS.forEach(function(l,i){
+    var level = l.level || "A1";
+    levelCount[level] = (levelCount[level]||0)+1;
+    if(level !== lastLevel){
+      lastLevel = level;
+      var head = document.createElement("li");
+      head.className = "path-heading";
+      head.innerHTML = level === "A2"
+        ? '<h3><span class="level-tag">A2</span>بخش دوم: مدیریت سفر و زندگی</h3><p>گذشته، دلیل گفتن، مقایسه و حرف زدن از خانواده و دوستان؛ با جمله‌های اصل تازه.</p>'
+        : '<h3><span class="level-tag">A1</span>بخش اول: بقا در قطار</h3><p>سلام، بلیت، کوپه، رستوران، تأخیر و کمک.</p>';
+      ol.appendChild(head);
+    }
     var li = document.createElement("li");
     li.className = "station" + (lessonDone(i) ? " done" : "");
     var correctCount = l.exercises.filter(function(_,j){return state.correct[i+"-"+j];}).length;
     li.innerHTML =
-      '<span class="station-dot">'+(lessonDone(i)?"✓":faNum(i+1))+'</span>'+
+      '<span class="station-dot">'+(lessonDone(i)?"✓":faNum(levelCount[level]))+'</span>'+
       '<button class="lesson-card" data-lesson="'+i+'">'+
         '<span class="lesson-ico"><svg viewBox="0 0 24 24">'+l.icon+'</svg></span>'+
-        '<span class="lesson-meta"><h3>'+l.title+'</h3>'+
+        '<span class="lesson-meta"><h3><span class="level-tag">'+level+'</span>'+l.title+'</h3>'+
         '<span class="de-sub de">'+l.titleDe+'</span><br>'+
         '<span class="mini">'+faNum(l.phrases.length)+' جمله · '+faNum(l.vocab.length)+' واژه · تمرین '+faNum(correctCount)+' از '+faNum(l.exercises.length)+'</span></span>'+
         '<span class="lesson-arrow">‹</span>'+
@@ -713,7 +858,9 @@ function openLesson(i){
   state.lesson=i; state.reviewAll=false; state.role="all"; state.cardIndex=0;
   state.cardOrder = LESSONS[i].vocab.map(function(_,j){return j;});
   var l=LESSONS[i];
-  $("lessonTitle").textContent = "ایستگاه "+ORDINALS[i]+": "+l.title;
+  var level = l.level || "A1";
+  var within = LESSONS.slice(0,i+1).filter(function(x){return (x.level||"A1")===level;}).length;
+  $("lessonTitle").textContent = level+" · درس "+ORDINALS[within-1]+": "+l.title;
   $("lessonTitleDe").textContent = l.titleDe;
   $("lessonIntro").textContent = l.intro;
   $("grammarTip").innerHTML = "<strong>نکتهٔ دستوری:</strong> "+l.tip;
@@ -732,7 +879,7 @@ function openReview(){
   state.cardOrder = all.map(function(_,j){return j;});
   $("lessonTitle").textContent = "مرور همهٔ واژه‌ها";
   $("lessonTitleDe").textContent = "Alle Wörter wiederholen";
-  $("lessonIntro").textContent = faNum(all.length)+" واژه از هر شش درس؛ کارت را بزن تا معنی‌اش را ببینی.";
+  $("lessonIntro").textContent = faNum(all.length)+" واژه از هر "+faNum(LESSONS.length)+" درس A1 و A2؛ کارت را بزن تا معنی‌اش را ببینی.";
   renderCard();
   setTab("cards");
   $("homeView").classList.add("hidden");
@@ -760,6 +907,10 @@ $("backBtn").addEventListener("click",function(){
   updateProgress(); window.scrollTo(0,0);
 });
 $("startBtn").addEventListener("click",function(){ openLesson(0); });
+$("startA2Btn").addEventListener("click",function(){
+  var idx = LESSONS.findIndex(function(l){return l.level==="A2";});
+  openLesson(idx>=0?idx:0);
+});
 $("reviewBtn").addEventListener("click",openReview);
 
 /* ===== جمله‌ها ===== */
