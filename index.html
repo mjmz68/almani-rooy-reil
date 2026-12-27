@@ -128,6 +128,11 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 
 /* ---------- lesson view ---------- */
 .back-btn{background:none;border:0;color:var(--teal);font-weight:800;padding:10px 4px;font-size:1rem}
+.lesson-nav{display:flex;gap:10px;align-items:stretch;justify-content:space-between;margin:6px 0 14px}
+.lesson-nav .ctl{flex:1;padding:12px 10px;line-height:1.5}
+.lesson-nav .ctl small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+.lesson-nav .ctl:disabled{opacity:.4}
+.lesson-nav .nav-pos{align-self:center;font-weight:800;color:var(--muted);white-space:nowrap}
 .lesson-head{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#eef6fb;border-radius:var(--radius);padding:20px}
 .lesson-head h2{margin:0;font-size:1.5rem;font-weight:900}
 .lesson-head .de{color:#bcd6e6;font-weight:500}
@@ -337,6 +342,11 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 <div id="lessonView" class="hidden">
   <div class="wrap" style="padding-top:10px">
     <button class="back-btn" id="backBtn">→ برگشت به مسیر درس‌ها</button>
+    <nav class="lesson-nav" id="lessonNavTop" aria-label="رفتن به درس قبلی و بعدی">
+      <button class="ctl" id="prevLessonTop"></button>
+      <span class="nav-pos" id="lessonPosTop"></span>
+      <button class="ctl" id="nextLessonTop"></button>
+    </nav>
     <div class="lesson-head">
       <h2 id="lessonTitle"></h2>
       <div class="de" id="lessonTitleDe"></div>
@@ -407,6 +417,12 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
       </div>
       <div class="play-stage" id="playStage"></div>
     </section>
+
+    <nav class="lesson-nav" id="lessonNavBottom" aria-label="رفتن به درس قبلی و بعدی" style="margin-top:22px">
+      <button class="ctl" id="prevLessonBottom"></button>
+      <span class="nav-pos" id="lessonPosBottom"></span>
+      <button class="ctl" id="nextLessonBottom"></button>
+    </nav>
   </div>
 </div>
 
@@ -6729,6 +6745,29 @@ function currentVocab(){
   }
   return LESSONS[state.lesson].vocab;
 }
+function updateLessonNav(){
+  var show = !state.reviewAll;
+  $("lessonNavTop").classList.toggle("hidden", !show);
+  $("lessonNavBottom").classList.toggle("hidden", !show);
+  if(!show) return;
+  var i = state.lesson, prev = LESSONS[i-1], next = LESSONS[i+1];
+  var pos = "درس "+faNum(i+1)+" از "+faNum(LESSONS.length);
+  $("lessonPosTop").textContent = pos;
+  $("lessonPosBottom").textContent = pos;
+  [["prevLessonTop",prev,"→ درس قبلی"],["prevLessonBottom",prev,"→ درس قبلی"],
+   ["nextLessonTop",next,"درس بعدی ←"],["nextLessonBottom",next,"درس بعدی ←"]].forEach(function(x){
+    var b = $(x[0]);
+    b.disabled = !x[1];
+    b.innerHTML = x[1] ? x[2]+"<small>"+(x[1].level||"A1")+" · "+x[1].title+"</small>"
+                      : x[2]+"<small>—</small>";
+  });
+}
+["prevLessonTop","prevLessonBottom"].forEach(function(id){
+  $(id).addEventListener("click",function(){ if(state.lesson>0) openLesson(state.lesson-1); });
+});
+["nextLessonTop","nextLessonBottom"].forEach(function(id){
+  $(id).addEventListener("click",function(){ if(state.lesson<LESSONS.length-1) openLesson(state.lesson+1); });
+});
 function openLesson(i){
   state.lesson=i; state.reviewAll=false; state.role="all"; state.cardIndex=0;
   state.cardOrder = LESSONS[i].vocab.map(function(_,j){return j;});
@@ -6743,6 +6782,7 @@ function openLesson(i){
     c.setAttribute("aria-pressed", c.getAttribute("data-role")==="all" ? "true":"false");
   });
   renderPhrases(); renderCard(); renderExercises();
+  updateLessonNav();
   playMode = "artikel"; syncPlayModes(); startPlay("artikel", false);
   setTab("phrases");
   $("homeView").classList.add("hidden");
@@ -6756,6 +6796,7 @@ function openReview(){
   $("lessonTitle").textContent = "مرور همهٔ واژه‌ها";
   $("lessonTitleDe").textContent = "Alle Wörter wiederholen";
   $("lessonIntro").textContent = faNum(all.length)+" واژه از هر "+faNum(LESSONS.length)+" درس A1 و A2؛ کارت را بزن تا معنی‌اش را ببینی.";
+  updateLessonNav();
   renderCard();
   setTab("cards");
   $("homeView").classList.add("hidden");
