@@ -139,6 +139,9 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 .role-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:700}
 .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.voice-box{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px;background:var(--surface)}
+.voice-box .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.voice-box select{max-width:100%;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
 
 .phrase{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;
   display:flex;gap:12px;align-items:flex-start}
@@ -309,7 +312,18 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
         <button class="chip" data-role="attendant" aria-pressed="false">جمله‌های مهماندار (مرد)</button>
         <button class="chip" data-role="passenger" aria-pressed="false">جمله‌های مسافر (خانم)</button>
       </div>
-      <p class="mini" style="margin:0 0 12px">صدای مهماندار مرد و صدای مسافر خانم است؛ اگر گوشی فقط یک صدای آلمانی داشته باشد، زیر و بمی صدا متفاوت می‌شود.</p>
+      <div class="voice-box">
+        <p class="mini" style="margin:0">صدای جمله‌ها ضبط‌شده و آماده است: مهماندار مرد، مسافر خانم؛ به صدای گوشی وابسته نیست.</p>
+        <div class="row">
+          <button class="chip" id="testAttendant" type="button">▶ تست صدای مهماندار (مرد)</button>
+          <button class="chip" id="testPassenger" type="button">▶ تست صدای مسافر (خانم)</button>
+        </div>
+        <div class="row">
+          <label class="mini" for="deviceVoice">صدای گوشی برای فلش‌کارت:</label>
+          <select id="deviceVoice" aria-label="انتخاب صدای آلمانی گوشی"></select>
+        </div>
+        <p class="mini" id="voiceStatus" style="margin:8px 0 0"></p>
+      </div>
       <div id="phraseList"></div>
       <div class="tip" id="grammarTip"></div>
     </section>
@@ -6482,30 +6496,42 @@ function updateProgress(){
   renderPath();
 }
 
-/* ===== تلفظ آلمانی: مهماندار مرد، مسافر خانم ===== */
-var FEMALE_VOICE_HINTS = ["katja","hedda","amala","seraphina","anna","petra","helena","marlene","vicki","female","woman","frau","weiblich"];
-var MALE_VOICE_HINTS = ["stefan","conrad","killian","florian","markus","yannick","klaus","dieter","male","man","herr","männlich","mannlich"];
+/* ===== تلفظ آلمانی: جمله‌ها با صدای ضبط‌شدهٔ آماده =====
+   اندروید به مرورگر معمولاً فقط یک صدای آلمانی می‌دهد (یک ورودی برای هر زبان،
+   با lang مثل de_DE) و جنسیت صدای واقعی موتور گوشی را اعلام نمی‌کند؛
+   پایین‌آوردن شدید pitch هم صدا را خراب می‌کند. پس جمله‌های درس فایل صوتی
+   آماده دارند: مهماندار مرد، مسافر خانم. صدای گوشی فقط برای فلش‌کارت و
+   پشتیبان است، با pitch نزدیک طبیعی. */
+var FEMALE_VOICE_HINTS = ["katja","hedda","amala","seraphina","anna","petra","helena","marlene","vicki","ingrid","leni","google deutsch","female","woman","frau","weiblich"];
+var MALE_VOICE_HINTS = ["conrad","stefan","killian","florian","markus","yannick","klaus","dieter","hans","bernd","jonas","male","man","herr","männlich","mannlich"];
 function voiceGender(voice){
   var name = ((voice && voice.name) || "").toLowerCase();
-  /* female را قبل از male چک کن، چون «female» شامل «male» است. */
-  if(FEMALE_VOICE_HINTS.some(function(h){ return name.indexOf(h) >= 0; })) return "female";
-  if(MALE_VOICE_HINTS.some(function(h){ return name.indexOf(h) >= 0; })) return "male";
+  if(FEMALE_VOICE_HINTS.some(function(x){ return name.indexOf(x) >= 0; })) return "female";
+  if(MALE_VOICE_HINTS.some(function(x){ return name.indexOf(x) >= 0; })) return "male";
   return "";
 }
-function pickGermanVoices(){
-  var voices = window.speechSynthesis.getVoices().filter(function(v){
-    return v.lang && v.lang.toLowerCase().indexOf("de") === 0;
+function germanVoices(){
+  if(!("speechSynthesis" in window)) return [];
+  return window.speechSynthesis.getVoices().filter(function(v){
+    return v.lang && v.lang.toLowerCase().replace("_","-").indexOf("de") === 0;
   });
-  var male = null, female = null;
+}
+function pickGermanVoices(){
+  var voices = germanVoices(), male = null, female = null;
   voices.forEach(function(v){
     var g = voiceGender(v);
     if(g === "male" && !male) male = v;
     if(g === "female" && !female) female = v;
   });
-  /* اگر فقط یکی شناخته شد، برای نقش دیگر صدای آلمانی متفاوتی بردار. */
   if(!male) male = voices.filter(function(v){ return v !== female; })[0] || female || null;
   if(!female) female = voices.filter(function(v){ return v !== male; })[0] || male || null;
   return {male:male, female:female};
+}
+var deviceVoiceURI = "";
+try{ deviceVoiceURI = localStorage.getItem("almani-device-voice") || ""; }catch(e){}
+function chosenDeviceVoice(){
+  var voices = germanVoices();
+  return voices.filter(function(v){ return v.voiceURI === deviceVoiceURI; })[0] || null;
 }
 function speak(text, role){
   if(!("speechSynthesis" in window)) return;
@@ -6514,24 +6540,87 @@ function speak(text, role){
   u.lang = "de-DE";
   var picked = pickGermanVoices();
   var distinct = picked.male && picked.female && picked.male !== picked.female;
+  var chosen = chosenDeviceVoice();
   if(role === "attendant"){
-    u.voice = picked.male || undefined;
-    u.pitch = distinct ? 0.9 : 0.72;
-    u.rate = 0.84;
+    u.voice = chosen || picked.male || undefined;
+    u.pitch = distinct && !chosen ? 0.98 : 0.92;
+    u.rate = 0.86;
   }else if(role === "passenger"){
-    u.voice = picked.female || undefined;
-    u.pitch = distinct ? 1.06 : 1.22;
-    u.rate = 0.88;
+    u.voice = chosen || picked.female || undefined;
+    u.pitch = 1.0;
+    u.rate = 0.9;
   }else{
-    u.voice = picked.female || picked.male || undefined;
+    u.voice = chosen || picked.female || picked.male || undefined;
     u.pitch = 1;
-    u.rate = 0.85;
+    u.rate = 0.87;
   }
   window.speechSynthesis.speak(u);
 }
+var phraseAudio = null, phraseAudioLoading = null;
+function loadPhraseAudio(){
+  if(window.PHRASE_AUDIO) return Promise.resolve(window.PHRASE_AUDIO);
+  if(phraseAudioLoading) return phraseAudioLoading;
+  phraseAudioLoading = new Promise(function(resolve, reject){
+    var s = document.createElement("script");
+    s.src = "audio-data.js";
+    s.onload = function(){ resolve(window.PHRASE_AUDIO || {}); };
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+  return phraseAudioLoading;
+}
+function speakPhrase(lessonIdx, phraseIdx, text, role){
+  loadPhraseAudio().then(function(map){
+    var src = map[lessonIdx+"-"+phraseIdx];
+    if(!src){ speak(text, role); return; }
+    if(phraseAudio){ phraseAudio.pause(); }
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+    phraseAudio = new Audio(src);
+    var fellBack = false;
+    var fallback = function(){ if(!fellBack){ fellBack = true; speak(text, role); } };
+    phraseAudio.addEventListener("error", fallback);
+    var pr = phraseAudio.play();
+    if(pr && pr.catch) pr.catch(fallback);
+  }).catch(function(){ speak(text, role); });
+}
+function refreshVoicePicker(){
+  var sel = document.getElementById("deviceVoice");
+  var status = document.getElementById("voiceStatus");
+  if(!sel) return;
+  var voices = germanVoices();
+  sel.innerHTML = "";
+  var auto = document.createElement("option");
+  auto.value = ""; auto.textContent = "خودکار (بهترین صدای آلمانی گوشی)";
+  sel.appendChild(auto);
+  voices.forEach(function(v){
+    var o = document.createElement("option");
+    o.value = v.voiceURI;
+    o.textContent = v.name+" ("+v.lang+")";
+    if(v.voiceURI === deviceVoiceURI) o.selected = true;
+    sel.appendChild(o);
+  });
+  if(status){
+    status.textContent = voices.length
+      ? "گوشی "+voices.length+" صدای آلمانی به مرورگر داده است؛ این انتخاب فقط روی فلش‌کارت اثر دارد، جمله‌ها صدای آمادهٔ خودشان را دارند."
+      : "گوشی صدای آلمانی به مرورگر نداده است؛ جمله‌ها با صدای آماده پخش می‌شوند و فلش‌کارت ممکن است بی‌صدا بماند.";
+  }
+}
+document.addEventListener("DOMContentLoaded", function(){
+  var sel = document.getElementById("deviceVoice");
+  if(sel) sel.addEventListener("change", function(){
+    deviceVoiceURI = sel.value;
+    try{ localStorage.setItem("almani-device-voice", deviceVoiceURI); }catch(e){}
+    speak("Guten Tag! Willkommen im Zug.", "passenger");
+  });
+  var ta = document.getElementById("testAttendant");
+  if(ta) ta.addEventListener("click", function(){ speakPhrase(0, 0, "Guten Tag! Willkommen im Zug.", "attendant"); });
+  var tp = document.getElementById("testPassenger");
+  if(tp) tp.addEventListener("click", function(){ speakPhrase(0, 3, "Mir geht es gut, danke.", "passenger"); });
+  refreshVoicePicker();
+});
 if("speechSynthesis" in window){
   window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
+  window.speechSynthesis.onvoiceschanged = function(){ refreshVoicePicker(); };
 }
 
 /* ===== مسیر درس‌ها ===== */
@@ -6639,14 +6728,14 @@ $("reviewBtn").addEventListener("click",openReview);
 var ROLE_FA = {attendant:"مهماندار (مرد)", passenger:"مسافر (خانم)", both:"هر دو"};
 function renderPhrases(){
   var l=LESSONS[state.lesson], box=$("phraseList"); box.innerHTML="";
-  l.phrases.forEach(function(p){
+  l.phrases.forEach(function(p,pi){
     if(state.role!=="all" && p[2]!==state.role && p[2]!=="both") return;
     var div=document.createElement("div"); div.className="phrase";
     div.innerHTML =
       '<div class="phrase-body"><span class="role-tag">'+ROLE_FA[p[2]]+'</span>'+
       '<div class="de">'+p[0]+'</div><div class="fa">'+p[1]+'</div></div>'+
       '<button class="speak" aria-label="تلفظ جمله با صدای '+ROLE_FA[p[2]]+'"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6" fill="none" stroke="#231600" stroke-width="2" stroke-linecap="round"/></svg></button>';
-    div.querySelector(".speak").addEventListener("click",function(){ speak(p[0], p[2] === "both" ? "attendant" : p[2]); });
+    div.querySelector(".speak").addEventListener("click",function(){ speakPhrase(state.lesson, pi, p[0], p[2] === "both" ? "attendant" : p[2]); });
     box.appendChild(div);
   });
 }
