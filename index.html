@@ -274,7 +274,7 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 
 <div class="app-controls" role="region" aria-label="تنظیمات تم">
   <div class="app-controls-inner">
-    <div class="ctl-group"><strong>آلمانی برای کار</strong><button class="pill-btn" id="navHome">خانه</button><button class="pill-btn" id="navCareers">مسیرهای شغلی</button><button class="pill-btn" id="navGrammar">گرامر A1</button><button class="pill-btn" id="navWriting">نوشتن و ارتباط کاری</button><button class="pill-btn" id="navJobs">نام مشاغل</button></div><div class="ctl-group">
+    <div class="ctl-group"><strong>آلمانی برای کار</strong><button class="pill-btn" id="navHome">خانه</button><button class="pill-btn" id="navCareers">مسیرهای شغلی</button><button class="pill-btn" id="navGrammar">گرامر A1</button><button class="pill-btn" id="navWriting">نوشتن و ارتباط کاری</button><button class="pill-btn" id="navJobs">نام مشاغل</button><button class="pill-btn" id="navPair">مکالمه دونفره</button></div><div class="ctl-group">
       <button class="pill-btn" id="themeToggle" aria-pressed="false" aria-label="تغییر تم روز و شب">
         <span id="themeIcon" aria-hidden="true"></span><span id="themeLabel">حالت شب</span>
       </button>
@@ -296,7 +296,7 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
         <button class="btn btn-amber" id="careerHeroBtn">انتخاب مسیر شغلی</button><button class="btn btn-ghost" id="startBtn">درس‌های پایه A1</button>
         <button class="btn btn-ghost" id="startA2Btn">شروع درس اول A2</button>
         <button class="btn btn-ghost" id="reviewBtn">مرور همهٔ واژه‌ها</button>
-        <button class="btn btn-ghost" id="dailyBtn">چالش ۵تایی امروز</button><button class="btn btn-ghost" id="grammarBtn">گرامر کامل A1</button><button class="btn btn-ghost" id="careerBtn">مسیرهای شغلی آلمان</button><button class="btn btn-ghost" id="writingBtn">نوشتن و ارتباط کاری</button><button class="btn btn-ghost" id="jobsBtn">نام مشاغل</button>
+        <button class="btn btn-ghost" id="dailyBtn">چالش ۵تایی امروز</button><button class="btn btn-ghost" id="grammarBtn">گرامر کامل A1</button><button class="btn btn-ghost" id="careerBtn">مسیرهای شغلی آلمان</button><button class="btn btn-ghost" id="writingBtn">نوشتن و ارتباط کاری</button><button class="btn btn-ghost" id="jobsBtn">نام مشاغل</button><button class="btn btn-ghost" id="pairBtn">مکالمه دونفره</button>
       </div>
     </div>
     <div class="career-hero-grid" id="careerHeroGrid" aria-label="مسیرهای شغلی"></div>
@@ -376,6 +376,7 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 </div></div>
 <div id="writingView" class="hidden"><div class="wrap" style="padding-top:10px"><button class="back-btn" id="writingBack">→ برگشت</button><div class="lesson-head"><h2>نوشتن و ارتباط کاری</h2><div class="de">Schreiben und Kommunikation im Beruf</div><p id="writingProgress"></p></div><div class="grammar-grid" id="writingGrid"></div><div id="writingDetail"></div></div></div>
 <div id="jobsView" class="hidden"><div class="wrap" style="padding-top:10px"><button class="back-btn" id="jobsBack">→ برگشت</button><div class="lesson-head"><h2>نام مشاغل</h2><div class="de">Berufe: männlich und weiblich</div><p>فرم مردانه و زنانه با معنی فارسی؛ جست‌وجو کن، فلش‌کارت بزن و تمرین کن. Maler فقط یک بار آمده و Friseur (مو) از Kosmetiker (پوست و زیبایی) جداست.</p></div><div class="pflege-tools"><input id="jobSearch" type="search" placeholder="جست‌وجو: Arzt یا پزشک…" aria-label="جست‌وجوی شغل"><button class="ctl" id="jobQuizBtn" type="button">تمرین نام مشاغل</button></div><div id="jobQuiz"></div><div class="job-grid" id="jobGrid"></div></div></div>
+<div id="pairView" class="hidden"><div class="wrap" style="padding-top:10px"><button class="back-btn" id="pairBack">→ برگشت</button><div class="lesson-head"><h2>مکالمه دونفره</h2><div class="de">Partnerarbeit: Sprechen zu zweit</div><p>فعالیت‌های اصل برای دو نفر: هر نفر کارت خودش را می‌بیند، صفحه را به هم نشان ندهید و فقط آلمانی حرف بزنید. بعد نقش‌ها را عوض کنید.</p></div><div class="grammar-grid" id="pairGrid"></div><div id="pairDetail"></div></div></div>
 <!-- ===================== LESSON ===================== -->
 <div id="lessonView" class="hidden">
   <div class="wrap" style="padding-top:10px">
@@ -7509,7 +7510,7 @@ function openCareer(i){
   $("careerDetail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function showOnly(id){
-  ["homeView","lessonView","grammarView","careerView","writingView","jobsView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
+  ["homeView","lessonView","grammarView","careerView","writingView","jobsView","pairView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
   window.scrollTo(0,0);
 }
 $("grammarBtn").addEventListener("click",function(){ renderGrammar(); showOnly("grammarView"); });
@@ -7598,6 +7599,39 @@ $("writingBack").addEventListener("click",function(){ showOnly("homeView"); upda
 $("jobsBack").addEventListener("click",function(){ showOnly("homeView"); updateProgress(); });
 $("jobSearch").addEventListener("input",renderJobs); $("jobQuizBtn").addEventListener("click",renderJobQuiz);
 renderWriting(); renderJobs();
+
+/* ===== مکالمه دونفره — فعالیت‌های اصل ===== */
+var PAIR_ACTIVITIES=[["info-gap", "جدول ناقص: اطلاعات گمشده", "Informationslücke", "هر نفر نیمی از جدول را دارد؛ بدون نشان‌دادن صفحه، با سؤال جدول را کامل کنید. قانون: فقط آلمانی، حدس ممنوع.", "جدول تو: قطار ۴۲۵ ساعت ۷:۱۰ از مشهد حرکت می‌کند؛ واگن و صندلی را نداری. رستوران واگن ۷ است.", "جدول تو: واگن ۵، صندلی ۲۱؛ ساعت حرکت و واگن رستوران را نداری.", [["Wann fährt der Zug ab?", "قطار کی حرکت می‌کند؟"], ["In welchem Wagen ist mein Platz?", "جایم در کدام واگن است؟"], ["Können Sie das bitte wiederholen?", "می‌توانید تکرار کنید؟"], ["Also: Wagen fünf, Platz einundzwanzig. Richtig?", "پس واگن پنج، صندلی بیست‌ویک. درست است؟"]]], ["differences", "پیدا کردن تفاوت‌ها", "Unterschiede finden", "هر نفر شرح یک اتاق/کارگاه را دارد؛ با سؤال و جواب سه تفاوت را پیدا کنید، بدون دیدن کارت هم.", "اتاق تو: میز کنار پنجره، صندلی قرمز، ساعت روی دیوار ۹ است، در باز است.", "اتاق تو: میز وسط اتاق، صندلی آبی، ساعت ۱۰ است، در بسته است.", [["Wo steht der Tisch?", "میز کجاست؟"], ["Welche Farbe hat der Stuhl?", "صندلی چه رنگی است؟"], ["Bei mir ist die Tür offen. Und bei dir?", "پیش من در باز است. پیش تو چطور؟"], ["Wir haben drei Unterschiede gefunden.", "سه تفاوت پیدا کردیم."]]], ["guessing", "حدس بزن من کی‌ام؟", "Rate, wer ich bin", "یک نفر شغل/شخصیت پنهان دارد؛ دیگری با سؤال بله/خیر حدس می‌زند. حداکثر ده سؤال.", "تو پرستاری؛ شب کار می‌کنی، در بیمارستان، با بیمار و دارو سروکار داری.", "تو نجار هستی؛ در کارگاه با چوب و اره کار می‌کنی و مبلمان می‌سازی.", [["Arbeitest du im Krankenhaus?", "در بیمارستان کار می‌کنی؟"], ["Arbeitest du mit Holz?", "با چوب کار می‌کنی؟"], ["Trägst du eine Uniform?", "یونیفرم می‌پوشی؟"], ["Bist du Tischler?", "نجار هستی؟"]]], ["ordering", "مرتب‌کردن داستان", "Geschichte ordnen", "هر نفر چهار جمله از یک داستان دارد؛ با تعریف‌کردن، ترتیب درست هشت جمله را پیدا کنید.", "جمله‌های تو: بلیت خریدم. / قطار تأخیر داشت. / قهوه خوردم. / به مشهد رسیدم.", "جمله‌های تو: چمدانم را بستم. / تاکسی گرفتم. / سوار قطار شدم. / خوابم برد.", [["Was passiert zuerst?", "اول چه اتفاقی می‌افتد؟"], ["Und danach?", "و بعدش؟"], ["Ich glaube, mein Satz kommt vor deinem.", "فکر می‌کنم جمله من قبل از جمله توست."], ["Am Ende kommt er in Maschhad an.", "در پایان به مشهد می‌رسد."]]], ["negotiation", "مذاکره و توافق", "Verhandeln und einigen", "هر نفر خواسته و محدودیت پنهان دارد؛ باید به توافق برسید که هر دو قبول دارید.", "تو جمعه صبح می‌خواهی تمرین کنید؛ عصر کار داری. حداکثر یک ساعت وقت داری.", "تو جمعه عصر آزاد هستی؛ صبح کلاس داری. دو ساعت تمرین می‌خواهی.", [["Passt dir Freitagmorgen?", "جمعه صبح برایت مناسب است؟"], ["Da kann ich leider nicht. Wie wäre es mit …?", "آن موقع نمی‌توانم. … چطور است؟"], ["Einverstanden. Dann treffen wir uns um …", "موافقم. پس ساعت … همدیگر را می‌بینیم."], ["Können wir einen Kompromiss finden?", "می‌توانیم به مصالحه برسیم؟"]]], ["role-swap", "نقش عوض کن", "Rollen tauschen", "یک موقعیت را بازی کنید، بعد نقش‌ها را عوض کنید و دوباره با جمله‌های خودتان اجرا کنید.", "تو مسافری؛ بلیتت را گم کرده‌ای و نگرانی. از مهماندار کمک بخواه.", "تو مهمانداری؛ مسافر را آرام کن، راه‌حل بده و جای او را پیدا کن.", [["Entschuldigung, ich habe mein Ticket verloren.", "ببخشید، بلیتم را گم کرده‌ام."], ["Keine Sorge, wir finden eine Lösung.", "نگران نباشید، راه‌حل پیدا می‌کنیم."], ["Wie ist Ihr Name, bitte?", "نامتان چیست لطفاً؟"], ["Ihr Platz ist in Wagen fünf.", "جای شما در واگن پنج است."]]], ["describe-draw", "توصیف کن، نقاشی کن", "Beschreiben und zeichnen", "یک نفر شکل پنهان را توصیف می‌کند؛ دیگری بدون دیدن می‌کشد. بعد مقایسه کنید.", "شکل تو: خانه‌ای با سقف قرمز، یک در وسط، دو پنجره و درختی سمت راست.", "تو نقاشی می‌کنی؛ فقط با سؤال‌های دقیق شکل را کامل کن.", [["Wo ist die Tür: links, rechts oder in der Mitte?", "در کجاست: چپ، راست یا وسط؟"], ["Wie viele Fenster gibt es?", "چند پنجره هست؟"], ["Zeichne den Baum rechts vom Haus.", "درخت را سمت راست خانه بکش."], ["Ist das so richtig?", "این‌طور درست است؟"]]], ["plan", "برنامه‌ریزی مشترک", "Gemeinsam planen", "هر نفر اطلاعات متفاوتی از برنامه سفر/کار دارد؛ با هم برنامه نهایی یک روز را بچینید.", "تو می‌دانی: موزه ساعت ۹ تا ۱۷ باز است؛ بلیت قطار برگشت ساعت ۱۸ است.", "تو می‌دانی: رستوران خوب نزدیک موزه است؛ هوا بعدازظهر بارانی است.", [["Was machen wir zuerst?", "اول چه کار کنیم؟"], ["Der Zug fährt um achtzehn Uhr.", "قطار ساعت هجده حرکت می‌کند."], ["Nachmittags regnet es. Bleiben wir drinnen?", "بعدازظهر باران می‌آید. داخل بمانیم؟"], ["Gut, das ist unser Plan.", "خوب، این برنامه ماست."]]]];
+var pairTimer=null;
+function renderPair(){
+  var grid=$("pairGrid"); if(!grid) return; grid.innerHTML="";
+  PAIR_ACTIVITIES.forEach(function(m,i){ var b=document.createElement("button"); b.className="module-btn";
+    b.innerHTML="<b>"+faNum(i+1)+". "+m[1]+"</b><span class='de'>"+m[2]+"</span>";
+    b.addEventListener("click",function(){ openPair(i); }); grid.appendChild(b); });
+}
+function openPair(i){
+  var m=PAIR_ACTIVITIES[i]; if(pairTimer){clearInterval(pairTimer);pairTimer=null;}
+  $("pairDetail").innerHTML="<section class='detail-box'><h3>"+m[1]+"</h3><div class='de'>"+m[2]+"</div><p>"+m[3]+"</p>"+
+  "<div class='play-actions'><button class='ctl' id='pairA' type='button'>کارت نفر A</button><button class='ctl' id='pairB' type='button'>کارت نفر B</button><button class='ctl' id='pairTimerBtn' type='button'>تایمر ۳ دقیقه</button></div>"+
+  "<div class='template-box' id='pairCard' style='direction:rtl;text-align:right'>اول هر نفر کارت خودش را جدا ببیند؛ بعد گوشی را کنار بگذارید و حرف بزنید.</div>"+
+  "<div class='feedback show ok' id='pairClock'>زمان: ۳:۰۰</div>"+
+  "<h4>جمله‌های کمکی</h4>"+m[6].map(function(e){return "<div class='example-line'><div class='de'>"+e[0]+"</div><div>"+e[1]+"</div></div>";}).join("")+
+  "<h4>چک‌لیست پایان فعالیت</h4><label class='skill-check'><input type='checkbox'> فقط آلمانی حرف زدیم</label><label class='skill-check'><input type='checkbox'> کارت هم را ندیدیم</label><label class='skill-check'><input type='checkbox'> نقش‌ها را عوض کردیم و دوباره اجرا کردیم</label>"+
+  "<div class='lesson-nav'><button class='ctl' id='pairPrev'>→ فعالیت قبلی</button><span class='nav-pos'>"+faNum(i+1)+" از "+faNum(PAIR_ACTIVITIES.length)+"</span><button class='ctl' id='pairNext'>فعالیت بعدی ←</button></div></section>";
+  $("pairA").addEventListener("click",function(){ $("pairCard").textContent="نفر A: "+m[4]; });
+  $("pairB").addEventListener("click",function(){ $("pairCard").textContent="نفر B: "+m[5]; });
+  $("pairTimerBtn").addEventListener("click",function(){ var left=180; if(pairTimer) clearInterval(pairTimer);
+    pairTimer=setInterval(function(){ left--; var mm=Math.floor(left/60), ss=left%60; $("pairClock").textContent="زمان: "+faNum(mm)+":"+(ss<10?"۰":"")+faNum(ss);
+      if(left<=0){ clearInterval(pairTimer); pairTimer=null; $("pairClock").textContent="وقت تمام شد؛ حالا نقش‌ها را عوض کنید."; } },1000); });
+  $("pairPrev").disabled=i===0; $("pairNext").disabled=i===PAIR_ACTIVITIES.length-1;
+  $("pairPrev").addEventListener("click",function(){ if(i>0) openPair(i-1); });
+  $("pairNext").addEventListener("click",function(){ if(i<PAIR_ACTIVITIES.length-1) openPair(i+1); });
+  $("pairDetail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openPairView(){ renderPair(); showOnly("pairView"); }
+$("pairBtn").addEventListener("click",openPairView); $("navPair").addEventListener("click",openPairView);
+$("pairBack").addEventListener("click",function(){ showOnly("homeView"); updateProgress(); });
+renderPair();
 
 updateProgress();
 </script>
