@@ -251,6 +251,21 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 .tools-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
 .tools-card input[type=search],.tools-card input[type=text]{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:8px 0}
 .dict-hit{padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* ===== گرامر کامل A1 و مسیرهای شغلی ===== */
+.grammar-card,.career-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:22px 0}
+.grammar-grid,.career-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:640px){.grammar-grid,.career-grid{grid-template-columns:1fr 1fr}}
+.module-btn{text-align:right;background:var(--surface2);border:1.5px solid var(--line);color:var(--ink);border-radius:16px;padding:14px}
+.module-btn.done{border-color:var(--green);background:var(--green-bg)}
+.module-btn b{display:block;font-size:1.02rem}.module-btn span{color:var(--muted);font-size:.88rem}
+.detail-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.detail-box h3{margin:0 0 4px;font-size:1.35rem}.detail-box table{width:100%;border-collapse:collapse;margin:12px 0}
+.detail-box td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.detail-box td:first-child{direction:ltr;text-align:left;font-weight:800;width:48%}
+.example-line{background:var(--surface2);border-radius:12px;padding:10px 12px;margin:8px 0}
+.roadmap{background:var(--chip);border-radius:12px;padding:12px;margin-top:12px;font-weight:700}
+.vocab-list{display:grid;gap:6px;margin:12px 0}.vocab-list span{background:var(--surface2);border-radius:10px;padding:8px 10px}
 </style>
 </head>
 <body>
@@ -279,7 +294,7 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
         <button class="btn btn-amber" id="startBtn">شروع درس اول A1</button>
         <button class="btn btn-ghost" id="startA2Btn">شروع درس اول A2</button>
         <button class="btn btn-ghost" id="reviewBtn">مرور همهٔ واژه‌ها</button>
-        <button class="btn btn-ghost" id="dailyBtn">چالش ۵تایی امروز</button>
+        <button class="btn btn-ghost" id="dailyBtn">چالش ۵تایی امروز</button><button class="btn btn-ghost" id="grammarBtn">گرامر کامل A1</button><button class="btn btn-ghost" id="careerBtn">مسیرهای شغلی آلمان</button>
       </div>
     </div>
     <svg class="train-scene" viewBox="0 0 980 150" role="img" aria-label="تصویر قطار روی ریل">
@@ -350,6 +365,17 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
       <label class="ctl" for="importProgress">بازیابی پشتیبان</label>
       <input type="file" id="importProgress" accept="application/json" hidden>
     </section>
+    
+    <section class="grammar-card" aria-label="گرامر کامل A1">
+      <h2 class="section" style="margin-top:0">گرامر کامل A1</h2>
+      <p class="section-sub" id="grammarSummary">همه قواعد پایه A1 با توضیح فارسی، مثال قطاری و تمرین فوری.</p>
+      <button class="ctl" id="grammarOpen" type="button">باز کردن نقشه گرامر A1</button>
+    </section>
+    <section class="career-card" aria-label="مسیرهای شغلی آلمان">
+      <h2 class="section" style="margin-top:0">آلمانی برای کار در آلمان</h2>
+      <p class="section-sub">از قطار فراتر برو: پرستاری و پزشکی، IT، طراحی و جواهر، معماری و عمران، راه‌آهن و خدمات؛ هر مسیر ماژول شروع و نقشه راه تا B2 دارد.</p>
+      <button class="ctl" id="careerOpen" type="button">دیدن مسیرهای شغلی</button>
+    </section>
     <h2 class="section">مسیر درس‌ها</h2>
     <p class="section-sub">اول هفت درس A1 با یک مرور پایانی، بعد بخش A2؛ هر درس ۲۵ فلش‌کارت و ۳۰ تمرین خودش را دارد؛ در مجموع ۲۵۰ واژه و ۳۰۰ تمرین. روی هر درس بزن تا شروع کنی.</p>
     <ol class="path" id="lessonPath"></ol>
@@ -358,6 +384,17 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
   </div>
 </div>
 
+
+<div id="grammarView" class="hidden"><div class="wrap" style="padding-top:10px">
+<button class="back-btn" id="grammarBack">→ برگشت</button>
+<div class="lesson-head"><h2>گرامر کامل A1</h2><div class="de">Grammatik A1 komplett</div><p id="grammarProgress"></p></div>
+<div class="grammar-grid" id="grammarGrid"></div><div id="grammarDetail"></div>
+</div></div>
+<div id="careerView" class="hidden"><div class="wrap" style="padding-top:10px">
+<button class="back-btn" id="careerBack">→ برگشت</button>
+<div class="lesson-head"><h2>مسیرهای شغلی آلمان</h2><div class="de">Deutsch für den Beruf</div><p>شش مسیر شغلی با واژه، جمله کاری، تمرین و نقشه راه A1 تا B2. سطح زبان و معادل‌سازی به شغل و ایالت بستگی دارد.</p></div>
+<div class="career-grid" id="careerGrid"></div><div id="careerDetail"></div>
+</div></div>
 <!-- ===================== LESSON ===================== -->
 <div id="lessonView" class="hidden">
   <div class="wrap" style="padding-top:10px">
@@ -6559,7 +6596,9 @@ var state = {
   lastPlayDay: savedProgress.lastPlayDay || "",
   dailyDoneDay: savedProgress.dailyDoneDay || "",
   playDone: (savedProgress.playDone && typeof savedProgress.playDone === "object") ? savedProgress.playDone : {},
-  srs: (savedProgress.srs && typeof savedProgress.srs === "object" && !Array.isArray(savedProgress.srs)) ? savedProgress.srs : {}
+  srs: (savedProgress.srs && typeof savedProgress.srs === "object" && !Array.isArray(savedProgress.srs)) ? savedProgress.srs : {},
+  grammarCorrect: (savedProgress.grammarCorrect && typeof savedProgress.grammarCorrect === "object" && !Array.isArray(savedProgress.grammarCorrect)) ? savedProgress.grammarCorrect : {},
+  careerCorrect: (savedProgress.careerCorrect && typeof savedProgress.careerCorrect === "object" && !Array.isArray(savedProgress.careerCorrect)) ? savedProgress.careerCorrect : {}
 };
 function saveProgress(){
   try{
@@ -6568,7 +6607,7 @@ function saveProgress(){
       correct: state.correct,
       known: state.known,
       xp: state.xp, streak: state.streak, lastPlayDay: state.lastPlayDay,
-      dailyDoneDay: state.dailyDoneDay, playDone: state.playDone, srs: state.srs,
+      dailyDoneDay: state.dailyDoneDay, playDone: state.playDone, srs: state.srs, grammarCorrect: state.grammarCorrect, careerCorrect: state.careerCorrect,
       theme: document.documentElement.getAttribute("data-theme") || savedProgress.theme || undefined
     }));
     localStorage.removeItem(LEGACY_STORAGE_KEY);
@@ -6806,7 +6845,7 @@ function openLesson(i){
   updateLessonNav();
   playMode = "artikel"; syncPlayModes(); startPlay("artikel", false);
   setTab("phrases");
-  $("homeView").classList.add("hidden");
+  $("homeView").classList.add("hidden"); $("grammarView").classList.add("hidden"); $("careerView").classList.add("hidden");
   $("lessonView").classList.remove("hidden");
   window.scrollTo(0,0);
 }
@@ -6820,7 +6859,7 @@ function openReview(){
   updateLessonNav();
   renderCard();
   setTab("cards");
-  $("homeView").classList.add("hidden");
+  $("homeView").classList.add("hidden"); $("grammarView").classList.add("hidden"); $("careerView").classList.add("hidden");
   $("lessonView").classList.remove("hidden");
   window.scrollTo(0,0);
 }
@@ -7383,12 +7422,93 @@ $("resetProgress").addEventListener("click",function(){
   btn.textContent = "پاک‌کردن پیشرفت (تیک‌ها و تمرین‌ها)";
   state.correct = {};
   state.known = {};
-  state.xp = 0; state.streak = 0; state.lastPlayDay = ""; state.dailyDoneDay = ""; state.playDone = {}; state.srs = {}; renderSrsStatus();
+  state.xp = 0; state.streak = 0; state.lastPlayDay = ""; state.dailyDoneDay = ""; state.playDone = {}; state.srs = {}; state.grammarCorrect = {}; state.careerCorrect = {}; renderSrsStatus(); renderGrammar(); renderCareers();
   saveProgress();
   updateProgress();
   if(state.cardOrder.length) renderCard();
   renderExercises();
 });
+
+
+/* ===== گرامر کامل A1 و مسیرهای شغلی — محتوای اصل ===== */
+var GRAMMAR_A1 = [["sein", "ضمیرها و فعل sein", "Personalpronomen und sein", "sein یعنی بودن و بی‌قاعده است. Sie رسمی یعنی شما؛ sie کوچک یعنی او/آن‌ها و از فعل فهمیده می‌شود.", [["ich bin", "من هستم"], ["du bist", "تو هستی"], ["er/sie/es ist", "او هست"], ["wir sind", "ما هستیم"], ["ihr seid", "شما هستید"], ["sie/Sie sind", "آن‌ها/شما هستید"]], [["Ich bin Zugbegleiter.", "من مهماندار قطارم."], ["Sind Sie müde?", "خسته‌اید؟"]], [["Ich ___ aus dem Iran.", ["bin", "bist", "ist"], 0, "با ich شکل bin می‌آید."], ["___ Sie bereit?", ["Bist", "Sind", "Ist"], 1, "Sie رسمی با sind می‌آید."], ["Wir ___ im Zug.", ["seid", "sind", "bin"], 1, "wir + sind"]]], ["haben", "فعل haben", "haben", "haben یعنی داشتن؛ برای سن، وقت، تأخیر و درد هم کاربرد دارد.", [["ich habe", "دارم"], ["du hast", "داری"], ["er/sie/es hat", "دارد"], ["wir haben", "داریم"], ["ihr habt", "دارید"], ["sie/Sie haben", "دارند/دارید"]], [["Der Zug hat Verspätung.", "قطار تأخیر دارد."], ["Ich habe keine Zeit.", "وقت ندارم."]], [["Du ___ ein Ticket.", ["habe", "hast", "hat"], 1, "du + hast"], ["Sie ___ Hunger.", ["hat", "habt", "haben"], 2, "Sie رسمی + haben"], ["Er ___ Kopfschmerzen.", ["hat", "hast", "haben"], 0, "er + hat"]]], ["regular", "صرف فعل‌های باقاعده", "Regelmäßige Verben", "مصدر معمولاً en دارد؛ ریشه را نگه دار و پایان شخص را اضافه کن. بعد از s/ß/x/z برای du فقط t می‌آید.", [["ich -e", "ich lerne"], ["du -st", "du lernst"], ["er/sie/es -t", "er lernt"], ["wir -en", "wir lernen"], ["ihr -t", "ihr lernt"], ["sie/Sie -en", "sie lernen"]], [["Ich arbeite heute.", "امروز کار می‌کنم."], ["Sie wohnen in Maschhad.", "آن‌ها در مشهد زندگی می‌کنند."]], [["Du ___ Deutsch.", ["lerne", "lernst", "lernt"], 1, "du + st"], ["Ihr ___ im Büro.", ["arbeitet", "arbeiten", "arbeite"], 0, "ihr + t"], ["Sie ___ Wasser.", ["trinkt", "trinken", "trinkst"], 1, "Sie + en"]]], ["stem", "فعل‌های با تغییر ریشه", "Verben mit Vokalwechsel", "بعضی فعل‌ها فقط در du و er/sie/es واکه عوض می‌کنند: a→ä، e→i/ie.", [["fahren", "du fährst, er fährt"], ["sprechen", "du sprichst, er spricht"], ["lesen", "du liest, er liest"], ["essen", "du isst, er isst"], ["geben", "du gibst, er gibt"], ["wissen", "ich weiß, du weißt"]], [["Der Zug fährt um sieben.", "قطار ساعت هفت حرکت می‌کند."], ["Sie spricht langsam.", "او آهسته صحبت می‌کند."]], [["Du ___ nach Teheran.", ["fahrst", "fährst", "fahrt"], 1, "a به ä تبدیل می‌شود."], ["Er ___ ein Buch.", ["liest", "lest", "lesen"], 0, "lesen در سوم‌شخص liest است."], ["Ich ___ das nicht.", ["weißt", "weiß", "wissen"], 1, "ich weiß"]]], ["v2", "جایگاه فعل: قانون دوم", "Verbposition 2", "در جمله خبری فعل صرف‌شده همیشه جایگاه دوم است؛ اگر زمان اول بیاید فاعل بعد از فعل می‌آید.", [["فاعل + فعل", "Ich fahre heute."], ["زمان + فعل + فاعل", "Heute fahre ich."], ["مکان + فعل + فاعل", "Im Zug arbeite ich."]], [["Morgen komme ich später.", "فردا دیرتر می‌آیم."], ["Am Abend lerne ich Deutsch.", "عصر آلمانی می‌خوانم."]], [["Heute ___ ich im Zug.", ["arbeite", "ich arbeite", "arbeiten"], 0, "فعل جایگاه دوم است."], ["Morgen ___ der Zug früher.", ["fährt", "fahren", "fährst"], 0, "فاعل der Zug سوم‌شخص است."], ["Im Büro ___ wir Deutsch.", ["lernt", "lernen", "lerne"], 1, "wir + lernen"]]], ["wfrage", "سؤال با کلمه پرسشی", "W-Fragen", "کلمه پرسشی اول، فعل دوم، فاعل بعد از فعل: Wo, Was, Wer, Wann, Warum, Wie, Woher, Wohin, Wie viel.", [["Wo?", "کجا؟"], ["Woher?", "از کجا؟"], ["Wohin?", "به کجا؟"], ["Wann?", "کی؟"], ["Warum?", "چرا؟"], ["Wie viel?", "چقدر/چند؟"]], [["Wo ist Wagen fünf?", "واگن پنج کجاست؟"], ["Woher kommen Sie?", "اهل کجایید؟"]], [["___ kostet das Ticket?", ["Wie viel", "Wo", "Wer"], 0, "قیمت با Wie viel پرسیده می‌شود."], ["___ fahren Sie?", ["Wohin", "Woher", "Was"], 0, "مقصد Wohin است."], ["___ beginnt der Kurs?", ["Wann", "Wer", "Wie"], 0, "زمان Wann است."]]], ["yesno", "سؤال بله/خیر و doch", "Ja/Nein-Fragen und doch", "فعل اول می‌آید. جواب منفی سؤال منفی با doch مثبت می‌شود.", [["Kommst du?", "می‌آیی؟"], ["Ja, ich komme.", "بله می‌آیم."], ["Nein, ich komme nicht.", "نه نمی‌آیم."], ["Doch!", "چرا، اتفاقاً بله!"]], [["Haben Sie ein Ticket?", "بلیت دارید؟"], ["Arbeiten Sie heute nicht? — Doch.", "امروز کار نمی‌کنید؟ — چرا، می‌کنم."]], [["___ du Deutsch?", ["Lernst", "Du lernst", "Lernen"], 0, "در سؤال بله/خیر فعل اول است."], ["Kommst du nicht? — ___ , ich komme.", ["Nein", "Doch", "Nicht"], 1, "پاسخ مثبت به سؤال منفی doch است."], ["___ Sie Hilfe?", ["Brauchen", "Braucht", "Brauchst"], 0, "Sie + brauchen"]]], ["articles", "حرف تعریف معین و نامعین", "Artikel", "der مذکر، die مؤنث/جمع، das خنثی. ein/eine یعنی یک؛ جمع نامعین معمولاً بدون حرف تعریف است.", [["der Zug", "قطار"], ["die Fahrkarte", "بلیت"], ["das Ticket", "بلیت"], ["ein Zug / eine Karte", "یک قطار/کارت"], ["Tickets", "بلیت‌ها"]], [["Das ist ein Bahnhof.", "این یک ایستگاه است."], ["Die Tür ist offen.", "در باز است."]], [["___ Bahnhof ist groß.", ["Der", "Die", "Das"], 0, "Bahnhof مذکر است."], ["Ich brauche ___ Fahrkarte.", ["ein", "eine", "einen"], 1, "Fahrkarte مؤنث و مفعول است؛ eine می‌ماند."], ["Das ist ___ Kind.", ["ein", "eine", "der"], 0, "Kind خنثی است."]]], ["gender-plural", "جنسیت و جمع اسم", "Genus und Plural", "جنسیت را با اسم حفظ کن. نشانه‌ها کمک می‌کنند ولی استثنا دارند؛ جمع‌ها: -e, -er, -en, -s, - یا اوملاوت.", [["-ung, -heit, -keit → die", "die Zeitung"], ["-chen, -lein → das", "das Mädchen"], ["-er شغل → der", "der Lehrer"], ["جمع -en", "die Türen"], ["جمع -er", "die Kinder"], ["جمع بدون پایان", "die Fenster"]], [["Die Übung ist leicht.", "تمرین آسان است."], ["Die Kinder schlafen.", "بچه‌ها خوابند."]], [["جمع das Kind؟", ["die Kinds", "die Kinder", "die Kinde"], 1, "Kind → Kinder"], ["die Zeitung چرا die است؟", ["پایان ung", "جمع است", "خنثی است"], 0, "اسم‌های ung مؤنث‌اند."], ["جمع die Tür؟", ["die Türe", "die Türen", "die Türs"], 1, "Tür → Türen"]]], ["accusative", "حالت مفعولی مستقیم", "Akkusativ", "مفعول مستقیم آکوزاتیو است. فقط der به den و ein به einen عوض می‌شود؛ die/das می‌مانند.", [["der → den", "Ich sehe den Zug."], ["die → die", "Ich sehe die Tür."], ["das → das", "Ich sehe das Kind."], ["ein → einen", "Ich brauche einen Stift."]], [["Ich kaufe einen Kaffee.", "یک قهوه می‌خرم."], ["Sie hat eine Frage.", "او یک سؤال دارد."]], [["Ich sehe ___ Bahnhof.", ["der", "den", "dem"], 1, "مذکر در مفعول den می‌شود."], ["Er braucht ___ Ticket.", ["ein", "einen", "eine"], 1, "Ticket خنثی؛ ein می‌ماند."], ["Wir kennen ___ Frau.", ["die", "den", "der"], 0, "die در مفعول تغییر نمی‌کند."]]], ["acc-pronouns", "ضمیر مفعولی", "Akkusativpronomen", "به جای اسم مفعول: mich, dich, ihn, sie, es, uns, euch, sie/Sie.", [["ich → mich", "مرا"], ["du → dich", "تو را"], ["er → ihn", "او را (مذکر)"], ["sie → sie", "او را (مؤنث)"], ["wir → uns", "ما را"]], [["Ich verstehe Sie nicht.", "حرف شما را نمی‌فهمم."], ["Kennst du ihn?", "او را می‌شناسی؟"]], [["Der Lehrer fragt ___ . (من را)", ["mir", "mich", "ich"], 1, "مفعول مستقیم mich است."], ["Ich sehe ___ . (او، مذکر)", ["ihn", "ihm", "er"], 0, "er در مفعول ihn می‌شود."], ["Hilfst du ___? (ما را) — فعل helfen داتیو می‌خواهد؛ گزینه درست:", ["uns", "wir", "unser"], 0, "شکل uns برای هر دو حالت یکسان است."]]], ["possessive", "ضمیر ملکی", "Possessivartikel", "mein, dein, sein, ihr, unser, euer, Ihr. پایانش مثل ein است: مذکر مفعول meinen، مؤنث meine.", [["mein/meine", "مال من"], ["dein/deine", "مال تو"], ["sein/seine", "مال او"], ["unser/unsere", "مال ما"], ["Ihr/Ihre", "مال شما"]], [["Das ist mein Platz.", "این جای من است."], ["Wo ist Ihre Fahrkarte?", "بلیت شما کجاست؟"]], [["Das ist ___ Tasche. (مال من)", ["mein", "meine", "meinen"], 1, "Tasche مؤنث است: meine"], ["Ich suche ___ Schlüssel. (مالم، مذکر مفعول)", ["mein", "meine", "meinen"], 2, "مذکر مفعول meinen می‌گیرد."], ["Ist das ___ Kind? (مال شما)", ["Ihr", "Ihre", "Ihren"], 0, "Kind خنثی و فاعل: Ihr"]]], ["negation", "نفی با nicht و kein", "nicht und kein", "kein اسم نامعین/بدون حرف تعریف را نفی می‌کند؛ nicht فعل، صفت، قید یا اسم معین را.", [["kein Ticket", "هیچ بلیتی"], ["keine Zeit", "وقت نیست"], ["nicht müde", "خسته نیست"], ["nicht heute", "امروز نه"], ["Das ist nicht mein Platz.", "جای من نیست."]], [["Ich habe keinen Hunger.", "گرسنه نیستم."], ["Der Zug kommt nicht pünktlich.", "قطار سر وقت نمی‌آید."]], [["Ich habe ___ Geld.", ["nicht", "kein", "keine"], 1, "Geld خنثی و نامعین: kein"], ["Sie ist ___ müde.", ["kein", "nicht", "keine"], 1, "صفت با nicht نفی می‌شود."], ["Er hat ___ Bruder.", ["keinen", "nicht", "kein"], 0, "Bruder مذکر مفعول: keinen"]]], ["modal", "فعل‌های وجهی", "Modalverben", "فعل وجهی جایگاه دوم، فعل اصلی مصدر در پایان. können توانستن، müssen مجبور بودن، dürfen اجازه، wollen خواستن، sollen باید/قرار، möchten مایل بودن.", [["ich kann / muss / darf", "می‌توانم/مجبورم/اجازه دارم"], ["du kannst / musst / darfst", ""], ["er kann / muss / darf", ""], ["wir können / müssen / dürfen", ""], ["möchten", "مؤدبانه خواستن"]], [["Ich muss heute arbeiten.", "امروز باید کار کنم."], ["Darf ich hier sitzen?", "اجازه دارم اینجا بنشینم؟"]], [["Sie ___ Deutsch sprechen. (می‌تواند)", ["kann", "kannst", "können"], 0, "sie مفرد kann می‌گیرد."], ["Wir ___ morgen früh aufstehen.", ["muss", "müssen", "musst"], 1, "wir + müssen"], ["___ Sie einen Tee? (مایلید)", ["Möchten", "Möchte", "Möchtest"], 0, "Sie + möchten"]]], ["separable", "فعل جداشدنی", "Trennbare Verben", "پیشوند در جمله ساده به پایان می‌رود: aufstehen → Ich stehe um sechs auf. با فعل وجهی جدا نمی‌شود.", [["aufstehen", "بیدار/بلند شدن"], ["ankommen", "رسیدن"], ["abfahren", "حرکت کردن"], ["einsteigen", "سوار شدن"], ["umsteigen", "تعویض قطار"]], [["Wir steigen in Teheran um.", "در تهران قطار عوض می‌کنیم."], ["Der Zug kommt später an.", "قطار دیرتر می‌رسد."]], [["Ich ___ um sechs ___. (aufstehen)", ["stehe … auf", "aufstehe …", "stehe … an"], 0, "پیشوند auf پایان جمله است."], ["Sie muss früh ___.", ["aufsteht", "aufstehen", "steht auf"], 1, "بعد از muss مصدر کامل می‌آید."], ["Der Zug fährt um sieben ___.", ["an", "ab", "um"], 1, "abfahren یعنی حرکت کردن."]]], ["imperative", "امری مؤدبانه و دوستانه", "Imperativ", "Sie: فعل + Sie. du: ریشه بدون st. ihr: شکل ihr بدون ضمیر. فعل جداشدنی پیشوندش پایان می‌رود.", [["Kommen Sie bitte!", "لطفاً بیایید!"], ["Komm bitte!", "بیا لطفاً!"], ["Kommt bitte!", "بیایید!"], ["Steigen Sie ein!", "سوار شوید!"], ["Seien Sie ruhig!", "آرام باشید!"]], [["Nehmen Sie Platz, bitte.", "بفرمایید بنشینید."], ["Warte hier!", "اینجا صبر کن!"]], [["___ Sie bitte hier! (warten)", ["Warten", "Warte", "Wartet"], 0, "امری Sie شکل مصدر دارد."], ["___ mir bitte! (helfen، دوستانه)", ["Hilfst", "Hilf", "Helfen"], 1, "امری du: Hilf"], ["___ Sie ein! (einsteigen)", ["Steigen … ein", "Einsteigen …", "Steigt … ein"], 0, "پیشوند ein پایان جمله است."]]], ["time-prep", "حرف اضافه زمان", "Zeitpräpositionen", "um ساعت، am روز/بخش روز، im ماه/فصل، von…bis از تا، vor/nach قبل/بعد با داتیو.", [["um sieben Uhr", "ساعت هفت"], ["am Montag / am Abend", "دوشنبه/عصر"], ["im Mai / im Winter", "در ماه مه/زمستان"], ["von Montag bis Freitag", "از دوشنبه تا جمعه"], ["nach dem Essen", "بعد از غذا"]], [["Der Kurs beginnt am Montag.", "کلاس دوشنبه شروع می‌شود."], ["Wir fahren im Sommer.", "تابستان سفر می‌کنیم."]], [["___ acht Uhr beginnt die Arbeit.", ["Am", "Um", "Im"], 1, "ساعت با um می‌آید."], ["___ Freitag arbeite ich nicht.", ["Um", "Im", "Am"], 2, "روز هفته am می‌گیرد."], ["___ Winter ist es kalt.", ["Im", "Am", "Um"], 0, "فصل im می‌گیرد."]]], ["place-prep", "حرف اضافه مکان و جهت", "Ortspräpositionen", "Wo? مکان ثابت داتیو؛ Wohin? حرکت به داخل/روی آکوزاتیو. nach شهر/کشور، zu شخص/مکان، aus از داخل، von از نزد.", [["in der Stadt / in die Stadt", "در شهر/به شهر"], ["auf dem Tisch / auf den Tisch", "روی میز/به روی میز"], ["nach Berlin", "به برلین"], ["zu Hause / nach Hause", "در خانه/به خانه"], ["aus dem Iran", "از ایران"]], [["Ich bin im Zug.", "در قطارم."], ["Ich steige in den Zug ein.", "سوار قطار می‌شوم."]], [["Sie wohnt ___ Maschhad.", ["in", "nach", "zu"], 0, "سکونت in می‌گیرد."], ["Wir fahren ___ Berlin.", ["in", "nach", "aus"], 1, "شهر با nach می‌آید."], ["Das Buch liegt auf ___ Tisch.", ["den", "dem", "der"], 1, "مکان ثابت داتیو: dem"]]], ["dative", "داتیو: به چه کسی؟", "Dativ", "گیرنده داتیو است: dem, der, dem, den+n. ضمیر: mir, dir, ihm, ihr, uns, euch, Ihnen. helfen, danken, gefallen داتیو می‌خواهند.", [["der → dem", "dem Mann"], ["die → der", "der Frau"], ["das → dem", "dem Kind"], ["die (جمع) → den …n", "den Kindern"], ["mit/nach/von/zu/aus/bei/seit + داتیو", "همیشه داتیو"]], [["Ich helfe der Frau.", "به آن خانم کمک می‌کنم."], ["Das gefällt mir.", "از این خوشم می‌آید."]], [["Ich danke ___ . (به شما)", ["Sie", "Ihnen", "Ihr"], 1, "danken داتیو می‌خواهد: Ihnen"], ["Er fährt mit ___ Zug.", ["den", "dem", "der"], 1, "mit همیشه داتیو است."], ["Sie gibt ___ Kind Wasser.", ["das", "dem", "den"], 1, "گیرنده خنثی dem می‌گیرد."]]], ["adjective", "صفت بعد از اسم و قبل از اسم", "Adjektive", "بعد از sein صفت پایان نمی‌گیرد: Der Zug ist schnell. قبل از اسم پایان می‌گیرد؛ در A1 الگوهای پرکاربرد را یاد بگیر.", [["der schnelle Zug", "قطار سریع"], ["die warme Suppe", "سوپ گرم"], ["das kleine Kind", "بچه کوچک"], ["ein schneller Zug", "یک قطار سریع"], ["eine warme Suppe", "یک سوپ گرم"], ["einen schnellen Zug (مفعول)", ""]], [["Die Suppe ist warm.", "سوپ گرم است."], ["Ich trinke einen heißen Tee.", "چای داغ می‌نوشم."]], [["Der Zug ist ___.", ["schnelle", "schnell", "schnellen"], 1, "بعد از sein پایان نمی‌گیرد."], ["Das ist ein ___ Bahnhof.", ["großer", "große", "großes"], 0, "مذکر فاعل با ein پایان er می‌گیرد."], ["Ich sehe den ___ Zug.", ["schnelle", "schnellen", "schneller"], 1, "مذکر مفعول با den پایان en می‌گیرد."]]], ["numbers-time", "عدد، ساعت، تاریخ و قیمت", "Zahlen, Uhrzeit, Datum", "ساعت رسمی: vierzehn Uhr dreißig. تاریخ: am dritten Mai. قیمت: drei Euro fünfzig. ترتیبی اول تا نوزدهم -te، از بیستم -ste.", [["eins, zwei, drei …", "۱،۲،۳"], ["um halb acht", "ساعت هفت‌ونیم"], ["Viertel nach sieben", "هفت و ربع"], ["am 3. Mai", "سوم مه"], ["der erste / der zwanzigste", "اول/بیستم"]], [["Es ist halb neun.", "ساعت هشت‌ونیم است."], ["Mein Geburtstag ist am fünften Juni.", "تولدم پنجم ژوئن است."]], [["halb acht یعنی:", ["۸:۳۰", "۷:۳۰", "۷:۱۵"], 1, "نیم ساعت مانده به هشت."], ["am ___ Mai (سوم)", ["drei", "dritten", "dritte"], 1, "تاریخ ترتیبی داتیو می‌گیرد."], ["Viertel vor neun یعنی:", ["۹:۱۵", "۸:۴۵", "۸:۱۵"], 1, "یک ربع مانده به نه."]]], ["conjunctions", "ربط‌ها و ترتیب جمله", "Konjunktionen", "und, oder, aber, denn ترتیب را عوض نمی‌کنند. weil و dass فعل را پایان می‌برند؛ در پایان A1 برای پل به A2 لازم‌اند.", [["und / oder / aber", "و/یا/اما"], ["denn + فعل دوم", "چون"], ["weil + فعل پایان", "چون"], ["dass + فعل پایان", "که"]], [["Ich bleibe zu Hause, denn ich bin müde.", "خانه می‌مانم چون خسته‌ام."], ["Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.", "آلمانی می‌خوانم چون می‌خواهم در آلمان کار کنم."]], [["Ich komme später, denn der Zug ___ Verspätung.", ["hat", "haben", "hast"], 0, "بعد از denn فعل جایگاه دوم می‌ماند."], ["…, weil ich müde ___.", ["bin", "ist", "sind"], 0, "بعد از weil فعل پایان جمله است."], ["Tee ___ Kaffee?", ["aber", "oder", "denn"], 1, "انتخاب با oder است."]]], ["perfekt", "گذشته Perfekt", "Perfekt", "haben/sein جایگاه دوم و اسم مفعول پایان. حرکت/تغییر حالت با sein؛ بیشتر فعل‌ها با haben. باقاعده ge+ریشه+t.", [["ich habe gelernt", "یاد گرفتم"], ["ich habe gearbeitet", "کار کردم"], ["ich bin gefahren", "رفتم/سفر کردم"], ["ich bin aufgestanden", "بلند شدم"], ["er hat gesprochen", "صحبت کرد"]], [["Gestern habe ich Deutsch gelernt.", "دیروز آلمانی خواندم."], ["Der Zug ist pünktlich angekommen.", "قطار سر وقت رسید."]], [["Ich ___ gestern gearbeitet.", ["bin", "habe", "ist"], 1, "arbeiten با haben می‌آید."], ["Sie ___ nach Hause gefahren.", ["hat", "ist", "haben"], 1, "fahren حرکتی با sein می‌آید."], ["اسم مفعول lernen:", ["gelernt", "lernte", "gelernen"], 0, "ge + lern + t"]]], ["past-esgibt", "گذشته sein/haben و ساخت‌های مهم", "Präteritum, es gibt, man", "در گفتار war و hatte رایج‌اند. es gibt + آکوزاتیو یعنی وجود دارد. man یعنی آدم/مردم به‌طور کلی و فعل مفرد می‌گیرد.", [["ich war / hatte", "بودم/داشتم"], ["wir waren / hatten", "بودیم/داشتیم"], ["Es gibt einen Bahnhof.", "یک ایستگاه هست."], ["Man darf hier nicht rauchen.", "اینجا نباید سیگار کشید."]], [["Gestern war ich müde.", "دیروز خسته بودم."], ["Hier gibt es einen Aufzug.", "اینجا آسانسور هست."]], [["Gestern ___ wir zu Hause.", ["waren", "war", "wart"], 0, "wir + waren"], ["Es gibt ___ Park hier.", ["ein", "einen", "eine"], 1, "Park مذکر مفعول: einen"], ["Man ___ hier leise sein.", ["müssen", "muss", "musst"], 1, "man فعل مفرد می‌گیرد."]]], ["gern-compare", "gern و مقایسه", "gern, Komparativ", "gern یعنی با علاقه؛ lieber ترجیح، am liebsten بیشترین. مقایسه -er als؛ برترین am …-sten.", [["gern / lieber / am liebsten", "با علاقه/ترجیحاً/بیش از همه"], ["schneller als", "سریع‌تر از"], ["am schnellsten", "سریع‌ترین"], ["gut / besser / am besten", "خوب/بهتر/بهترین"], ["viel / mehr / am meisten", "زیاد/بیشتر/بیشترین"]], [["Ich trinke lieber Tee als Kaffee.", "چای را به قهوه ترجیح می‌دهم."], ["Der Zug ist schneller als der Bus.", "قطار از اتوبوس سریع‌تر است."]], [["Tee ist ___ als Kaffee. (گرم‌تر)", ["wärmer", "warmsten", "am wärmsten"], 0, "مقایسه دو چیز -er als است."], ["Ich fahre ___ Zug. (بیش از همه دوست دارم)", ["gern", "lieber", "am liebsten"], 2, "بیشترین ترجیح am liebsten است."], ["gut → ___ → am besten", ["guter", "besser", "mehr"], 1, "شکل بی‌قاعده besser است."]]], ["determiners", "dieser، welcher و was für ein", "Demonstrativ und Frageartikel", "dies- یعنی این و welch- یعنی کدام؛ پایانشان مثل der/die/das است. was für ein یعنی چه نوعی.", [["dieser Zug", "این قطار"], ["diese Karte", "این کارت"], ["welches Ticket?", "کدام بلیت؟"], ["Was für ein Zug ist das?", "این چه قطاری است؟"]], [["Welchen Platz haben Sie?", "کدام صندلی را دارید؟"], ["Diese Tür ist geschlossen.", "این در بسته است."]], [["___ Zug fährt nach Berlin? (کدام)", ["Welcher", "Welche", "Welches"], 0, "Zug مذکر فاعل است."], ["Ich nehme ___ Platz. (این، مذکر مفعول)", ["dieser", "diesen", "diese"], 1, "مذکر مفعول diesen می‌گیرد."], ["Was für ___ Karte ist das? (مؤنث)", ["ein", "eine", "einen"], 1, "Karte مؤنث است."]]]];
+var CAREER_TRACKS = [["pflege", "پرستاری و پزشکی", "Pflege und Medizin", "برای Pflege معمولاً آلمانی قوی، مدرک و معادل‌سازی لازم است؛ سطح دقیق به ایالت و شغل بستگی دارد. این ماژول فقط شروع زبان کاری است، نه وعده استخدام.", ["der Patient / die Patientin — بیمار", "der Schmerz — درد", "das Fieber — تب", "die Tablette — قرص", "der Blutdruck — فشار خون", "die Wunde — زخم"], [["Wo haben Sie Schmerzen?", "کجا درد دارید؟"], ["Ich messe Ihren Blutdruck.", "فشار خونتان را می‌گیرم."], ["Bitte trinken Sie Wasser.", "لطفاً آب بنوشید."]], [["بیمار مؤنث:", ["die Patientin", "der Patientin", "das Patientin"], 0, "شکل مؤنث Patientin با die است."], ["Ich messe Ihren ___.", ["Blutdruck", "Schmerz", "Fieber"], 0, "فشار خون اندازه گرفته می‌شود."], ["Wo haben Sie ___?", ["Schmerzen", "Tablette", "Wunde"], 0, "پرسش درد Schmerzen است."]], "A1: معرفی و علائم ساده → A2: بدن، دارو و دستور → B1: شرح حال و گزارش → B2: زبان تخصصی و آزمون/معادل‌سازی."], ["it", "فناوری اطلاعات", "IT und Software", "برای IT زبان انگلیسی کمک می‌کند، ولی آلمانی برای تیم، مشتری و زندگی روزمره مزیت است.", ["der Computer — رایانه", "das Programm — برنامه", "der Fehler — خطا", "das Passwort — رمز", "die Datei — فایل", "das Netzwerk — شبکه"], [["Das Programm startet nicht.", "برنامه اجرا نمی‌شود."], ["Ich prüfe den Fehler.", "خطا را بررسی می‌کنم."], ["Bitte speichern Sie die Datei.", "لطفاً فایل را ذخیره کنید."]], [["خطا:", ["der Fehler", "die Datei", "das Passwort"], 0, "Fehler یعنی خطا."], ["Ich ___ die Datei. (ذخیره می‌کنم)", ["speichere", "prüfe", "starte"], 0, "speichern یعنی ذخیره کردن."], ["Das Passwort ist ___. (اشتباه)", ["falsch", "schnell", "offen"], 0, "falsch یعنی اشتباه."]], "A1: ابزار و مشکل ساده → A2: تیکت و جلسه → B1: توضیح راه‌حل → B2: مصاحبه و مستندسازی."], ["design", "طراحی، جواهر و صنایع خلاق", "Design und Schmuck", "برای طراحی و جواهرسازی نمونه‌کار و واژه مواد، اندازه و مشتری مهم است.", ["der Ring — انگشتر", "das Gold — طلا", "der Stein — سنگ", "die Größe — اندازه", "das Muster — طرح/الگو", "der Kunde / die Kundin — مشتری"], [["Der Ring ist aus Gold.", "انگشتر از طلاست."], ["Welche Größe brauchen Sie?", "چه اندازه‌ای لازم دارید؟"], ["Ich zeige Ihnen das Muster.", "طرح را به شما نشان می‌دهم."]], [["طلا:", ["das Gold", "der Stein", "die Größe"], 0, "Gold خنثی است."], ["Welche ___ brauchen Sie?", ["Größe", "Muster", "Kunde"], 0, "اندازه Größe است."], ["Der Ring ist ___ Gold.", ["aus", "mit", "zu"], 0, "جنس با aus گفته می‌شود."]], "A1: مواد و اندازه → A2: سفارش مشتری → B1: ارائه طرح → B2: قرارداد و برند."], ["bau", "معماری، عمران و ساختمان", "Architektur und Bau", "برای عمران و معماری، مدرک، تجربه و شناخت مقررات آلمان مهم است؛ زبان کاری B1/B2 هدف واقع‌بینانه است.", ["die Baustelle — کارگاه ساختمانی", "der Plan — نقشه/برنامه", "die Wand — دیوار", "das Dach — سقف", "die Brücke — پل", "die Sicherheit — ایمنی"], [["Der Plan ist fertig.", "نقشه آماده است."], ["Bitte tragen Sie einen Helm.", "لطفاً کلاه ایمنی بپوشید."], ["Die Brücke ist lang.", "پل طولانی است."]], [["کارگاه ساختمانی:", ["die Baustelle", "die Wand", "das Dach"], 0, "Baustelle یعنی کارگاه."], ["Bitte tragen Sie einen ___.", ["Helm", "Plan", "Stein"], 0, "کلاه ایمنی Helm است."], ["Die ___ ist aus Beton. (پل)", ["Brücke", "Sicherheit", "Wand"], 0, "Brücke یعنی پل."]], "A1: مصالح و ایمنی → A2: نقشه و اندازه → B1: گزارش کارگاه → B2: مقررات و جلسه فنی."], ["rail", "راه‌آهن و حمل‌ونقل", "Bahn und Transport", "تجربه مهمانداری مزیت توست؛ برای نقش‌های ایمنی‌محور سطح زبان و آموزش رسمی تعیین‌کننده است.", ["der Fahrgast — مسافر", "die Abfahrt — حرکت", "die Ankunft — رسیدن", "das Gleis — خط/سکو", "die Verspätung — تأخیر", "die Sicherheit — ایمنی"], [["Der Zug fährt von Gleis drei ab.", "قطار از خط سه حرکت می‌کند."], ["Bitte steigen Sie ein.", "لطفاً سوار شوید."], ["Wir haben zehn Minuten Verspätung.", "ده دقیقه تأخیر داریم."]], [["تأخیر:", ["die Verspätung", "die Ankunft", "das Gleis"], 0, "Verspätung یعنی تأخیر."], ["Bitte steigen Sie ___.", ["ein", "aus dem", "ab"], 0, "سوار شدن einsteigen است."], ["Der Zug fährt von ___ drei ab.", ["Gleis", "Fahrgast", "Sicherheit"], 0, "خط قطار Gleis است."]], "A1: مسافر و سکو → A2: تأخیر و ایمنی → B1: اعلام و گزارش → B2: آموزش تخصصی."], ["service", "خدمات، فروش و مهمان‌نوازی", "Service und Verkauf", "برای شروع سریع‌تر در آلمان، خدمات و فروش با A2/B1 قابل دسترس‌ترند؛ قرارداد و حقوق را قبل از قبول بررسی کن.", ["der Kunde / die Kundin — مشتری", "der Preis — قیمت", "die Rechnung — صورتحساب", "das Angebot — پیشنهاد/آفر", "die Öffnungszeit — ساعت کاری", "die Reklamation — شکایت/برگشت"], [["Kann ich Ihnen helfen?", "می‌توانم کمکتان کنم؟"], ["Das kostet zwanzig Euro.", "این بیست یورو است."], ["Die Rechnung, bitte.", "صورتحساب لطفاً."]], [["قیمت:", ["der Preis", "die Rechnung", "das Angebot"], 0, "Preis یعنی قیمت."], ["Kann ich Ihnen ___?", ["helfen", "kosten", "zahlen"], 0, "پیشنهاد کمک helfen است."], ["Die ___, bitte. (صورتحساب)", ["Rechnung", "Öffnungszeit", "Reklamation"], 0, "Rechnung صورتحساب است."]], "A1: قیمت و درخواست → A2: شکایت و زمان‌بندی → B1: فروش و مذاکره → B2: مدیریت مشتری."]];
+function moduleDone(store, id, total){ var n=0; for(var i=0;i<total;i++) if(store[id+"#"+i]) n++; return n; }
+function renderGrammar(){
+  var grid=$("grammarGrid"); if(!grid) return; grid.innerHTML="";
+  var done=0;
+  GRAMMAR_A1.forEach(function(m,i){
+    var n=moduleDone(state.grammarCorrect,m[0],m[6].length); if(n===m[6].length) done++;
+    var b=document.createElement("button"); b.className="module-btn"+(n===m[6].length?" done":"");
+    b.innerHTML="<b>"+faNum(i+1)+". "+m[1]+" "+(n===m[6].length?"✓":"")+"</b><span class='de'>"+m[2]+"</span><br><span>تمرین "+faNum(n)+" از "+faNum(m[6].length)+"</span>";
+    b.addEventListener("click",function(){ openGrammar(i); }); grid.appendChild(b);
+  });
+  $("grammarProgress").textContent=faNum(GRAMMAR_A1.length)+" قاعده A1 · "+faNum(done)+" قاعده کامل شده · هر قاعده توضیح فارسی، جدول، مثال و ۳ تمرین دارد.";
+  $("grammarSummary").textContent=faNum(GRAMMAR_A1.length)+" قاعده A1 با توضیح فارسی و تمرین؛ "+faNum(done)+" قاعده کامل شده است.";
+}
+function exerciseHtml(kind,id,exercises){
+  return exercises.map(function(e,j){
+    return "<div class='ex'><div class='ex-type'>تمرین "+faNum(j+1)+"</div><div class='ex-q'><span class='de'>"+e[0]+"</span></div><div class='opts'>"+
+      e[1].map(function(o,k){ return "<button class='opt' data-kind='"+kind+"' data-id='"+id+"' data-j='"+j+"' data-k='"+k+"'><span class='de'>"+o+"</span></button>"; }).join("")+
+      "</div><div class='feedback' id='fb-"+kind+"-"+id+"-"+j+"'></div></div>";
+  }).join("");
+}
+function bindModuleExercises(kind, modules){
+  document.querySelectorAll("[data-kind='"+kind+"']").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-id"), j=+btn.getAttribute("data-j"), k=+btn.getAttribute("data-k");
+      var mod=modules.filter(function(m){return m[0]===id;})[0]; var ex=kind==="grammar"?mod[6][j]:mod[6][j];
+      var store=kind==="grammar"?state.grammarCorrect:state.careerCorrect;
+      var fb=$("fb-"+kind+"-"+id+"-"+j); var ok=k===ex[2];
+      btn.classList.add(ok?"correct":"wrong");
+      fb.className="feedback show "+(ok?"ok":"no");
+      fb.textContent=(ok?"آفرین ✓ ":"نه. ")+ex[3];
+      if(ok){ store[id+"#"+j]=true; saveProgress(); awardXp(kind+"|"+id+"|"+j,5); if(kind==="grammar") renderGrammar(); else renderCareers(); }
+    });
+  });
+}
+function openGrammar(i){
+  var m=GRAMMAR_A1[i];
+  $("grammarDetail").innerHTML="<section class='detail-box'><h3>"+faNum(i+1)+". "+m[1]+"</h3><div class='de'>"+m[2]+"</div><p>"+m[3]+"</p>"+
+    "<table>"+m[4].map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>";}).join("")+"</table>"+
+    m[5].map(function(e){return "<div class='example-line'><div class='de'>"+e[0]+"</div><div>"+e[1]+"</div></div>";}).join("")+
+    exerciseHtml("grammar",m[0],m[6])+
+    "<div class='lesson-nav'><button class='ctl' id='grammarPrev'>→ قاعده قبلی</button><span class='nav-pos'>"+faNum(i+1)+" از "+faNum(GRAMMAR_A1.length)+"</span><button class='ctl' id='grammarNext'>قاعده بعدی ←</button></div></section>";
+  bindModuleExercises("grammar",GRAMMAR_A1);
+  $("grammarPrev").disabled=i===0; $("grammarNext").disabled=i===GRAMMAR_A1.length-1;
+  $("grammarPrev").addEventListener("click",function(){ if(i>0) openGrammar(i-1); });
+  $("grammarNext").addEventListener("click",function(){ if(i<GRAMMAR_A1.length-1) openGrammar(i+1); });
+  $("grammarDetail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderCareers(){
+  var grid=$("careerGrid"); if(!grid) return; grid.innerHTML="";
+  CAREER_TRACKS.forEach(function(m,i){
+    var n=moduleDone(state.careerCorrect,m[0],m[6].length);
+    var b=document.createElement("button"); b.className="module-btn"+(n===m[5].length?" done":"");
+    b.innerHTML="<b>"+m[1]+" "+(n===m[5].length?"✓":"")+"</b><span class='de'>"+m[2]+"</span><br><span>ماژول شروع · تمرین "+faNum(n)+" از "+faNum(m[6].length)+"</span>";
+    b.addEventListener("click",function(){ openCareer(i); }); grid.appendChild(b);
+  });
+}
+function openCareer(i){
+  var m=CAREER_TRACKS[i];
+  $("careerDetail").innerHTML="<section class='detail-box'><h3>"+m[1]+"</h3><div class='de'>"+m[2]+"</div><p>"+m[3]+"</p>"+
+    "<div class='vocab-list'>"+m[4].map(function(v){return "<span class='de'>"+v+"</span>";}).join("")+"</div>"+
+    m[5].map(function(e){return "<div class='example-line'><div class='de'>"+e[0]+"</div><div>"+e[1]+"</div></div>";}).join("")+
+    exerciseHtml("career",m[0],m[6])+"<div class='roadmap'>نقشه راه: "+m[7]+"</div></section>";
+  bindModuleExercises("career",CAREER_TRACKS);
+  $("careerDetail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showOnly(id){
+  ["homeView","lessonView","grammarView","careerView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
+  window.scrollTo(0,0);
+}
+$("grammarBtn").addEventListener("click",function(){ renderGrammar(); showOnly("grammarView"); });
+$("grammarOpen").addEventListener("click",function(){ renderGrammar(); showOnly("grammarView"); });
+$("careerBtn").addEventListener("click",function(){ renderCareers(); showOnly("careerView"); });
+$("careerOpen").addEventListener("click",function(){ renderCareers(); showOnly("careerView"); });
+$("grammarBack").addEventListener("click",function(){ showOnly("homeView"); updateProgress(); });
+$("careerBack").addEventListener("click",function(){ showOnly("homeView"); updateProgress(); });
+renderGrammar(); renderCareers();
 
 updateProgress();
 </script>
