@@ -6942,6 +6942,41 @@ function shuffleArr(a){
   for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
   return a;
 }
+/* انتخاب متعادل آرتیکل: در هر دور ۵تایی سهمیه ۲،۲،۱ بین der/die/das
+   تا هیچ‌وقت هر پنج جواب یک آرتیکل نشود. آرتیکلی که سهمیه ۱ می‌گیرد
+   در چالش روزانه بر اساس تاریخ می‌چرخد و در بازی عادی تصادفی است. */
+function pickArtikel(vocab, daily){
+  var arts = ["der","die","das"];
+  var single;
+  if(daily){
+    var seed = 0, key = todayKey();
+    for(var i=0;i<key.length;i++) seed = (seed * 31 + key.charCodeAt(i)) % 1000003;
+    single = arts[seed % 3];
+  } else {
+    single = arts[Math.floor(Math.random()*3)];
+  }
+  var pools = {};
+  arts.forEach(function(a){
+    pools[a] = shuffleArr(vocab.filter(function(v){ return v[0] === a; }));
+  });
+  var picked = [];
+  arts.forEach(function(a){
+    var quota = (a === single) ? 1 : 2;
+    picked = picked.concat(pools[a].slice(0, quota));
+  });
+  /* اگر درسی آرتیکلی کم داشت، از بقیهٔ واژه‌ها پر کن */
+  if(picked.length < 5){
+    var rest = shuffleArr(vocab.filter(function(v){ return picked.indexOf(v) < 0; }));
+    picked = picked.concat(rest.slice(0, 5 - picked.length));
+  }
+  /* چیدمان تصادفی بدون دو آرتیکل یکسان پشت سر هم */
+  for(var attempt=0; attempt<60; attempt++){
+    var out = shuffleArr(picked), ok = true;
+    for(var k=1;k<out.length;k++) if(out[k][0] === out[k-1][0]){ ok = false; break; }
+    if(ok) return out;
+  }
+  return shuffleArr(picked);
+}
 var playMode = "artikel", playDaily = false, playRound = 0, playScore = 0, playItems = [], playTimer = null;
 function syncPlayModes(){
   document.querySelectorAll(".play-mode").forEach(function(b){
@@ -6960,7 +6995,7 @@ function startPlay(mode, daily){
   playMode = mode; playDaily = !!daily; playRound = 0; playScore = 0;
   syncPlayModes();
   var l = LESSONS[state.lesson];
-  if(mode === "artikel") playItems = shuffleArr(l.vocab).slice(0,5);
+  if(mode === "artikel") playItems = pickArtikel(l.vocab, daily);
   else if(mode === "build") playItems = shuffleArr(l.phrases.filter(function(p){ return p[0].split(/\s+/).length >= 3; })).slice(0,5);
   else if(mode === "listen") playItems = shuffleArr(l.phrases.map(function(p,pi){ return {p:p, pi:pi}; })).slice(0,5);
   else playItems = shuffleArr(l.phrases.map(function(p,pi){ return {p:p, pi:pi}; })
