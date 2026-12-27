@@ -306,9 +306,10 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
     <section id="tab-phrases">
       <div class="role-filter" id="roleFilter">
         <button class="chip" data-role="all" aria-pressed="true">همه</button>
-        <button class="chip" data-role="attendant" aria-pressed="false">جمله‌های مهماندار</button>
-        <button class="chip" data-role="passenger" aria-pressed="false">جمله‌های مسافر</button>
+        <button class="chip" data-role="attendant" aria-pressed="false">جمله‌های مهماندار (مرد)</button>
+        <button class="chip" data-role="passenger" aria-pressed="false">جمله‌های مسافر (خانم)</button>
       </div>
+      <p class="mini" style="margin:0 0 12px">صدای مهماندار مرد و صدای مسافر خانم است؛ اگر گوشی فقط یک صدای آلمانی داشته باشد، زیر و بمی صدا متفاوت می‌شود.</p>
       <div id="phraseList"></div>
       <div class="tip" id="grammarTip"></div>
     </section>
@@ -1797,19 +1798,57 @@ function updateProgress(){
   renderPath();
 }
 
-/* ===== تلفظ آلمانی ===== */
-function speak(text){
+/* ===== تلفظ آلمانی: مهماندار مرد، مسافر خانم ===== */
+var FEMALE_VOICE_HINTS = ["katja","hedda","amala","seraphina","anna","petra","helena","marlene","vicki","female","woman","frau","weiblich"];
+var MALE_VOICE_HINTS = ["stefan","conrad","killian","florian","markus","yannick","klaus","dieter","male","man","herr","männlich","mannlich"];
+function voiceGender(voice){
+  var name = ((voice && voice.name) || "").toLowerCase();
+  /* female را قبل از male چک کن، چون «female» شامل «male» است. */
+  if(FEMALE_VOICE_HINTS.some(function(h){ return name.indexOf(h) >= 0; })) return "female";
+  if(MALE_VOICE_HINTS.some(function(h){ return name.indexOf(h) >= 0; })) return "male";
+  return "";
+}
+function pickGermanVoices(){
+  var voices = window.speechSynthesis.getVoices().filter(function(v){
+    return v.lang && v.lang.toLowerCase().indexOf("de") === 0;
+  });
+  var male = null, female = null;
+  voices.forEach(function(v){
+    var g = voiceGender(v);
+    if(g === "male" && !male) male = v;
+    if(g === "female" && !female) female = v;
+  });
+  /* اگر فقط یکی شناخته شد، برای نقش دیگر صدای آلمانی متفاوتی بردار. */
+  if(!male) male = voices.filter(function(v){ return v !== female; })[0] || female || null;
+  if(!female) female = voices.filter(function(v){ return v !== male; })[0] || male || null;
+  return {male:male, female:female};
+}
+function speak(text, role){
   if(!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   var u = new SpeechSynthesisUtterance(text);
-  u.lang = "de-DE"; u.rate = 0.85;
-  var voices = window.speechSynthesis.getVoices();
-  for(var i=0;i<voices.length;i++){
-    if(voices[i].lang && voices[i].lang.toLowerCase().indexOf("de")===0){ u.voice = voices[i]; break; }
+  u.lang = "de-DE";
+  var picked = pickGermanVoices();
+  var distinct = picked.male && picked.female && picked.male !== picked.female;
+  if(role === "attendant"){
+    u.voice = picked.male || undefined;
+    u.pitch = distinct ? 0.9 : 0.72;
+    u.rate = 0.84;
+  }else if(role === "passenger"){
+    u.voice = picked.female || undefined;
+    u.pitch = distinct ? 1.06 : 1.22;
+    u.rate = 0.88;
+  }else{
+    u.voice = picked.female || picked.male || undefined;
+    u.pitch = 1;
+    u.rate = 0.85;
   }
   window.speechSynthesis.speak(u);
 }
-if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); }
+if("speechSynthesis" in window){
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
+}
 
 /* ===== مسیر درس‌ها ===== */
 function renderPath(){
@@ -1913,7 +1952,7 @@ $("startA2Btn").addEventListener("click",function(){
 $("reviewBtn").addEventListener("click",openReview);
 
 /* ===== جمله‌ها ===== */
-var ROLE_FA = {attendant:"مهماندار", passenger:"مسافر", both:"هر دو"};
+var ROLE_FA = {attendant:"مهماندار (مرد)", passenger:"مسافر (خانم)", both:"هر دو"};
 function renderPhrases(){
   var l=LESSONS[state.lesson], box=$("phraseList"); box.innerHTML="";
   l.phrases.forEach(function(p){
@@ -1922,8 +1961,8 @@ function renderPhrases(){
     div.innerHTML =
       '<div class="phrase-body"><span class="role-tag">'+ROLE_FA[p[2]]+'</span>'+
       '<div class="de">'+p[0]+'</div><div class="fa">'+p[1]+'</div></div>'+
-      '<button class="speak" aria-label="تلفظ جمله"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6" fill="none" stroke="#231600" stroke-width="2" stroke-linecap="round"/></svg></button>';
-    div.querySelector(".speak").addEventListener("click",function(){ speak(p[0]); });
+      '<button class="speak" aria-label="تلفظ جمله با صدای '+ROLE_FA[p[2]]+'"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6" fill="none" stroke="#231600" stroke-width="2" stroke-linecap="round"/></svg></button>';
+    div.querySelector(".speak").addEventListener("click",function(){ speak(p[0], p[2] === "both" ? "attendant" : p[2]); });
     box.appendChild(div);
   });
 }
