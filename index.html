@@ -280,7 +280,7 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
     </section>
 
     <h2 class="section">مسیر درس‌ها</h2>
-    <p class="section-sub">اول شش ایستگاه A1، بعد بخش A2؛ هر درس جمله‌ها، فلش‌کارت و تمرین خودش را دارد. روی هر درس بزن تا شروع کنی.</p>
+    <p class="section-sub">اول هفت درس A1 با یک مرور پایانی، بعد بخش A2؛ هر درس جمله‌ها، فلش‌کارت و تمرین خودش را دارد. روی هر درس بزن تا شروع کنی.</p>
     <ol class="path" id="lessonPath"></ol>
 
     <footer class="note">همهٔ جمله‌ها، مثال‌ها و تمرین‌ها اصل و مخصوص تمرین شخصی نوشته شده‌اند؛ فقط از موضوع‌های کلی سطح A2 الهام گرفته شده است.</footer>
@@ -569,6 +569,52 @@ var LESSONS = [
      answer:1,why:"Mir ist schlecht یعنی «حالم بد است / تهوع دارم»."}
   ]
 },
+{
+  level:"A1",
+  title:"مرور A1: از معرفی تا قطار", titleDe:"A1-Wiederholung",
+  intro:"مرور سریع پایه‌های A1: معرفی، شهر و زبان، خانواده، خوردن و آشامیدن، ساعت و فعل‌های وجهی؛ همه با جمله‌های تازه.",
+  icon:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 7h6M9 11h4"/>',
+  phrases:[
+    ["Ich heiße Mohammad Javad und komme aus dem Iran.","اسم من محمدجواد است و از ایران می‌آیم.","both"],
+    ["Ich wohne in Maschhad und spreche Persisch.","در مشهد زندگی می‌کنم و فارسی صحبت می‌کنم.","both"],
+    ["Meine Frau lernt auch Deutsch.","همسرم هم آلمانی یاد می‌گیرد.","both"],
+    ["Ich möchte einen Tee, bitte.","یک چای می‌خواهم لطفاً.","passenger"],
+    ["Der Zug fährt um neun Uhr ab.","قطار ساعت نه حرکت می‌کند.","both"],
+    ["Können Sie mir bitte helfen?","می‌توانید لطفاً به من کمک کنید؟","passenger"],
+    ["Ich muss heute arbeiten.","امروز باید کار کنم.","both"],
+    ["Wie spät ist es?","ساعت چند است؟","both"]
+  ],
+  vocab:[
+    ["der","Name","die Namen","نام / اسم","Mein Name ist Mohammad Javad.","اسم من محمدجواد است."],
+    ["die","Stadt","die Städte","شهر","Maschhad ist eine große Stadt.","مشهد شهر بزرگی است."],
+    ["das","Essen","die Essen","غذا","Das Essen ist fertig.","غذا آماده است."],
+    ["die","Zeit","die Zeiten","زمان / وقت","Ich habe heute keine Zeit.","امروز وقت ندارم."],
+    ["der","Tag","die Tage","روز","Der Tag ist lang.","روز طولانی است."],
+    ["die","Woche","die Wochen","هفته","Die Woche hat sieben Tage.","هفته هفت روز دارد."]
+  ],
+  tip:"مرور پایه‌ها: معرفی با <span class='de'>Ich heiße …</span> و <span class='de'>Ich komme aus …</span>، شهر با <span class='de'>in</span>، ساعت با <span class='de'>um … Uhr</span> و درخواست مؤدبانه با <span class='de'>Ich möchte …</span> و <span class='de'>Können Sie …?</span> فعل وجهی در جایگاه دوم می‌آید و فعل اصلی به شکل مصدر به پایان جمله می‌رود: <span class='de'>Ich muss heute arbeiten.</span>",
+  exercises:[
+    {type:"معرفی",q:"<span class='de'>Ich ___ Mohammad Javad.</span>",
+     opts:["<span class='de'>heiße</span>","<span class='de'>heißt</span>","<span class='de'>heißen</span>"],
+     answer:0,why:"با ich فعل heiße می‌آید: Ich heiße …"},
+    {type:"مبدأ",q:"«از ایران می‌آیم» کدام است؟",
+     opts:["<span class='de'>Ich wohne aus dem Iran.</span>","<span class='de'>Ich komme aus dem Iran.</span>","<span class='de'>Ich spreche aus dem Iran.</span>"],
+     answer:1,why:"kommen aus یعنی «اهل جایی بودن / از جایی آمدن»."},
+    {type:"ساعت",q:"<span class='de'>Der Zug fährt ___ neun Uhr ab.</span>",
+     opts:["<span class='de'>in</span>","<span class='de'>um</span>","<span class='de'>aus</span>"],
+     answer:1,why:"ساعت دقیق با um می‌آید: um neun Uhr."},
+    {type:"فعل وجهی",q:"کدام جمله درست است؟",
+     opts:["<span class='de'>Ich muss heute arbeiten.</span>","<span class='de'>Ich muss arbeiten heute ich.</span>","<span class='de'>Ich arbeiten muss heute.</span>"],
+     answer:0,why:"فعل وجهی دوم است و فعل اصلی مصدر در پایان می‌آید."},
+    {type:"درخواست مؤدبانه",q:"<span class='de'>Können Sie mir bitte helfen?</span> یعنی چه؟",
+     opts:["می‌توانید لطفاً به من کمک کنید؟","باید به من کمک کنید.","کمک نمی‌خواهم."],
+     answer:0,why:"Können Sie …? درخواست مؤدبانه است."},
+    {type:"حرف تعریف",q:"حرف تعریف <span class='de'>Stadt</span> کدام است؟",
+     opts:["<span class='de'>der</span>","<span class='de'>die</span>","<span class='de'>das</span>"],
+     answer:1,why:"شهر مؤنث است: die Stadt، جمعش die Städte."}
+  ]
+}
+,
 {
   level:"A2",
   title:"آلمانی در جهان", titleDe:"Deutsch global",
