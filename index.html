@@ -8,7 +8,7 @@
 <title>آلمانی روی ریل</title>
 <script>
 try{
-  var savedTheme = JSON.parse(localStorage.getItem("almny-rwy-ryl-progress-v1") || "{}").theme;
+  var savedTheme = (JSON.parse(localStorage.getItem("almny-rwy-ryl-progress-v2") || "null") || JSON.parse(localStorage.getItem("almny-rwy-ryl-progress-v1") || "{}")).theme;
   if(savedTheme === "dark" || savedTheme === "light"){
     document.documentElement.setAttribute("data-theme", savedTheme);
   }
@@ -275,7 +275,7 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
       </div>
       <div class="progress-foot">
         <span class="saved-note">پیشرفت روی همین مرورگر ذخیره می‌شود و بعد از بستن صفحه هم می‌ماند.</span>
-        <button class="reset-btn" id="resetProgress">پاک‌کردن پیشرفت</button>
+        <button class="reset-btn" id="resetProgress">پاک‌کردن پیشرفت (تیک‌ها و تمرین‌ها)</button>
       </div>
     </section>
 
@@ -1735,33 +1735,57 @@ renderThemeToggle();
    تمرین‌های درست، واژه‌های «بلدم» و تم روز/شب ذخیره می‌شوند تا بعد از
    بستن و بازکردن صفحه بمانند. اگر مرورگر اجازهٔ ذخیره ندهد، اپ بدون
    ذخیره و فقط در همان جلسه کار می‌کند. */
-var STORAGE_KEY = "almny-rwy-ryl-progress-v1";
-function loadSaved(){
+var STORAGE_KEY = "almny-rwy-ryl-progress-v2";
+var LEGACY_STORAGE_KEY = "almny-rwy-ryl-progress-v1";
+/* شناسهٔ پایدار: به شمارهٔ درس/کارت وابسته نیست تا با جابه‌جایی درس‌ها تیک‌ها قاطی نشوند. */
+LESSONS.forEach(function(l){
+  l.vocab.forEach(function(v){ v._id = l.titleDe + "|" + v[0] + " " + v[1]; });
+});
+function correctKey(i,j){ return LESSONS[i].titleDe + "#ex" + j; }
+function loadSavedKey(key){
   try{
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return {};
+    var raw = localStorage.getItem(key);
+    if(!raw) return null;
     var data = JSON.parse(raw);
-    return (data && typeof data === "object") ? data : {};
-  }catch(e){ return {}; }
+    return (data && typeof data === "object" && !Array.isArray(data)) ? data : null;
+  }catch(e){ return null; }
 }
-var savedProgress = loadSaved();
+var savedV2 = loadSavedKey(STORAGE_KEY);
+var savedLegacy = savedV2 ? null : loadSavedKey(LEGACY_STORAGE_KEY);
+var savedProgress = savedV2 || savedLegacy || {};
+var migratingLegacy = !savedV2 && !!savedLegacy;
 function cleanCorrect(obj){
   var out = {};
-  if(obj && typeof obj === "object"){
+  if(obj && typeof obj === "object" && !Array.isArray(obj)){
     Object.keys(obj).forEach(function(k){
-      var m = /^(\d+)-(\d+)$/.exec(k);
-      if(m && obj[k] === true && LESSONS[+m[1]] && LESSONS[+m[1]].exercises[+m[2]]) out[k] = true;
+      if(obj[k] !== true) return;
+      var legacy = /^(\d+)-(\d+)$/.exec(k);
+      if(legacy && LESSONS[+legacy[1]] && LESSONS[+legacy[1]].exercises[+legacy[2]]){
+        out[correctKey(+legacy[1], +legacy[2])] = true;
+        return;
+      }
+      LESSONS.forEach(function(l,i){
+        l.exercises.forEach(function(_,j){ if(k === correctKey(i,j)) out[k] = true; });
+      });
     });
   }
   return out;
 }
 function cleanKnown(obj){
-  var words = {};
-  LESSONS.forEach(function(l){ l.vocab.forEach(function(v){ words[v[1]] = true; }); });
+  var byId = {}, byWord = {};
+  LESSONS.forEach(function(l){ l.vocab.forEach(function(v){ byId[v._id] = true; byWord[v[1]] = v._id; }); });
   var out = {};
-  if(obj && typeof obj === "object"){
-    Object.keys(obj).forEach(function(k){ if(obj[k] === true && words[k]) out[k] = true; });
+  if(obj && typeof obj === "object" && !Array.isArray(obj)){
+    Object.keys(obj).forEach(function(k){
+      if(obj[k] !== true) return;
+      if(byId[k]) out[k] = true;
+      else if(byWord[k]) out[byWord[k]] = true; /* مهاجرت کلید قدیمیِ فقط‌واژه */
+    });
   }
+  /* دادهٔ خراب گزارش‌شده: تقریباً همهٔ واژه‌ها «بلدم» شده بودند.
+     فقط تیک واژه‌ها پاک می‌شود؛ تمرین‌های درست و تم حفظ می‌شوند. */
+  var totalWords = LESSONS.reduce(function(n,l){ return n + l.vocab.length; },0);
+  if(migratingLegacy && Object.keys(out).length >= Math.ceil(totalWords * 0.95)) return {};
   return out;
 }
 var state = {
@@ -1773,17 +1797,20 @@ var state = {
 function saveProgress(){
   try{
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      version: 2,
       correct: state.correct,
       known: state.known,
-      theme: document.documentElement.getAttribute("data-theme") || undefined
+      theme: document.documentElement.getAttribute("data-theme") || savedProgress.theme || undefined
     }));
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
   }catch(e){}
 }
+if(migratingLegacy) saveProgress();
 var TOTAL_EX = LESSONS.reduce(function(s,l){return s+l.exercises.length;},0);
 var TOTAL_WORDS = LESSONS.reduce(function(s,l){return s+l.vocab.length;},0);
 
 function lessonDone(i){
-  return LESSONS[i].exercises.every(function(_,j){ return state.correct[i+"-"+j]; });
+  return LESSONS[i].exercises.every(function(_,j){ return state.correct[correctKey(i,j)]; });
 }
 function updateProgress(){
   var ex = Object.keys(state.correct).length;
@@ -1868,7 +1895,7 @@ function renderPath(){
     }
     var li = document.createElement("li");
     li.className = "station" + (lessonDone(i) ? " done" : "");
-    var correctCount = l.exercises.filter(function(_,j){return state.correct[i+"-"+j];}).length;
+    var correctCount = l.exercises.filter(function(_,j){return state.correct[correctKey(i,j)];}).length;
     li.innerHTML =
       '<span class="station-dot">'+(lessonDone(i)?"✓":faNum(levelCount[level]))+'</span>'+
       '<button class="lesson-card" data-lesson="'+i+'">'+
@@ -1994,7 +2021,7 @@ function renderCard(){
     '<span class="example"><span class="de">'+v[4]+'</span><br>'+v[5]+'</span>'+
     '<span class="hint">'+v[0]+" "+v[1]+' · جمع: '+v[2]+'</span>';
   $("cardCount").textContent = faNum(state.cardIndex+1)+" از "+faNum(vocab.length);
-  $("knownNote").textContent = state.known[v[1]] ? "✓ این واژه را بلدی" : "";
+  $("knownNote").textContent = state.known[v._id] ? "✓ این واژه را بلدی" : "";
 }
 $("flashCard").addEventListener("click",function(){ $("flashCard").classList.toggle("flipped"); });
 $("nextCard").addEventListener("click",function(){
@@ -2007,11 +2034,11 @@ $("speakCard").addEventListener("click",function(){
   var v=currentCard(); speak(v[0]+" "+v[1]+". "+v[4]);
 });
 $("knowBtn").addEventListener("click",function(){
-  state.known[currentCard()[1]]=true; saveProgress(); updateProgress();
+  state.known[currentCard()._id]=true; saveProgress(); updateProgress();
   state.cardIndex=(state.cardIndex+1)%state.cardOrder.length; renderCard();
 });
 $("notYetBtn").addEventListener("click",function(){
-  delete state.known[currentCard()[1]]; saveProgress(); updateProgress();
+  delete state.known[currentCard()._id]; saveProgress(); updateProgress();
   state.cardIndex=(state.cardIndex+1)%state.cardOrder.length; renderCard();
 });
 $("shuffleBtn").addEventListener("click",function(){
@@ -2036,7 +2063,7 @@ function renderExercises(){
       '<div class="opts'+(ex.opts.length===4?' two':'')+'">'+optsHtml+'</div>'+
       '<div class="feedback" role="status"></div>';
     var fb=div.querySelector(".feedback");
-    if(state.correct[state.lesson+"-"+j]){
+    if(state.correct[correctKey(state.lesson,j)]){
       div.querySelector('[data-opt="'+ex.answer+'"]').classList.add("correct");
       fb.className="feedback show ok";
       fb.textContent="این تمرین را قبلاً درست حل کرده‌ای. "+ex.why;
@@ -2047,7 +2074,7 @@ function renderExercises(){
         div.querySelectorAll(".opt").forEach(function(b){ b.classList.remove("correct","wrong"); });
         if(picked===ex.answer){
           btn.classList.add("correct");
-          state.correct[state.lesson+"-"+j]=true; saveProgress();
+          state.correct[correctKey(state.lesson,j)]=true; saveProgress();
           fb.className="feedback show ok";
           fb.textContent="آفرین، درست است! "+ex.why;
         }else{
@@ -2065,7 +2092,7 @@ function renderExercises(){
 }
 function updateScore(){
   var l=LESSONS[state.lesson];
-  var n=l.exercises.filter(function(_,j){return state.correct[state.lesson+"-"+j];}).length;
+  var n=l.exercises.filter(function(_,j){return state.correct[correctKey(state.lesson,j)];}).length;
   $("scoreLine").textContent = n===l.exercises.length
     ? "هر "+faNum(n)+" تمرین این درس درست شد؛ ایستگاه کامل شد!"
     : "امتیاز این درس: "+faNum(n)+" از "+faNum(l.exercises.length);
@@ -2083,18 +2110,20 @@ $("resetProgress").addEventListener("click",function(){
     resetTimer = setTimeout(function(){
       resetArmed = false;
       btn.classList.remove("armed");
-      btn.textContent = "پاک‌کردن پیشرفت";
+      btn.textContent = "پاک‌کردن پیشرفت (تیک‌ها و تمرین‌ها)";
     }, 4000);
     return;
   }
   clearTimeout(resetTimer);
   resetArmed = false;
   btn.classList.remove("armed");
-  btn.textContent = "پاک‌کردن پیشرفت";
+  btn.textContent = "پاک‌کردن پیشرفت (تیک‌ها و تمرین‌ها)";
   state.correct = {};
   state.known = {};
   saveProgress();
   updateProgress();
+  if(state.cardOrder.length) renderCard();
+  renderExercises();
 });
 
 updateProgress();
