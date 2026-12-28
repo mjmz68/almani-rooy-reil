@@ -309,6 +309,15 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .sub-tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;margin:12px 0;background:var(--surface2);border-radius:14px;scrollbar-width:none}
 .sub-tabs button{flex:1 0 auto;border:0;border-radius:10px;padding:9px 12px;background:transparent;color:var(--text);font:inherit;font-weight:900;cursor:pointer}.sub-tabs button.active{background:var(--surface);box-shadow:var(--shadow)}
 .back-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.today-card{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1.5px solid var(--amber,#f59e0b);border-radius:22px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+.today-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.today-head h2{margin:0}.today-meta{color:var(--muted);font-weight:700;margin-top:4px}
+.today-progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0}.today-progress i{display:block;height:100%;background:var(--amber,#f59e0b);transition:width .3s}
+.onboard-step{font-weight:900;color:var(--muted);margin:12px 0 6px}.onboard-q{font-size:1.25rem;font-weight:900;margin:0 0 14px}
+.onboard-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.onboard-opt{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:16px;padding:15px 12px;font:inherit;font-weight:900;cursor:pointer;text-align:right;min-height:58px}.onboard-opt small{display:block;color:var(--muted);font-weight:700;margin-top:3px}.onboard-opt.selected{border-color:var(--amber,#f59e0b);background:rgba(245,158,11,.14)}
+.onboard-actions{display:flex;gap:10px;margin-top:16px}.onboard-actions .btn{flex:1}.onboard-actions .btn:disabled{opacity:.45}
+.today-tasks{display:grid;gap:10px;margin-top:12px}.today-task{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:17px;padding:14px}.today-task.done{opacity:.72}.today-task.done b{text-decoration:line-through}.today-task input{width:24px;height:24px;accent-color:var(--amber,#f59e0b)}.today-task p{margin:4px 0 0;color:var(--muted)}.today-min{font-weight:900;white-space:nowrap;color:var(--muted)}.today-start{grid-column:2/4;justify-self:start}
+@media(max-width:520px){.onboard-options{grid-template-columns:1fr}.today-task{grid-template-columns:auto 1fr}.today-min{grid-column:2}.today-start{grid-column:2}}
 </style>
 </head>
 <body>
@@ -340,7 +349,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 
   <div class="wrap">
     
-    <section class="progress-card" aria-label="پیشرفت شما">
+    <section class="today-card" id="todayPlanCard" aria-label="برنامه امروز من"><div id="todayPlanBody"></div></section>
+<section class="progress-card" aria-label="پیشرفت شما">
       <div class="progress-head">
         <strong>پیشرفت شما</strong>
         <span id="progressPct">۰ درصد</span>
@@ -7806,6 +7816,60 @@ updateProgress();
 document.getElementById("navPractice").addEventListener("click",function(){showOnly("practiceView")});
 document.getElementById("practiceBack").addEventListener("click",function(){showOnly("homeView")});
 document.querySelectorAll(".hub-item").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.go).click()})});
+</script>
+
+<script>
+/* برنامه امروز + شروع سه‌سؤالی؛ ذخیره جدا تا پیشرفت اصلی دست نخورد. */
+(function(){
+var PROFILE_KEY="almani-today-profile-v1", PLAN_KEY="almani-today-plan-v1";
+var step=0, draft={};
+function read(key){try{var v=JSON.parse(localStorage.getItem(key)||"null");return v&&typeof v==="object"?v:null;}catch(e){return null;}}
+function write(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch(e){}}
+function profile(){var p=read(PROFILE_KEY);return p&&p.jobId&&p.level&&p.minutes?p:null;}
+function planState(){var p=read(PLAN_KEY);if(!p||p.date!==todayKey()){p={date:todayKey(),done:[false,false,false]};write(PLAN_KEY,p);}if(!Array.isArray(p.done))p.done=[false,false,false];return p;}
+function esc2(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function jobIndex(id){for(var i=0;i<CAREER_TRACKS.length;i++)if(CAREER_TRACKS[i][0]===id)return i;return 0;}
+function splitMinutes(m){var a=Math.round(m*.4),b=Math.round(m*.35);return [a,b,Math.max(1,m-a-b)];}
+function nextLesson(level){var idx=LESSONS.findIndex(function(l,i){return (l.level||"A1")===level&&!lessonDone(i);});if(idx<0)idx=LESSONS.findIndex(function(l){return (l.level||"A1")===level;});return idx<0?0:idx;}
+function tasks(p){
+ var ji=jobIndex(p.jobId),job=CAREER_TRACKS[ji],mins=splitMinutes(+p.minutes),due=(typeof srsDueItems==="function")?srsDueItems().length:0;
+ var t=[{title:"مسیر شغلی: "+job[1],desc:"واژه‌ها و جمله‌های کاری این مسیر را ادامه بده؛ بعد تمرین‌هایش را بزن.",min:mins[0],label:"شروع مسیر شغلی",go:function(){renderCareers();showOnly("careerView");openCareer(ji);}}];
+ if(p.level==="A1"||p.level==="A2"){var li=nextLesson(p.level);t.push({title:"درس "+p.level+": "+LESSONS[li].title,desc:"جمله‌ها را بلند بخوان و تمرین‌های همین درس را کامل کن.",min:mins[1],label:"شروع درس",go:function(){openLesson(li);}});}
+ else t.push({title:"مسیر کامل "+p.level,desc:p.level==="B2"?"یک مجموعه telc B2 را با زمان تمرین کن.":"درس بعدی B1 و چهار مهارت را ادامه بده.",min:mins[1],label:"شروع مسیر کامل",go:function(){openCourse();}});
+ if(due>0)t.push({title:"مرور اشتباهات",desc:faNum(due)+" واژه سخت امروز برگشته‌اند؛ اول آن‌ها را مرور کن.",min:mins[2],label:"شروع مرور",go:function(){showOnly("homeView");var b=document.getElementById("srsStart");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}}});
+ else if(state.dailyDoneDay!==todayKey())t.push({title:"چالش ۵تایی امروز",desc:"پنج سؤال سریع آرتیکل؛ جواب‌ها متعادل‌اند و تکراری نیستند.",min:mins[2],label:"شروع چالش",go:function(){document.getElementById("dailyBtn").click();}});
+ else t.push({title:"مرور واژه‌ها",desc:"فلش‌کارت‌ها را سریع مرور کن و هرچه بلدی تیک بزن.",min:mins[2],label:"شروع مرور",go:function(){openReview();}});
+ return t;
+}
+function renderPlan(){
+ var p=profile(),box=document.getElementById("todayPlanBody");if(!box)return;
+ if(!p){renderOnboard();return;}
+ var job=CAREER_TRACKS[jobIndex(p.jobId)],st=planState(),list=tasks(p),done=st.done.filter(Boolean).length;
+ box.innerHTML='<div class="today-head"><div><h2>برنامه امروز من</h2><div class="today-meta">'+esc2(job[1])+' · سطح '+esc2(p.level)+' · '+faNum(p.minutes)+' دقیقه · '+faNum(done)+' از '+faNum(3)+' انجام شده</div></div><button class="ctl" id="todayEdit" type="button">تغییر برنامه</button></div>'+
+ '<div class="today-progress"><i style="width:'+Math.round(done*100/3)+'%"></i></div>'+
+ (done===3?'<p class="feedback show ok">برنامه امروز کامل شد. آفرین؛ فردا سه کار تازه بر اساس پیشرفتت می‌آید.</p>':'<p class="mini">فقط همین سه کار. لازم نیست امروز همه بخش‌های اپ را بگردی.</p>')+
+ '<div class="today-tasks">'+list.map(function(t,i){return '<div class="today-task'+(st.done[i]?' done':'')+'"><input type="checkbox" data-today-done="'+i+'" '+(st.done[i]?'checked':'')+' aria-label="انجام شد: '+esc2(t.title)+'"><div><b>'+faNum(i+1)+'. '+esc2(t.title)+'</b><p>'+esc2(t.desc)+'</p></div><span class="today-min">'+faNum(t.min)+' دقیقه</span><button class="ctl today-start" type="button" data-today-go="'+i+'">'+esc2(t.label)+'</button></div>';}).join("")+'</div>';
+ document.getElementById("todayEdit").onclick=function(){draft={jobId:p.jobId,level:p.level,minutes:+p.minutes};step=0;renderOnboard();};
+ box.querySelectorAll("[data-today-go]").forEach(function(b){b.onclick=function(){list[+b.getAttribute("data-today-go")].go();};});
+ box.querySelectorAll("[data-today-done]").forEach(function(c){c.onchange=function(){var s=planState();s.done[+c.getAttribute("data-today-done")]=c.checked;write(PLAN_KEY,s);if(s.done.every(Boolean)&&typeof awardXp==="function")awardXp("today-plan|"+todayKey(),15);renderPlan();};});
+}
+function renderOnboard(){
+ var box=document.getElementById("todayPlanBody");if(!box)return;
+ var qs=[
+  {key:"jobId",q:"برای چه شغلی آلمانی یاد می‌گیری؟",opts:CAREER_TRACKS.map(function(m){return [m[0],m[1],m[2]];})},
+  {key:"level",q:"الان در چه سطحی هستی؟",opts:[["A1","A1","تازه شروع کرده‌ام"],["A2","A2","جمله‌های ساده را می‌سازم"],["B1","B1","مکالمه روزمره دارم"],["B2","B2","برای آزمون و کار آماده می‌شوم"]]},
+  {key:"minutes",q:"هر روز چقدر وقت داری؟",opts:[[10,"۱۰ دقیقه","شروع سبک و پیوسته"],[20,"۲۰ دقیقه","برنامه متعادل روزانه"],[30,"۳۰ دقیقه","پیشرفت جدی‌تر"],[45,"۴۵ دقیقه","تمرین عمیق روزانه"]]}
+ ],cur=qs[step];
+ box.innerHTML='<div class="today-head"><div><h2>برنامه امروز من</h2><div class="today-meta">سه سؤال کوتاه؛ بعد هر روز دقیقاً می‌دانی چه کار کنی.</div></div></div>'+
+ '<div class="today-progress"><i style="width:'+Math.round((step+1)*100/3)+'%"></i></div><div class="onboard-step">سؤال '+faNum(step+1)+' از '+faNum(3)+'</div><p class="onboard-q">'+esc2(cur.q)+'</p>'+
+ '<div class="onboard-options">'+cur.opts.map(function(o){return '<button type="button" class="onboard-opt'+(String(draft[cur.key])===String(o[0])?' selected':'')+'" data-onboard="'+esc2(o[0])+'">'+esc2(o[1])+'<small>'+esc2(o[2])+'</small></button>';}).join("")+'</div>'+
+ '<div class="onboard-actions">'+(step>0?'<button class="btn btn-ghost" id="onboardBack" type="button">قبلی</button>':'')+'<button class="btn btn-amber" id="onboardNext" type="button" '+(draft[cur.key]==null?'disabled':'')+'>'+(step===2?'ساختن برنامه امروز':'بعدی')+'</button></div>';
+ box.querySelectorAll("[data-onboard]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-onboard");draft[cur.key]=cur.key==="minutes"?+v:v;renderOnboard();};});
+ var back=document.getElementById("onboardBack");if(back)back.onclick=function(){step--;renderOnboard();};
+ document.getElementById("onboardNext").onclick=function(){if(step<2){step++;renderOnboard();}else{write(PROFILE_KEY,draft);write(PLAN_KEY,{date:todayKey(),done:[false,false,false]});renderPlan();}};
+}
+renderPlan();
+})();
 </script>
 </body>
 </html>
