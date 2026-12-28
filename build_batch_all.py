@@ -3,7 +3,7 @@ root=pathlib.Path.home()/"workspace/tools/almani-rooy-reil"
 p=root/"index.html"; s=p.read_text()
 assert "batch-all-v1" not in s
 frags=[]
-for n in (1,2,3):
+for n in (1,2,3,4):
     t=(pathlib.Path.home()/f"workspace/goals/a1-1/hidden_files/batch-frag-{n}.js").read_text().strip().rstrip(";")
     assert t.startswith("[") and t.endswith("]"), n
     frags.append(t[1:-1])
