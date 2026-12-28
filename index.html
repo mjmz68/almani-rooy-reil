@@ -221,6 +221,8 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
   padding:20px 16px;text-align:center;min-height:340px}
 .play-kicker{color:var(--teal);font-weight:900;font-size:.9rem}
 .play-q{font-size:1.7rem;font-weight:900;direction:ltr;margin:14px 0 4px;line-height:1.5}
+/* bidi-score-fix-v1 */
+.play-score{direction:rtl}
 .play-fa{color:var(--muted);font-weight:700;margin-bottom:14px}
 .play-progress{display:flex;gap:6px;justify-content:center;margin:8px 0 4px}
 .play-dot{width:26px;height:6px;border-radius:99px;background:var(--chip)}
@@ -7426,7 +7428,7 @@ function finishPlay(){
   updateProgress();
   $("playStage").innerHTML =
     '<div class="play-kicker">دور تمام شد</div>'+
-    '<div class="play-q">'+faNum(playScore)+" از "+faNum(playItems.length)+'</div>'+
+    '<div class="play-q play-score" dir="rtl">'+faNum(playScore)+" از "+faNum(playItems.length)+'</div>'+
     '<div class="play-fa">'+(playScore===playItems.length ? "بی‌نقص! مهماندار آمادهٔ حرکت است." :
       playScore>=3 ? "خوب بود؛ یک دور دیگر بزن تا جا بیفتد." : "اشکالی ندارد؛ همین دور را دوباره بزن.")+
     '<br>مجموع XP: '+faNum(state.xp)+" · روزهای پشت سر هم: "+faNum(state.streak)+'</div>'+
@@ -8383,7 +8385,7 @@ function openNewsItem(i){
       if(el.getAttribute && el.getAttribute("dir")==="ltr") return true;
       if(el.classList && (el.classList.contains("de")||el.classList.contains("template-box")||
          el.classList.contains("news-text")||el.classList.contains("news-title-de")||
-         el.classList.contains("cw-word")||el.classList.contains("play-q")||
+         el.classList.contains("cw-word")||(el.classList.contains("play-q")&&!el.classList.contains("play-score"))||
          el.classList.contains("token-bank")||el.classList.contains("token-built")||
          el.classList.contains("write-area"))) return true;
       el=el.parentElement;
@@ -8404,7 +8406,7 @@ function openNewsItem(i){
       if(m.index>last) frag.appendChild(document.createTextNode(text.slice(last,m.index)));
       var b=document.createElement("bdi");
       b.className="iso"+(m[1]?"":" num");
-      b.setAttribute("dir", m[1] ? "ltr" : (/[\u06F0-\u06F9]/.test(tok)?"rtl":"ltr"));
+      b.setAttribute("dir", "ltr"); // bidi-score-fix-v1: digit order */
       if(m[2]&&/[\u0600-\u06FF]/.test(text)) tok=tok.replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[+d];});
       b.textContent=tok;
       frag.appendChild(b);
