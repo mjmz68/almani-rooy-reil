@@ -468,9 +468,22 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 
+
+/* qa-fix-v1 */
+.career-tabs{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+.career-tabs button{padding:10px 4px;font-size:.94rem;white-space:normal;line-height:1.35}
+.sub-tabs{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+.sub-tabs button{padding:9px 2px;font-size:.92rem;white-space:normal;line-height:1.35}
+.ex-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.ex-pager .ctl{min-height:44px;padding:8px 14px}
+.ex-pager .ex-page-info{font-weight:800;font-size:.92rem;text-align:center}
+.course-toggle{margin-top:10px}
+#playStage,#careerPanel,#courseDetail{scroll-margin-top:76px}
+@media(max-width:420px){.career-tabs button{font-size:.88rem}.sub-tabs button{font-size:.86rem}}
+
 /* bidi-fix-v1 */
 bdi.iso{unicode-bidi:isolate}
-.num{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.num{unicode-bidi:isolate;font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
@@ -7052,9 +7065,7 @@ function openLesson(i){
   updateLessonNav();
   playMode = "artikel"; syncPlayModes(); startPlay("artikel", false);
   setTab("phrases");
-  $("homeView").classList.add("hidden"); $("grammarView").classList.add("hidden"); $("careerView").classList.add("hidden");
-  $("lessonView").classList.remove("hidden");
-  window.scrollTo(0,0);
+  showOnly("lessonView");
 }
 function openReview(){
   state.reviewAll=true; state.cardIndex=0;
@@ -7066,9 +7077,7 @@ function openReview(){
   updateLessonNav();
   renderCard();
   setTab("cards");
-  $("homeView").classList.add("hidden"); $("grammarView").classList.add("hidden"); $("careerView").classList.add("hidden");
-  $("lessonView").classList.remove("hidden");
-  window.scrollTo(0,0);
+  showOnly("lessonView");
 }
 function setTab(tab){
   state.tab=tab;
@@ -7102,6 +7111,7 @@ $("dailyBtn").addEventListener("click",function(){
   openLesson(seed % LESSONS.length);
   setTab("play");
   startPlay("artikel", true);
+  requestAnimationFrame(function(){ var st=$("playStage"); if(st) st.scrollIntoView({behavior:"smooth",block:"start"}); });
 });
 
 /* ===== جمله‌ها ===== */
@@ -7214,6 +7224,7 @@ function renderExercises(){
     });
     box.appendChild(div);
   });
+  paginateExercises(box);
   updateScore();
 }
 function updateScore(){
@@ -7354,7 +7365,7 @@ function renderPlay(){
 /* --- آرتیکل سرعتی: Wie heißt das? حدس قبل از جواب، با شمارش معکوس --- */
 function renderArtikel(){
   var v = playItems[playRound];
-  playShell("Wie heißt das? آرتیکل درست کدام است؟",
+  playShell("آرتیکل درست کدام است؟",
     '<div class="timerbar"><i id="playTimerBar"></i></div>'+
     '<div class="play-q">'+v[1]+'</div>'+
     '<div class="play-fa">معنی: '+v[3]+'</div>'+
@@ -7653,10 +7664,33 @@ function renderGrammar(){
   $("grammarProgress").textContent=faNum(GRAMMAR_A1.length)+" قاعده A1 · "+faNum(done)+" قاعده کامل شده · هر قاعده توضیح فارسی، جدول، مثال و ۳ تمرین دارد.";
   $("grammarSummary").textContent=faNum(GRAMMAR_A1.length)+" قاعده A1 با توضیح فارسی و تمرین؛ "+faNum(done)+" قاعده کامل شده است.";
 }
+
+/* qa-fix-v1: show exercises 6 at a time instead of one long stack */
+function paginateExercises(container){
+  if(!container) return;
+  var items=Array.prototype.slice.call(container.querySelectorAll(":scope > .ex"));
+  if(items.length<=6) return;
+  var page=0, per=6, pages=Math.ceil(items.length/per);
+  var pager=document.createElement("div"); pager.className="ex-pager";
+  pager.innerHTML='<button class="ctl" type="button" data-ex-prev>→ قبلی</button><span class="ex-page-info"></span><button class="ctl" type="button" data-ex-next>بعدی ←</button>';
+  items[0].parentNode.insertBefore(pager,items[0]);
+  function draw(scroll){
+    items.forEach(function(el,i){ el.style.display=(i>=page*per&&i<(page+1)*per)?"":"none"; });
+    pager.querySelector(".ex-page-info").textContent="تمرین "+faNum(page*per+1)+" تا "+faNum(Math.min(items.length,(page+1)*per))+" از "+faNum(items.length);
+    pager.querySelector("[data-ex-prev]").disabled=page===0;
+    pager.querySelector("[data-ex-next]").disabled=page===pages-1;
+    if(scroll) pager.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  pager.querySelector("[data-ex-prev]").onclick=function(){ if(page>0){page--;draw(true);} };
+  pager.querySelector("[data-ex-next]").onclick=function(){ if(page<pages-1){page++;draw(true);} };
+  draw(false);
+}
+
 function exerciseHtml(kind,id,exercises){
+  var fa=/[\u0600-\u06FF]/;
   return exercises.map(function(e,j){
-    return "<div class='ex'><div class='ex-type'>تمرین "+faNum(j+1)+"</div><div class='ex-q'><span class='de'>"+e[0]+"</span></div><div class='opts'>"+
-      e[1].map(function(o,k){ return "<button class='opt' data-kind='"+kind+"' data-id='"+id+"' data-j='"+j+"' data-k='"+k+"'><span class='de'>"+o+"</span></button>"; }).join("")+
+    return "<div class='ex'><div class='ex-type'>تمرین "+faNum(j+1)+"</div><div class='ex-q'>"+(fa.test(e[0])?"<span dir='rtl'>"+e[0]+"</span>":"<span class='de'>"+e[0]+"</span>")+"</div><div class='opts'>"+
+      e[1].map(function(o,k){ return "<button class='opt' data-kind='"+kind+"' data-id='"+id+"' data-j='"+j+"' data-k='"+k+"'>"+(fa.test(o)?"<span dir='rtl'>"+o+"</span>":"<span class='de'>"+o+"</span>")+"</button>"; }).join("")+
       "</div><div class='feedback' id='fb-"+kind+"-"+id+"-"+j+"'></div></div>";
   }).join("");
 }
@@ -7806,7 +7840,7 @@ function openCareer(i){
     if(tab==="chapters")showChapters();
     else if(tab==="words"){panel(wordsHtml(m[0],m[4],"واژه‌های کاری"));bindWords(m[0],m[4]);}
     else if(tab==="talk")panel("<h4>جمله‌های کاری ("+faNum(m[5].length)+")</h4>"+m[5].map(function(e){return "<div class='example-line'><div class='de'>"+e[0]+"</div><div>"+e[1]+"</div></div>";}).join("")+"<h4>نقش‌بازی گفتاری</h4><p class='mini'>هر خط را بلند بگو، بعد با دکمه شنیدن مقایسه کن.</p>"+m[8].map(function(r,j){return "<div class='role-line'><div class='who'>"+r[0]+"</div><div class='body'><div class='de'>"+r[1]+"</div><div>"+r[2]+"</div></div><button class='speak-mini' data-role-speak='"+j+"' type='button'>▶ بشنو</button></div>";}).join(""));
-    else if(tab==="ex"){panel("<h4>تمرین‌ها ("+faNum(m[6].length)+")</h4>"+exerciseHtml("career",m[0],m[6]));bindModuleExercises("career",CAREER_TRACKS);}
+    else if(tab==="ex"){panel("<h4>تمرین‌ها ("+faNum(m[6].length)+")</h4>"+exerciseHtml("career",m[0],m[6]));bindModuleExercises("career",CAREER_TRACKS);paginateExercises($("careerPanel").querySelector(".career-panel"));}
     else panel("<h4>نقشه راه</h4><div class='roadmap'>"+m[7]+"</div>");
     bindSpeak();
   }
@@ -7963,7 +7997,7 @@ function renderCourse(){
     var totalEx=sec.items.reduce(function(a,i){return a+i.exercises.length;},0);
     var freeN=sec.items.filter(function(i){return i.free;}).length;
     var d=document.createElement("section"); d.className="write-card";
-    d.innerHTML="<h3 style='margin-top:0'>"+esc(sec.title_fa)+"</h3><div class='de'>"+esc(sec.title_de)+"</div><p class='section-sub'>"+esc(sec.desc_fa)+"</p><p class='mini'>"+faNum(sec.items.length)+" آیتم · "+faNum(freeN)+" رایگان · "+faNum(totalEx)+" تمرین · درست انجام‌شده: "+faNum(courseDoneCount(sec))+"</p><div class='grammar-grid'></div>";
+    d.innerHTML="<h3 style='margin-top:0'>"+esc(sec.title_fa)+"</h3><div class='de'>"+esc(sec.title_de)+"</div><p class='section-sub'>"+esc(sec.desc_fa)+"</p><p class='mini'>"+faNum(sec.items.length)+" آیتم · "+faNum(freeN)+" رایگان · "+faNum(totalEx)+" تمرین · درست انجام‌شده: "+faNum(courseDoneCount(sec))+"</p><button class='ctl course-toggle' type='button' aria-expanded='false'>دیدن آیتم‌های این بخش</button><div class='grammar-grid hidden'></div>";
     var grid=d.querySelector(".grammar-grid");
     sec.items.forEach(function(it,ii){
       var b=document.createElement("button"); b.className="module-btn";
@@ -7972,6 +8006,8 @@ function renderCourse(){
       b.addEventListener("click",function(){openCourseItem(si,ii);});
       grid.appendChild(b);
     });
+    var tg=d.querySelector(".course-toggle");
+    tg.addEventListener("click",function(){var open=grid.classList.toggle("hidden")===false;tg.setAttribute("aria-expanded",open?"true":"false");tg.textContent=open?"بستن آیتم‌های این بخش":"دیدن آیتم‌های این بخش";});
     box.appendChild(d);
   });
 }
@@ -7997,10 +8033,10 @@ function openCourseItem(si,ii){
   it.blocks.forEach(function(bl,bi){html+=blockHtml(bl,bi);});
   if(it.exercises.length)html+="<h4>تمرین‌ها ("+faNum(it.exercises.length)+")</h4>"+it.exercises.map(function(e,j){
     if(!e[1].length)return "<div class='ex'><div class='ex-type'>تمرین نوشتاری "+faNum(j+1)+"</div><div class='ex-q'><span class='de'>"+esc(e[0])+"</span></div><input class='write-area' style='min-height:44px' data-typed='"+j+"' placeholder='جوابت را بنویس'><button class='ctl' type='button' data-check-typed='"+j+"'>بررسی</button><div class='feedback' id='cfb-"+j+"'></div></div>";
-    return "<div class='ex'><div class='ex-type'>تمرین "+faNum(j+1)+"</div><div class='ex-q'><span class='de'>"+esc(e[0])+"</span></div><div class='opts'>"+e[1].map(function(o,k){return "<button class='opt' type='button' data-course-j='"+j+"' data-course-k='"+k+"'><span class='de'>"+esc(o)+"</span></button>";}).join("")+"</div><div class='feedback' id='cfb-"+j+"'></div></div>";
+    var faQ=/[\u0600-\u06FF]/.test(e[0]);return "<div class='ex'><div class='ex-type'>تمرین "+faNum(j+1)+"</div><div class='ex-q'>"+(faQ?"<span dir='rtl'>"+esc(e[0])+"</span>":"<span class='de'>"+esc(e[0])+"</span>")+"</div><div class='opts'>"+e[1].map(function(o,k){return "<button class='opt' type='button' data-course-j='"+j+"' data-course-k='"+k+"'>"+(/[\u0600-\u06FF]/.test(o)?"<span dir='rtl'>"+esc(o)+"</span>":"<span class='de'>"+esc(o)+"</span>")+"</button>";}).join("")+"</div><div class='feedback' id='cfb-"+j+"'></div></div>";
   }).join("");
   html+="<div class='lesson-nav'><button class='ctl' id='coursePrev'>→ قبلی</button><span class='nav-pos'>"+faNum(ii+1)+" از "+faNum(sec.items.length)+"</span><button class='ctl' id='courseNext'>بعدی ←</button></div></section>";
-  $("courseDetail").innerHTML=html;
+  $("courseDetail").innerHTML=html; paginateExercises($("courseDetail").querySelector(".detail-box"));
   function mark(j){try{var st=JSON.parse(localStorage.getItem("course-correct")||"{}");if(!st[it.id+"#"+j]){st[it.id+"#"+j]=true;localStorage.setItem("course-correct",JSON.stringify(st));awardXp("course|"+it.id+"|"+j,5);}}catch(e){}}
   document.querySelectorAll("[data-course-j]").forEach(function(btn){btn.addEventListener("click",function(){
     var j=+btn.getAttribute("data-course-j"),k=+btn.getAttribute("data-course-k"),e=it.exercises[j],ok=k===e[2];
@@ -8020,6 +8056,33 @@ function openCourseItem(si,ii){
   $("courseDetail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function openCourse(){showOnly("courseView");loadCourse(renderCourse);}
+/* qa-fix-v1: «ادامه مسیر یادگیری» مستقیم به درس بعدی ناتمام می‌رود */
+function continueLearning(){
+  var level="A1";
+  try{var prof=JSON.parse(localStorage.getItem("almani-today-profile-v1")||"null");if(prof&&prof.level)level=prof.level;}catch(e){}
+  if(level==="B1"||level==="B2"){
+    showOnly("courseView");
+    loadCourse(function(){
+      renderCourse();
+      var done={};try{done=JSON.parse(localStorage.getItem("course-correct")||"{}");}catch(e){}
+      for(var si=0;si<window.CONTENT_SECTIONS.length;si++){
+        var sec=window.CONTENT_SECTIONS[si];
+        for(var ii=0;ii<sec.items.length;ii++){
+          var it=sec.items[ii];
+          if(!itemUnlocked(it))continue;
+          var left=it.exercises.some(function(e,j){return e[1].length&&!done[it.id+"#"+j];});
+          if(left||!it.exercises.length){openCourseItem(si,ii);return;}
+        }
+      }
+    });
+    return;
+  }
+  var idx=LESSONS.findIndex(function(l,i){return (l.level||"A1")===level&&!lessonDone(i);});
+  if(idx<0)idx=LESSONS.findIndex(function(l,i){return !lessonDone(i);});
+  if(idx<0)idx=0;
+  openLesson(idx);
+}
+
 function openPremium(note){
   showOnly("premiumView");
   var active=isPremium();
@@ -8031,7 +8094,7 @@ function openPremium(note){
   "</section>";
   var tb=$("trialBtn"); if(tb)tb.addEventListener("click",function(){localStorage.setItem("premium-until",String(Date.now()+7*864e5));openPremium("هفته آزمایشی فعال شد؛ همه مسیرها باز است.");});
 }
-$("courseBtn").addEventListener("click",openCourse);$("courseOpen").addEventListener("click",openCourse);$("navCourse").addEventListener("click",openCourse);
+$("courseBtn").addEventListener("click",continueLearning);$("courseOpen").addEventListener("click",openCourse);$("navCourse").addEventListener("click",openCourse);
 $("premiumOpen").addEventListener("click",function(){openPremium("");});$("navPremium").addEventListener("click",function(){openPremium("");});
 $("courseBack").addEventListener("click",function(){showOnly("homeView");updateProgress();});
 $("premiumBack").addEventListener("click",function(){showOnly("homeView");updateProgress();});
@@ -8233,7 +8296,7 @@ function openNewsItem(i){
   // "A1", "telc B2", "XP". Stops at Persian text so "A1 تا B2" stays two tokens.
   var LATIN="[A-Za-z\\u00C0-\\u00FF][A-Za-z\\u00C0-\\u00FF0-9]*(?:[./_-][A-Za-z0-9]+)*";
   var RE=new RegExp(
-    "("+LATIN+"(?:[ ]"+LATIN+")*)" +                       // 1 latin phrase
+    "("+LATIN+"(?:[ ]"+LATIN+")*:?)" +                      // 1 latin phrase (+colon)
     "|([0-9\\u06F0-\\u06F9]+(?:[.,/:-][0-9\\u06F0-\\u06F9]+)*[%\\u066A]?[.:)]?)" + // 2 numeral run
     "|([%\\u066A][0-9\\u06F0-\\u06F9]+)", "g");            // 3 percent-first
   function inLtr(node){
@@ -8264,6 +8327,7 @@ function openNewsItem(i){
       var b=document.createElement("bdi");
       b.className="iso"+(m[1]?"":" num");
       b.setAttribute("dir", m[1] ? "ltr" : (/[\u06F0-\u06F9]/.test(tok)?"rtl":"ltr"));
+      if(m[2]&&/[\u0600-\u06FF]/.test(text)) tok=tok.replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[+d];});
       b.textContent=tok;
       frag.appendChild(b);
       last=m.index+tok.length;
