@@ -318,6 +318,23 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .onboard-actions{display:flex;gap:10px;margin-top:16px}.onboard-actions .btn{flex:1}.onboard-actions .btn:disabled{opacity:.45}
 .today-tasks{display:grid;gap:10px;margin-top:12px}.today-task{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:17px;padding:14px}.today-task.done{opacity:.72}.today-task.done b{text-decoration:line-through}.today-task input{width:24px;height:24px;accent-color:var(--amber,#f59e0b)}.today-task p{margin:4px 0 0;color:var(--muted)}.today-min{font-weight:900;white-space:nowrap;color:var(--muted)}.today-start{grid-column:2/4;justify-self:start}
 @media(max-width:520px){.onboard-options{grid-template-columns:1fr}.today-task{grid-template-columns:auto 1fr}.today-min{grid-column:2}.today-start{grid-column:2}}
+
+/* career words interactive */
+.cw-tools{display:grid;gap:10px;margin:14px 0}.cw-search{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit}
+.cw-chips{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:4px}.cw-chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:800}.cw-chip.active{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.cw-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cw-mode{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:10px;font-weight:900}.cw-mode.active{background:var(--amber);color:#231600;border-color:var(--amber)}
+.cw-progress{height:8px;background:var(--chip);border-radius:99px;overflow:hidden}.cw-progress i{display:block;height:100%;background:var(--green);transition:width .3s}
+.cw-flash{perspective:900px;margin:14px 0}.cw-flash-inner{position:relative;min-height:250px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}.cw-flash.flipped .cw-flash-inner{transform:rotateY(180deg)}
+.cw-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;border:2px solid var(--line);background:var(--surface)}
+.cw-face.back{transform:rotateY(180deg);background:var(--surface2)}.cw-word{font-size:clamp(1.7rem,7vw,2.5rem);font-weight:900;direction:ltr}.cw-meaning{font-size:1.6rem;font-weight:900}.cw-hint{color:var(--muted);font-size:.9rem}
+.cw-art{display:inline-block;border-radius:999px;padding:2px 14px;font-weight:900;direction:ltr}.art-der{background:#dbeafe;color:#1d4ed8}.art-die{background:#ffe4e6;color:#be123c}.art-das{background:#dcfce7;color:#15803d}.art-other{background:#fef3c7;color:#92400e}
+:root[data-theme="dark"] .art-der{background:#1e3a5f;color:#93c5fd}:root[data-theme="dark"] .art-die{background:#4c1d2f;color:#fda4af}:root[data-theme="dark"] .art-das{background:#14532d;color:#86efac}:root[data-theme="dark"] .art-other{background:#451a03;color:#fcd34d}
+.cw-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cw-know{border:0;border-radius:16px;padding:14px;font-weight:900;background:var(--green);color:#fff}.cw-review{border:0;border-radius:16px;padding:14px;font-weight:900;background:var(--amber);color:#231600}
+.cw-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.cw-nav button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:800}
+.cw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}@media(max-width:380px){.cw-grid{grid-template-columns:1fr}}
+.cw-card{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:14px;text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer}.cw-card .cw-word{font-size:1.15rem}.cw-card .cw-meaning{font-size:1.05rem;display:none}.cw-card.flipped .cw-meaning{display:block}.cw-card.flipped .cw-hint{display:none}.cw-card.known{border-color:var(--green);background:var(--green-bg)}
+.cw-card-btns{display:flex;gap:6px;width:100%}.cw-card-btns button{flex:1;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:7px 4px;font-weight:800;font-size:.85rem;min-height:40px;white-space:nowrap}
+.cw-empty{text-align:center;color:var(--muted);padding:28px 10px}
 </style>
 </head>
 <body>
@@ -7551,6 +7568,66 @@ function openCareer(i){
     document.querySelectorAll("[data-role-speak]").forEach(function(b){b.onclick=function(){speak(m[8][+b.getAttribute("data-role-speak")][1],"passenger");};});
     document.querySelectorAll("[data-ch-speak]").forEach(function(b){b.onclick=function(){var a=b.getAttribute("data-ch-speak").split("-");speak(chapters[+a[0]][5][+a[1]][0],"passenger");};});
   }
+
+  function cwNorm(v){ if(Array.isArray(v))return {de:v[0],fa:v[1],extra:v[2]||""};
+    var parts=String(v).split(" — "); return {de:parts[0],fa:parts.slice(1).join(" — "),extra:""}; }
+  function cwArt(de){ var a=de.trim().split(/\s+/)[0].toLowerCase(); return (a==="der"||a==="die"||a==="das")?a:"other"; }
+  function cwStore(){ try{return JSON.parse(localStorage.getItem("career-word-known-v1")||"{}");}catch(e){return{};} }
+  function cwSave(o){ try{localStorage.setItem("career-word-known-v1",JSON.stringify(o));}catch(e){} }
+  function wordsHtml(scope,raw,title){
+    var items=raw.map(cwNorm);
+    return "<h4>"+title+" ("+faNum(items.length)+")</h4>"+
+    "<div class='cw-tools'><input class='cw-search' type='search' placeholder='جست‌وجوی آلمانی یا فارسی…' aria-label='جست‌وجوی واژه'>"+
+    "<div class='cw-chips'>"+[["all","همه"],["der","der"],["die","die"],["das","das"],["known","بلدم ✓"],["review","مرور"]].map(function(f,j){return "<button class='cw-chip"+(j===0?" active":"")+"' data-cw-filter='"+f[0]+"'>"+f[1]+"</button>";}).join("")+"</div>"+
+    "<div class='cw-modes'><button class='cw-mode active' data-cw-mode='flash'>فلش‌کارت</button><button class='cw-mode' data-cw-mode='grid'>شبکه واژه‌ها</button></div>"+
+    "<div class='mini' data-cw-count></div><div class='cw-progress'><i data-cw-bar style='width:0%'></i></div></div><div data-cw-body></div>";
+  }
+  function bindWords(scope,raw){
+    var items=raw.map(cwNorm), filter="all", mode="flash", query="", idx=0, flipped=false;
+    var root=$("careerPanel"); if(!root)return;
+    function key(it){return scope+"|"+it.de;}
+    function visible(){ var st=cwStore(); return items.filter(function(it){
+      if(query && (it.de+" "+it.fa).toLowerCase().indexOf(query)<0)return false;
+      if(filter==="der"||filter==="die"||filter==="das")return cwArt(it.de)===filter;
+      if(filter==="known")return st[key(it)]===1;
+      if(filter==="review")return st[key(it)]!==1;
+      return true; }); }
+    function mark(it,val){ var st=cwStore(); st[key(it)]=val; cwSave(st); }
+    function render(){
+      var vis=visible(), st=cwStore(), known=items.filter(function(it){return st[key(it)]===1;}).length;
+      var count=root.querySelector("[data-cw-count]"), bar=root.querySelector("[data-cw-bar]"), body=root.querySelector("[data-cw-body]");
+      if(count)count.textContent=faNum(known)+" از "+faNum(items.length)+" واژه را بلدی · "+faNum(vis.length)+" واژه در این نما";
+      if(bar)bar.style.width=(items.length?Math.round(known*100/items.length):0)+"%";
+      if(!body)return;
+      if(!vis.length){body.innerHTML="<div class='cw-empty'>واژه‌ای با این جست‌وجو و فیلتر نیست.</div>";return;}
+      if(mode==="grid"){
+        body.innerHTML="<div class='cw-grid'>"+vis.map(function(it,j){var a=cwArt(it.de);
+          return "<div class='cw-card"+(st[key(it)]===1?" known":"")+"' data-cw-card='"+j+"'><span class='cw-art art-"+a+"'>"+(a==="other"?"واژه":a)+"</span><div class='cw-word'>"+it.de+"</div><div class='cw-hint'>برای دیدن معنی بزن</div><div class='cw-meaning'>"+it.fa+"</div>"+(it.extra?"<small class='de'>"+it.extra+"</small>":"")+"<div class='cw-card-btns'><button data-cw-speak='"+j+"'>▶ تلفظ</button><button data-cw-toggle='"+j+"'>"+(st[key(it)]===1?"بلدم ✓":"بلدم")+"</button></div></div>";}).join("")+"</div>";
+        body.querySelectorAll("[data-cw-card]").forEach(function(card){card.onclick=function(e){if(e.target.tagName!=="BUTTON")card.classList.toggle("flipped");};});
+        body.querySelectorAll("[data-cw-speak]").forEach(function(b){b.onclick=function(){speak(vis[+b.getAttribute("data-cw-speak")].de,"passenger");};});
+        body.querySelectorAll("[data-cw-toggle]").forEach(function(b){b.onclick=function(){var it=vis[+b.getAttribute("data-cw-toggle")];mark(it,st[key(it)]===1?-1:1);render();};});
+        return;
+      }
+      if(idx>=vis.length)idx=0; var it=vis[idx], a=cwArt(it.de);
+      body.innerHTML="<div class='cw-flash"+(flipped?" flipped":"")+"' data-cw-flash><div class='cw-flash-inner'>"+
+      "<div class='cw-face'><span class='cw-art art-"+a+"'>"+(a==="other"?"واژه":a)+"</span><div class='cw-word'>"+it.de+"</div>"+(it.extra?"<small class='de'>"+it.extra+"</small>":"")+"<div class='cw-hint'>معنی را حدس بزن، بعد روی کارت بزن</div></div>"+
+      "<div class='cw-face back'><div class='cw-meaning'>"+it.fa+"</div><div class='cw-word' style='font-size:1.3rem'>"+it.de+"</div></div></div></div>"+
+      "<div class='cw-actions'><button class='cw-review' data-cw-no>هنوز نه</button><button class='cw-know' data-cw-yes>بلدم ✓</button></div>"+
+      "<div class='cw-nav'><button data-cw-prev>→ قبلی</button><span class='mini'>"+faNum(idx+1)+" از "+faNum(vis.length)+"</span><button data-cw-speak-one>▶ تلفظ</button><button data-cw-shuffle>بر بزن</button><button data-cw-next>بعدی ←</button></div>";
+      body.querySelector("[data-cw-flash]").onclick=function(){flipped=!flipped;render();};
+      body.querySelector("[data-cw-yes]").onclick=function(){mark(it,1);idx=(idx+1)%vis.length;flipped=false;render();};
+      body.querySelector("[data-cw-no]").onclick=function(){mark(it,-1);idx=(idx+1)%vis.length;flipped=false;render();};
+      body.querySelector("[data-cw-prev]").onclick=function(){idx=(idx-1+vis.length)%vis.length;flipped=false;render();};
+      body.querySelector("[data-cw-next]").onclick=function(){idx=(idx+1)%vis.length;flipped=false;render();};
+      body.querySelector("[data-cw-shuffle]").onclick=function(){idx=Math.floor(Math.random()*vis.length);flipped=false;render();};
+      body.querySelector("[data-cw-speak-one]").onclick=function(){speak(it.de,"passenger");};
+    }
+    var search=root.querySelector(".cw-search");
+    if(search)search.oninput=function(){query=search.value.trim().toLowerCase();idx=0;flipped=false;render();};
+    root.querySelectorAll("[data-cw-filter]").forEach(function(b){b.onclick=function(){filter=b.getAttribute("data-cw-filter");root.querySelectorAll("[data-cw-filter]").forEach(function(x){x.classList.toggle("active",x===b);});idx=0;flipped=false;render();};});
+    root.querySelectorAll("[data-cw-mode]").forEach(function(b){b.onclick=function(){mode=b.getAttribute("data-cw-mode");root.querySelectorAll("[data-cw-mode]").forEach(function(x){x.classList.toggle("active",x===b);});idx=0;flipped=false;render();};});
+    render();
+  }
   function showChapters(){
     panel("<h4>فصل‌های تخصصی ("+faNum(chapters.length)+")</h4><p class='mini'>یک فصل را انتخاب کن؛ فقط همان فصل باز می‌شود.</p><div class='pflege-tools'><input id='chapterSearch' type='search' placeholder='جست‌وجوی فصل…' aria-label='جست‌وجوی فصل'></div><div class='chapter-grid'>"+
     chapters.map(function(c,j){var d=chapterDone(c);return "<button class='chapter-card' data-open-chapter='"+j+"'><b>"+faNum(j+1)+". "+c[1]+"</b><span class='de'>"+c[2]+"</span><small>"+faNum(c[4].length)+" واژه · تمرین "+faNum(d)+" از "+faNum(c[10])+"</small><span class='chapter-progress'><i style='width:"+(c[10]?Math.round(d*100/c[10]):0)+"%'></i></span></button>";}).join("")+
@@ -7562,7 +7639,7 @@ function openCareer(i){
     var c=chapters[j]; var d=chapterDone(c);
     var subs=[["words","واژه‌ها"],["sent","جمله‌ها"],["dialog","گفت‌وگو"],["check","چک‌لیست"]];
     var body="";
-    if(sub==="words")body=c[4].map(function(v){return "<div class='vocab-card'><div><b class='de'>"+v[0]+"</b><br><small class='de'>"+v[2]+"</small></div><div>"+v[1]+"</div></div>";}).join("");
+    if(sub==="words")body=wordsHtml(m[0]+"-"+c[0],c[4],"واژه‌های فصل");
     else if(sub==="sent")body=c[5].map(function(e,k){return "<div class='example-line'><div class='de'>"+e[0]+"</div><div>"+e[1]+"</div><button class='speak-mini' data-ch-speak='"+j+"-"+k+"' type='button'>▶ بشنو</button></div>";}).join("");
     else if(sub==="dialog")body=c[6].map(function(r){return "<div class='role-line'><div class='who'>"+r[0]+"</div><div class='body'><div class='de'>"+r[1]+"</div><div>"+r[2]+"</div></div></div>";}).join("");
     else body=c[7].map(function(x,k){return "<label class='skill-check'><input type='checkbox' data-skill='"+c[0]+"-"+k+"'> "+x+"</label>";}).join("")+"<p class='mini'>تمرین این فصل: شماره‌های "+faNum(c[9]+1)+" تا "+faNum(c[9]+c[10])+" در تب «تمرین‌ها».</p>";
@@ -7575,12 +7652,13 @@ function openCareer(i){
     $("chPrev").onclick=function(){showChapter(j-1,"words");};$("chNext").onclick=function(){showChapter(j+1,"words");};
     var checks={};try{checks=JSON.parse(localStorage.getItem("pflege-skill-checks")||"{}");}catch(e){}
     document.querySelectorAll("[data-skill]").forEach(function(box){box.checked=!!checks[box.getAttribute("data-skill")];box.onchange=function(){checks[box.getAttribute("data-skill")]=box.checked;localStorage.setItem("pflege-skill-checks",JSON.stringify(checks));};});
+    if(sub==="words")bindWords(m[0]+"-"+c[0],c[4]);
     bindSpeak(); $("careerPanel").scrollIntoView({behavior:"smooth",block:"start"});
   }
   function showTab(tab){
     document.querySelectorAll("[data-career-tab]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-career-tab")===tab);});
     if(tab==="chapters")showChapters();
-    else if(tab==="words")panel("<h4>واژه‌های کاری ("+faNum(m[4].length)+")</h4><div class='vocab-list'>"+m[4].map(function(v){return "<span class='de'>"+v+"</span>";}).join("")+"</div>");
+    else if(tab==="words"){panel(wordsHtml(m[0],m[4],"واژه‌های کاری"));bindWords(m[0],m[4]);}
     else if(tab==="talk")panel("<h4>جمله‌های کاری ("+faNum(m[5].length)+")</h4>"+m[5].map(function(e){return "<div class='example-line'><div class='de'>"+e[0]+"</div><div>"+e[1]+"</div></div>";}).join("")+"<h4>نقش‌بازی گفتاری</h4><p class='mini'>هر خط را بلند بگو، بعد با دکمه شنیدن مقایسه کن.</p>"+m[8].map(function(r,j){return "<div class='role-line'><div class='who'>"+r[0]+"</div><div class='body'><div class='de'>"+r[1]+"</div><div>"+r[2]+"</div></div><button class='speak-mini' data-role-speak='"+j+"' type='button'>▶ بشنو</button></div>";}).join(""));
     else if(tab==="ex"){panel("<h4>تمرین‌ها ("+faNum(m[6].length)+")</h4>"+exerciseHtml("career",m[0],m[6]));bindModuleExercises("career",CAREER_TRACKS);}
     else panel("<h4>نقشه راه</h4><div class='roadmap'>"+m[7]+"</div>");
