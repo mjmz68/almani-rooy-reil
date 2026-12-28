@@ -48,7 +48,7 @@ try{
   }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;line-height:1.8;
   padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px)}
 button{font:inherit;cursor:pointer;min-height:40px}
@@ -131,6 +131,7 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 
 /* ---------- lesson view ---------- */
 .back-btn{background:none;border:0;color:var(--teal);font-weight:800;padding:10px 4px;font-size:1rem}
+.detail-back{margin:0 0 12px}
 .lesson-nav{display:flex;gap:10px;align-items:stretch;justify-content:space-between;margin:6px 0 14px}
 .lesson-nav .ctl{flex:1;padding:12px 10px;line-height:1.5}
 .lesson-nav .ctl small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
@@ -7221,6 +7222,7 @@ document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click",function(){
     if(state.reviewAll && t.getAttribute("data-tab")!=="cards"){ openLesson(0); }
     setTab(t.getAttribute("data-tab"));
+    if(typeof jumpTop==="function") jumpTop();
   });
 });
 $("backBtn").addEventListener("click",function(){
@@ -7240,7 +7242,7 @@ $("dailyBtn").addEventListener("click",function(){
   openLesson(seed % LESSONS.length);
   setTab("play");
   startPlay("artikel", true);
-  requestAnimationFrame(function(){ var st=$("playStage"); if(st) st.scrollIntoView({behavior:"smooth",block:"start"}); });
+  requestAnimationFrame(function(){ var st=$("playStage"); if(st) st.scrollIntoView({behavior:"instant",block:"start"}); });
 });
 
 /* ===== جمله‌ها ===== */
@@ -7808,7 +7810,7 @@ function paginateExercises(container){
     pager.querySelector(".ex-page-info").textContent="تمرین "+faNum(page*per+1)+" تا "+faNum(Math.min(items.length,(page+1)*per))+" از "+faNum(items.length);
     pager.querySelector("[data-ex-prev]").disabled=page===0;
     pager.querySelector("[data-ex-next]").disabled=page===pages-1;
-    if(scroll) pager.scrollIntoView({behavior:"smooth",block:"start"});
+    if(scroll) pager.scrollIntoView({behavior:"instant",block:"start"});
   }
   pager.querySelector("[data-ex-prev]").onclick=function(){ if(page>0){page--;draw(true);} };
   pager.querySelector("[data-ex-next]").onclick=function(){ if(page<pages-1){page++;draw(true);} };
@@ -7848,7 +7850,7 @@ function openGrammar(i){
   $("grammarPrev").disabled=i===0; $("grammarNext").disabled=i===GRAMMAR_A1.length-1;
   $("grammarPrev").addEventListener("click",function(){ if(i>0) openGrammar(i-1); });
   $("grammarNext").addEventListener("click",function(){ if(i<GRAMMAR_A1.length-1) openGrammar(i+1); });
-  $("grammarDetail").scrollIntoView({behavior:"smooth",block:"start"});
+  focusDetail("grammarDetail","grammarGrid");
 }
 function renderCareers(){
   var grid=$("careerGrid"); if(grid){ grid.innerHTML="";
@@ -7962,7 +7964,7 @@ function openCareer(i){
     var checks={};try{checks=JSON.parse(localStorage.getItem("pflege-skill-checks")||"{}");}catch(e){}
     document.querySelectorAll("[data-skill]").forEach(function(box){box.checked=!!checks[box.getAttribute("data-skill")];box.onchange=function(){checks[box.getAttribute("data-skill")]=box.checked;localStorage.setItem("pflege-skill-checks",JSON.stringify(checks));};});
     if(sub==="words")bindWords(m[0]+"-"+c[0],c[4]);
-    bindSpeak(); $("careerPanel").scrollIntoView({behavior:"smooth",block:"start"});
+    bindSpeak(); $("careerPanel").scrollIntoView({behavior:"instant",block:"start"});
   }
   function showTab(tab){
     document.querySelectorAll("[data-career-tab]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-career-tab")===tab);});
@@ -7975,13 +7977,38 @@ function openCareer(i){
   }
   document.querySelectorAll("[data-career-tab]").forEach(function(b){b.onclick=function(){showTab(b.getAttribute("data-career-tab"));};});
   showTab(defaultTab);
-  $("careerDetail").scrollIntoView({behavior:"smooth",block:"start"});
+  focusDetail("careerDetail","careerGrid");
+}
+/* nav-fix-v1: بخش قبلی بسته می‌شود، بخش جدید از بالا و فوری باز می‌شود */
+function jumpTop(){ window.scrollTo({top:0,left:0,behavior:"instant"}); }
+function focusDetail(detailId,listId){
+  var d=$(detailId), l=listId?$(listId):null;
+  if(l) l.classList.add("hidden");
+  if(d){
+    d.classList.remove("hidden");
+    if(!d.querySelector(":scope > .detail-back")){
+      var b=document.createElement("button");
+      b.type="button"; b.className="back-btn detail-back"; b.textContent="→ برگشت به فهرست";
+      b.onclick=function(){ d.innerHTML=""; if(l) l.classList.remove("hidden"); jumpTop(); };
+      d.insertBefore(b,d.firstChild);
+    }
+  }
+  jumpTop();
+}
+function resetDetails(){
+  [["grammarDetail","grammarGrid"],["careerDetail","careerGrid"],["writingDetail","writingGrid"],
+   ["pairDetail","pairGrid"],["courseDetail","courseSections"],["newsDetail","newsList"]].forEach(function(p){
+    var d=$(p[0]), l=$(p[1]);
+    if(d) d.innerHTML="";
+    if(l) l.classList.remove("hidden");
+  });
 }
 function showOnly(id){
   ["homeView","practiceView","lessonView","grammarView","careerView","writingView","jobsView","pairView","courseView","premiumView","newsView","p0SpeakingView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
   var navMap={homeView:"navHome",careerView:"navCareers",courseView:"navCourse",lessonView:"navCourse",practiceView:"navPractice",grammarView:"navPractice",writingView:"navPractice",jobsView:"navPractice",pairView:"navPractice",premiumView:"navPremium",newsView:"navPractice",p0SpeakingView:"navPractice"};
   document.querySelectorAll(".bnav").forEach(function(b){var on=b.id===navMap[id];b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
-  window.scrollTo(0,0);
+  resetDetails();
+  jumpTop();
 }
 $("grammarBtn").addEventListener("click",function(){ renderGrammar(); showOnly("grammarView"); });
 $("grammarOpen").addEventListener("click",function(){ renderGrammar(); showOnly("grammarView"); });
@@ -8036,7 +8063,7 @@ function openWriting(i){
   $("writingPrev").disabled=i===0; $("writingNext").disabled=i===WRITING_MODULES.length-1;
   $("writingPrev").addEventListener("click",function(){ if(i>0) openWriting(i-1); });
   $("writingNext").addEventListener("click",function(){ if(i<WRITING_MODULES.length-1) openWriting(i+1); });
-  $("writingDetail").scrollIntoView({behavior:"smooth",block:"start"});
+  focusDetail("writingDetail","writingGrid");
 }
 function renderJobs(){
   var grid=$("jobGrid"); if(!grid) return; var q=($("jobSearch").value||"").trim().toLowerCase(); grid.innerHTML="";
@@ -8096,7 +8123,7 @@ function openPair(i){
   $("pairPrev").disabled=i===0; $("pairNext").disabled=i===PAIR_ACTIVITIES.length-1;
   $("pairPrev").addEventListener("click",function(){ if(i>0) openPair(i-1); });
   $("pairNext").addEventListener("click",function(){ if(i<PAIR_ACTIVITIES.length-1) openPair(i+1); });
-  $("pairDetail").scrollIntoView({behavior:"smooth",block:"start"});
+  focusDetail("pairDetail","pairGrid");
 }
 function openPairView(){ renderPair(); showOnly("pairView"); }
 $("pairBtn").addEventListener("click",openPairView); $("navPair").addEventListener("click",openPairView);
@@ -8182,7 +8209,7 @@ function openCourseItem(si,ii){
   $("coursePrev").disabled=ii===0;$("courseNext").disabled=ii===sec.items.length-1;
   $("coursePrev").addEventListener("click",function(){if(ii>0)openCourseItem(si,ii-1);});
   $("courseNext").addEventListener("click",function(){if(ii<sec.items.length-1)openCourseItem(si,ii+1);});
-  $("courseDetail").scrollIntoView({behavior:"smooth",block:"start"});
+  focusDetail("courseDetail","courseSections");
 }
 function openCourse(){showOnly("courseView");loadCourse(renderCourse);}
 /* qa-fix-v1: «ادامه مسیر یادگیری» مستقیم به درس بعدی ناتمام می‌رود */
@@ -8254,7 +8281,7 @@ function tasks(p){
  var t=[{title:"مسیر شغلی: "+job[1],desc:"واژه‌ها و جمله‌های کاری این مسیر را ادامه بده؛ بعد تمرین‌هایش را بزن.",min:mins[0],label:"شروع مسیر شغلی",go:function(){renderCareers();showOnly("careerView");openCareer(ji);}}];
  if(p.level==="A1"||p.level==="A2"){var li=nextLesson(p.level);t.push({title:"درس "+p.level+": "+LESSONS[li].title,desc:"جمله‌ها را بلند بخوان و تمرین‌های همین درس را کامل کن.",min:mins[1],label:"شروع درس",go:function(){openLesson(li);}});}
  else t.push({title:"مسیر کامل "+p.level,desc:p.level==="B2"?"یک مجموعه telc B2 را با زمان تمرین کن.":"درس بعدی B1 و چهار مهارت را ادامه بده.",min:mins[1],label:"شروع مسیر کامل",go:function(){openCourse();}});
- if(due>0)t.push({title:"مرور اشتباهات",desc:faNum(due)+" واژه سخت امروز برگشته‌اند؛ اول آن‌ها را مرور کن.",min:mins[2],label:"شروع مرور",go:function(){showOnly("homeView");var b=document.getElementById("srsStart");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}}});
+ if(due>0)t.push({title:"مرور اشتباهات",desc:faNum(due)+" واژه سخت امروز برگشته‌اند؛ اول آن‌ها را مرور کن.",min:mins[2],label:"شروع مرور",go:function(){showOnly("homeView");var b=document.getElementById("srsStart");if(b){b.scrollIntoView({behavior:"instant",block:"center"});b.click();}}});
  else if(state.dailyDoneDay!==todayKey())t.push({title:"چالش ۵تایی امروز",desc:"پنج سؤال سریع آرتیکل؛ جواب‌ها متعادل‌اند و تکراری نیستند.",min:mins[2],label:"شروع چالش",go:function(){document.getElementById("dailyBtn").click();}});
  else t.push({title:"مرور واژه‌ها",desc:"فلش‌کارت‌ها را سریع مرور کن و هرچه بلدی تیک بزن.",min:mins[2],label:"شروع مرور",go:function(){openReview();}});
  return t;
@@ -8384,7 +8411,7 @@ function openNewsItem(i){
       if(k===q[2]){b.classList.add("correct");fb.className="feedback show ok";fb.textContent="درست است. "+q[3];awardXp("news|"+n.id+"|"+j,5);}
       else{b.classList.add("wrong");fb.className="feedback show bad";fb.textContent="نه. دوباره متن را بخوان و تلاش کن.";}
     };});
-    $("newsDetail").scrollIntoView({behavior:"smooth"});
+    focusDetail("newsDetail","newsList");
   }
   render();
 }
@@ -8617,7 +8644,7 @@ function renderPrompt(){
  $("p0SpeakTranscript").value="";$("p0SpeakFeedback").className="feedback";$("p0SpeakFeedback").textContent="";
  $("p0SpeakAudio").innerHTML="";
 }
-function openSpeaking(){if(typeof showOnly==="function")showOnly("p0SpeakingView");attempt=1;renderPrompt();window.scrollTo({top:0,behavior:"smooth"});}
+function openSpeaking(){if(typeof showOnly==="function")showOnly("p0SpeakingView");attempt=1;renderPrompt();window.scrollTo({top:0,behavior:"instant"});}
 window.openP0Speaking=openSpeaking;
 if($("p0SpeakBack"))$("p0SpeakBack").onclick=function(){showOnly("practiceView");};
 if($("p0SpeakListen"))$("p0SpeakListen").onclick=function(){if(typeof speak==="function")speak(promptItem()[0]);};
