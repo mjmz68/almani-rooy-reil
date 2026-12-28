@@ -268,13 +268,39 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 .career-hero-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 24px}@media(min-width:700px){.career-hero-grid{grid-template-columns:repeat(3,1fr)}}.career-hero-btn{text-align:right;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#eef6fb;border-radius:16px;padding:14px;font-weight:900}.career-hero-btn span{display:block;color:#bcd6e6;font-weight:600;font-size:.88rem}.role-line{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:12px;margin:8px 0}.role-line .who{flex:0 0 76px;font-weight:900;color:var(--teal)}.role-line .body{flex:1;min-width:0}.speak-mini{border:0;border-radius:999px;background:var(--amber);padding:6px 12px;font-weight:900}
 .pflege-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pflege-tools input{flex:1;min-width:210px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}.chapter-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.chapter-nav button{white-space:nowrap}.chapter-box{border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:var(--surface)}.chapter-box summary{font-weight:900;cursor:pointer}.vocab-card{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.vocab-card small{color:var(--muted)}.skill-check{display:block;padding:8px 0}.safety-note{border-inline-start:4px solid var(--amber);padding:10px 12px;background:var(--surface2);border-radius:10px}
 .write-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:22px 0}.template-box{white-space:pre-wrap;direction:ltr;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;font-family:inherit;line-height:1.7;overflow-x:auto}.write-area{width:100%;box-sizing:border-box;min-height:180px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;direction:ltr;text-align:left}.job-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}@media(min-width:640px){.job-grid{grid-template-columns:1fr 1fr}}.job-card{background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:right;color:var(--ink)}.job-card .fa{font-weight:900}.job-flip{min-height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
+
+/* ===== redesign: calm hierarchy, bottom nav, 8pt spacing ===== */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:760px;padding:0 16px 40px}
+.app-controls-inner{max-width:760px;padding:10px 16px}
+.brand{font-size:1.05rem}.app-controls-inner{flex-wrap:nowrap}@media(max-width:480px){.brand-de{display:none}}.brand-de{color:var(--muted);font-size:.85rem;direction:ltr}
+.hero{border-radius:0 0 24px 24px;padding:24px 0 28px}
+.hero h1{font-size:clamp(1.7rem,6vw,2.4rem);margin:8px 0 2px}
+.hero p.lead{font-size:1rem;max-width:30rem}
+.hero-actions{margin:20px 0 0;gap:12px}
+.hero-actions .btn{min-height:52px;padding:12px 24px;border-radius:16px}
+.progress-card,.career-card,.tools-card,.write-card,.grammar-card{box-shadow:none;border-radius:20px;padding:20px;margin:16px 0}
+h2.section{font-size:1.2rem;margin:32px 0 4px}
+.bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;background:var(--surface);
+ border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.bnav{flex:1;border:0;background:none;color:var(--muted);font-weight:800;font-size:.92rem;
+ min-height:52px;border-radius:14px;padding:8px 2px}
+.bnav:active{background:var(--chip);color:var(--ink)}
+.hub-list{display:grid;gap:12px;margin-top:16px}
+.hub-item{text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+ padding:16px 20px;color:var(--ink);display:grid;gap:2px;min-height:64px}
+.hub-item b{font-size:1.05rem}.hub-item span{color:var(--muted);font-size:.9rem}
+.fold{border-top:1px solid var(--line);padding:12px 0}
+.fold summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
 <div class="app-controls" role="region" aria-label="تنظیمات تم">
   <div class="app-controls-inner">
-    <div class="ctl-group"><strong>آلمانی برای کار</strong><button class="pill-btn" id="navHome">خانه</button><button class="pill-btn" id="navCareers">مسیرهای شغلی</button><button class="pill-btn" id="navGrammar">گرامر A1</button><button class="pill-btn" id="navWriting">نوشتن و ارتباط کاری</button><button class="pill-btn" id="navJobs">نام مشاغل</button><button class="pill-btn" id="navPair">مکالمه دونفره</button><button class="pill-btn" id="navCourse">مسیر کامل A1 تا B2</button><button class="pill-btn" id="navPremium">اشتراک</button></div><div class="ctl-group">
+    <div class="ctl-group"><strong class="brand">آلمانی برای کار</strong><span class="brand-de">Deutsch für den Beruf</span></div><div class="ctl-group">
       <button class="pill-btn" id="themeToggle" aria-pressed="false" aria-label="تغییر تم روز و شب">
         <span id="themeIcon" aria-hidden="true"></span><span id="themeLabel">حالت شب</span>
       </button>
@@ -282,33 +308,23 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
   </div>
 </div>
 
+<nav class="bottom-nav" aria-label="ناوبری اصلی"><button class="bnav" id="navHome">خانه</button><button class="bnav" id="navCareers">شغل‌ها</button><button class="bnav" id="navCourse">مسیر کامل</button><button class="bnav" id="navPractice" type="button">تمرین‌ها</button><button class="bnav" id="navPremium">اشتراک</button></nav><div class="hidden" aria-hidden="true"><button class="pill-btn" id="navGrammar">گرامر A1</button><button class="pill-btn" id="navWriting">نوشتن و ارتباط کاری</button><button class="pill-btn" id="navJobs">نام مشاغل</button><button class="pill-btn" id="navPair">مکالمه دونفره</button></div>
 <!-- ===================== HOME ===================== -->
 <div id="homeView">
   <header class="hero">
     <div class="wrap">
       <div class="hero-top">
         <span class="badge">آلمانی شغلی A1 تا B2</span>
-        <span class="hero-level">هفت مسیر شغلی برابر · پزشکی، IT، جواهر، عمران، راه‌آهن، خدمات، چوب و نجاری</span>
+        <span class="hero-level">هفت مسیر شغلی برابر</span>
       </div>
       <h1>آلمانی برای <span class="rail">کار</span></h1><div class="de" style="color:#bcd6e6">Deutsch für den Beruf</div>
-      <p class="lead">مسیر شغلت را انتخاب کن: پرستاری و پزشکی، فناوری اطلاعات، طراحی طلا و جواهر، معماری و عمران، راه‌آهن یا خدمات و فروش. هر مسیر واژه، جمله کاری، نقش‌بازی، تمرین و نقشه راه تا B2 دارد؛ درس‌های پایه و گرامر A1 هم کنارشان است.</p>
-      <div class="hero-actions">
-        <button class="btn btn-amber" id="careerHeroBtn">انتخاب مسیر شغلی</button><button class="btn btn-ghost" id="startBtn">درس‌های پایه A1</button>
-        <button class="btn btn-ghost" id="startA2Btn">شروع درس اول A2</button>
-        <button class="btn btn-ghost" id="reviewBtn">مرور همهٔ واژه‌ها</button>
-        <button class="btn btn-ghost" id="dailyBtn">چالش ۵تایی امروز</button><button class="btn btn-ghost" id="grammarBtn">گرامر کامل A1</button><button class="btn btn-ghost" id="careerBtn">مسیرهای شغلی آلمان</button><button class="btn btn-ghost" id="writingBtn">نوشتن و ارتباط کاری</button><button class="btn btn-ghost" id="jobsBtn">نام مشاغل</button><button class="btn btn-ghost" id="pairBtn">مکالمه دونفره</button><button class="btn btn-amber" id="courseBtn">مسیر کامل A1 تا B2 و telc</button>
-      </div>
+      <p class="lead">آلمانیِ شغلت را قدم‌به‌قدم یاد بگیر؛ از A1 تا B2، با تمرین روزانه و مسیر مخصوص حرفه‌ات.</p>
+      <div class="hero-actions"><button class="btn btn-amber" id="courseBtn">ادامهٔ مسیر یادگیری</button><button class="btn btn-ghost" id="dailyBtn">چالش ۵تایی امروز</button></div><div class="hidden" aria-hidden="true"><button class="btn btn-amber" id="careerHeroBtn">انتخاب مسیر شغلی</button><button class="btn btn-ghost" id="startBtn">درس‌های پایه A1</button><button class="btn btn-ghost" id="startA2Btn">شروع درس اول A2</button><button class="btn btn-ghost" id="reviewBtn">مرور همهٔ واژه‌ها</button><button class="btn btn-ghost" id="grammarBtn">گرامر کامل A1</button><button class="btn btn-ghost" id="careerBtn">مسیرهای شغلی آلمان</button><button class="btn btn-ghost" id="writingBtn">نوشتن و ارتباط کاری</button><button class="btn btn-ghost" id="jobsBtn">نام مشاغل</button><button class="btn btn-ghost" id="pairBtn">مکالمه دونفره</button></div>
     </div>
-    <div class="career-hero-grid" id="careerHeroGrid" aria-label="مسیرهای شغلی"></div>
-  </header>
+    </header>
 
   <div class="wrap">
     
-    <section class="career-card" aria-label="مسیرهای شغلی آلمان">
-      <h2 class="section" style="margin-top:0">آلمانی برای کار در آلمان</h2>
-      <p class="section-sub">هفت مسیر برابر و عمیق: هر مسیر دست‌کم ۳۰ واژه، ۱۴ جمله کاری، نقش‌بازی و ۱۲ تمرین دارد؛ طراحی طلا و جواهر ۴۰ واژه، ۱۸ جمله و ۱۸ تمرین.</p>
-      <button class="ctl" id="careerOpen" type="button">دیدن مسیرهای شغلی</button>
-    </section>
     <section class="progress-card" aria-label="پیشرفت شما">
       <div class="progress-head">
         <strong>پیشرفت شما</strong>
@@ -330,6 +346,11 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
         <button class="reset-btn" id="resetProgress">پاک‌کردن پیشرفت (تیک‌ها و تمرین‌ها)</button>
       </div>
     </section>
+<section class="career-card" aria-label="مسیرهای شغلی آلمان">
+      <h2 class="section" style="margin-top:0">آلمانی برای کار در آلمان</h2>
+      <p class="section-sub">هفت مسیر برابر و عمیق: هر مسیر دست‌کم ۳۰ واژه، ۱۴ جمله کاری، نقش‌بازی و ۱۲ تمرین دارد؛ طراحی طلا و جواهر ۴۰ واژه، ۱۸ جمله و ۱۸ تمرین.</p>
+      <div class="career-hero-grid" id="careerHeroGrid" aria-label="مسیرهای شغلی"></div><button class="ctl" id="careerOpen" type="button">همهٔ مسیرهای شغلی</button>
+    </section>
 
     <section class="tools-card" aria-label="مرور و واژه‌نامه">
       <strong>جعبهٔ اشتباهات و مرور امروز</strong>
@@ -337,15 +358,15 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
       <div id="srsBox"></div>
       <button class="ctl" id="srsStart" type="button">شروع مرور نوشتاری</button>
       <hr>
-      <strong>واژه‌نامهٔ داخلی</strong>
+      <details class="fold"><summary>واژه‌نامهٔ داخلی</summary>
       <input type="search" id="dictSearch" placeholder="جست‌وجو: Zug یا قطار" aria-label="جست‌وجوی واژه">
       <div id="dictResults"></div>
       <hr>
-      <strong>پشتیبان پیشرفت</strong>
+      </details><details class="fold"><summary>پشتیبان پیشرفت</summary>
       <p class="mini">برای تعویض گوشی، فایل پیشرفت را بگیر یا برگردان.</p>
       <button class="ctl" id="exportProgress" type="button">دانلود پشتیبان</button>
       <label class="ctl" for="importProgress">بازیابی پشتیبان</label>
-      <input type="file" id="importProgress" accept="application/json" hidden>
+      <input type="file" id="importProgress" accept="application/json" hidden></details>
     </section>
     
     <section class="write-card" aria-label="نوشتن و ارتباط کاری"><h2 class="section" style="margin-top:0">نوشتن و ارتباط کاری</h2><p class="section-sub">انگیزه‌نامه، ایمیل و نامه رسمی، رزومه، پیگیری، جلسه، تلفن و مشتری؛ با قالب اصل، عبارت آماده، چک‌لیست، تمرین و بازخورد روی متن خودت.</p><button class="ctl" id="writingOpen" type="button">باز کردن نوشتن و ارتباط کاری</button> <button class="ctl" id="jobsOpen" type="button">نام مشاغل (مردانه/زنانه)</button></section>
@@ -380,6 +401,17 @@ p.section-sub{color:var(--muted);margin:0 0 16px}
 <div id="pairView" class="hidden"><div class="wrap" style="padding-top:10px"><button class="back-btn" id="pairBack">→ برگشت</button><div class="lesson-head"><h2>مکالمه دونفره</h2><div class="de">Partnerarbeit: Sprechen zu zweit</div><p>فعالیت‌های اصل برای دو نفر: هر نفر کارت خودش را می‌بیند، صفحه را به هم نشان ندهید و فقط آلمانی حرف بزنید. بعد نقش‌ها را عوض کنید.</p></div><div class="grammar-grid" id="pairGrid"></div><div id="pairDetail"></div></div></div>
 <div id="courseView" class="hidden"><div class="wrap" style="padding-top:10px"><button class="back-btn" id="courseBack">→ برگشت</button><div class="lesson-head"><h2>مسیر کامل A1 تا B2</h2><div class="de">Deutsch A1–B2 · telc Training</div><p id="courseStatus">در حال بارگذاری…</p></div><div id="courseSections"></div><div id="courseDetail"></div></div></div>
 <div id="premiumView" class="hidden"><div class="wrap" style="padding-top:10px"><button class="back-btn" id="premiumBack">→ برگشت</button><div class="lesson-head"><h2>اشتراک و بخش رایگان</h2><div class="de">Kostenlos &amp; Premium</div></div><div id="premiumDetail"></div></div></div>
+<div id="practiceView" class="hidden"><div class="wrap" style="padding-top:10px">
+<button class="back-btn" id="practiceBack">→ برگشت</button>
+<div class="lesson-head"><h2>تمرین‌ها</h2><div class="de">Üben</div><p>هر روز یکی را انتخاب کن؛ لازم نیست همه را با هم انجام بدهی.</p></div>
+<div class="hub-list">
+<button class="hub-item" data-go="dailyBtn"><b>چالش ۵تایی امروز</b><span>پنج سؤال سریع آرتیکل</span></button>
+<button class="hub-item" data-go="navGrammar"><b>گرامر کامل A1</b><span>۲۶ قاعده با تمرین فوری</span></button>
+<button class="hub-item" data-go="navWriting"><b>نوشتن و ارتباط کاری</b><span>انگیزه‌نامه، ایمیل و نامه رسمی</span></button>
+<button class="hub-item" data-go="navPair"><b>مکالمه دونفره</b><span>فعالیت تعاملی با هم‌تمرینی</span></button>
+<button class="hub-item" data-go="navJobs"><b>نام مشاغل</b><span>فرم مردانه و زنانه با فلش‌کارت</span></button>
+<button class="hub-item" data-go="reviewBtn"><b>مرور همهٔ واژه‌ها</b><span>فلش‌کارت درس‌های پایه</span></button>
+</div></div></div>
 <!-- ===================== LESSON ===================== -->
 <div id="lessonView" class="hidden">
   <div class="wrap" style="padding-top:10px">
@@ -7513,7 +7545,7 @@ function openCareer(i){
   $("careerDetail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function showOnly(id){
-  ["homeView","lessonView","grammarView","careerView","writingView","jobsView","pairView","courseView","premiumView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
+  ["homeView","practiceView","lessonView","grammarView","careerView","writingView","jobsView","pairView","courseView","premiumView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
   window.scrollTo(0,0);
 }
 $("grammarBtn").addEventListener("click",function(){ renderGrammar(); showOnly("grammarView"); });
@@ -7733,6 +7765,11 @@ $("courseBack").addEventListener("click",function(){showOnly("homeView");updateP
 $("premiumBack").addEventListener("click",function(){showOnly("homeView");updateProgress();});
 
 updateProgress();
+</script>
+<script>
+document.getElementById("navPractice").addEventListener("click",function(){showOnly("practiceView")});
+document.getElementById("practiceBack").addEventListener("click",function(){showOnly("homeView")});
+document.querySelectorAll(".hub-item").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.go).click()})});
 </script>
 </body>
 </html>
