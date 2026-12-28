@@ -680,6 +680,23 @@ bdi.iso{unicode-bidi:isolate}
 .ladder-col .col-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .ladder-col .col-de{font-weight:900;font-size:calc(1.02rem * var(--lesson-fs,1))}
 /* /ladder-v1-css */
+
+/* telc-sim-v1-css */
+.telc-nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.telc-nav button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800}
+.telc-nav button.on{background:var(--ink);color:var(--surface)}
+.telc-timer{font-weight:900;font-size:1.1rem}
+.telc-text{direction:ltr;text-align:left;line-height:1.9;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.telc-q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.telc-q .de-q{direction:ltr;text-align:left;font-weight:700;line-height:1.8}
+.telc-opt{display:block;width:100%;text-align:left;direction:ltr;margin:6px 0;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;line-height:1.6}
+.telc-opt.sel{border-color:var(--ink);font-weight:800}
+.telc-opt.right{background:#e3f4e5;border-color:#2e7d32}
+.telc-opt.wrong{background:#fbe4e4;border-color:#b3261e}
+.telc-sel{direction:ltr;max-width:100%;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);margin:4px 0}
+.telc-ta{width:100%;min-height:220px;direction:ltr;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);color:var(--ink);line-height:1.8;font:inherit}
+.telc-range{width:100%}
+.telc-score{font-size:1.15rem;font-weight:900;line-height:2}
 </style>
 </head>
 <body>
@@ -876,6 +893,15 @@ bdi.iso{unicode-bidi:isolate}
 <section class="p0-card" aria-label="نردبان جمله شغلی"><div id="ladderBody"></div></section>
 </div></div>
 <!-- /ladder-v1-html -->
+
+<!-- telc-sim-v1-html -->
+<div id="telcView" class="hidden"><div class="wrap" style="padding-top:10px">
+<button class="back-btn" id="telcBack" type="button">→ برگشت به تمرین‌ها</button>
+<div class="lesson-head"><h2>شبیه‌ساز آزمون telc B2</h2><div class="de" dir="ltr">telc Deutsch B2 · Prüfungssimulation</div>
+<p>یک آزمون کامل با قالب telc B2: خواندن، جای خالی، شنیدن، نوشتن و گفتار، با زمان‌سنج و نمره. همه متن‌ها و سؤال‌ها اصل و مخصوص همین اپ نوشته شده‌اند؛ این شبیه‌ساز رسمی telc نیست و نمره نوشتن و گفتار برآورد خودارزیابی توست.</p></div>
+<section class="p0-card" aria-label="شبیه‌ساز telc B2"><div id="telcBody"></div></section>
+</div></div>
+<!-- /telc-sim-v1-html -->
 <div id="practiceView" class="hidden"><div class="wrap" style="padding-top:10px">
 <button class="back-btn" id="practiceBack">→ برگشت</button>
 <div class="lesson-head"><h2>تمرین‌ها</h2><div class="de">Üben</div><p>هر روز یکی را انتخاب کن؛ لازم نیست همه را با هم انجام بدهی.</p></div>
@@ -8219,8 +8245,8 @@ function resetDetails(){
   });
 }
 function showOnly(id){
-  ["homeView","practiceView","lessonView","grammarView","careerView","writingView","jobsView","pairView","courseView","premiumView","newsView","p0SpeakingView","missionView","storyView","ladderView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
-  var navMap={homeView:"navHome",careerView:"navCareers",courseView:"navCourse",lessonView:"navCourse",practiceView:"navPractice",grammarView:"navPractice",writingView:"navPractice",jobsView:"navPractice",pairView:"navPractice",premiumView:"navPremium",newsView:"navPractice",p0SpeakingView:"navPractice",missionView:"navPractice",storyView:"navPractice",ladderView:"navPractice"};
+  ["homeView","practiceView","lessonView","grammarView","careerView","writingView","jobsView","pairView","courseView","premiumView","newsView","p0SpeakingView","missionView","storyView","ladderView","telcView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
+  var navMap={homeView:"navHome",careerView:"navCareers",courseView:"navCourse",lessonView:"navCourse",practiceView:"navPractice",grammarView:"navPractice",writingView:"navPractice",jobsView:"navPractice",pairView:"navPractice",premiumView:"navPremium",newsView:"navPractice",p0SpeakingView:"navPractice",missionView:"navPractice",storyView:"navPractice",ladderView:"navPractice",telcView:"navPractice"};
   document.querySelectorAll(".bnav").forEach(function(b){var on=b.id===navMap[id];b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   resetDetails();
   jumpTop();
@@ -10091,6 +10117,314 @@ if(hub&&!document.getElementById("ladderHub")){
  b.onclick=openLadder;
  var story=document.getElementById("storyHub");
  if(story&&story.nextSibling)hub.insertBefore(b,story.nextSibling);else hub.insertBefore(b,hub.firstChild);
+}
+})();
+</script>
+
+
+<script>
+/* telc-sim-v1: شبیه‌ساز اصل telc B2 — قالب آزمون، محتوای کاملاً اصل */
+(function(){
+var D={"lesen1": {"headings": ["Bibliothek abends länger geöffnet", "Defekte Geräte gemeinsam reparieren", "Zwei Tage pro Woche von zu Hause arbeiten", "Neue Nachtzugverbindung geplant", "Schüler ernten ihr eigenes Gemüse", "Sportverein sucht neue Trainer", "Strompreise steigen im nächsten Jahr", "Museum zeigt historische Fotografien"], "texts": ["Die Stadtbibliothek reagiert auf viele Anfragen von Berufstätigen: Ab März bleibt sie dienstags und donnerstags bis 21 Uhr geöffnet. Außerdem können Medien jetzt auch am Sonntag über einen Automaten zurückgegeben werden.", "Im Bürgerhaus treffen sich jeden ersten Samstag im Monat freiwillige Helfer, die gemeinsam mit den Besuchern kaputte Toaster, Lampen und Fahrräder instand setzen. Werkzeug ist vorhanden, eine Anmeldung ist nicht nötig.", "Ein mittelständisches Unternehmen führt nach einer erfolgreichen Testphase eine neue Regelung ein: Die Beschäftigten dürfen künftig an zwei Tagen in der Woche im Homeoffice arbeiten, sofern ihre Aufgaben dies zulassen.", "Die Bahn prüft, ob ab dem kommenden Winter wieder ein Nachtzug zwischen den beiden Großstädten verkehren kann. Fahrgäste könnten dann abends einsteigen und morgens ausgeruht am Ziel ankommen.", "Hinter der Grundschule haben die Kinder im Frühjahr Beete angelegt. Jetzt konnten sie die ersten Tomaten, Gurken und Kräuter ernten und bereiten daraus in der Schulküche ein gemeinsames Mittagessen zu."], "answers": [0, 1, 2, 3, 4]}, "lesen2": {"text": "Vier Tage arbeiten, drei Tage frei – was lange wie ein Traum klang, wird in immer mehr Betrieben ernsthaft getestet. Auch eine Spedition mit 120 Beschäftigten hat das Modell ein halbes Jahr lang erprobt. Die Mitarbeiterinnen und Mitarbeiter arbeiteten an vier Tagen jeweils neun Stunden statt an fünf Tagen acht Stunden; das Gehalt blieb unverändert. Die Geschäftsführung wollte vor allem herausfinden, ob sich die Zahl der Krankmeldungen verringert und ob die Kunden weiterhin zuverlässig beliefert werden. Das Ergebnis fiel überwiegend positiv aus: Die Krankmeldungen gingen um ein Fünftel zurück, und die meisten Beschäftigten berichteten, sie seien erholter und konzentrierter. Allerdings gab es auch Schwierigkeiten. An besonders arbeitsreichen Tagen mussten einige Teams Überstunden machen, weil dringende Aufträge nicht warten konnten. Außerdem beklagten manche Kunden, dass ihre Ansprechpartner freitags nicht erreichbar waren. Deshalb hat die Firma das Modell angepasst: Der freie Tag wird nun im Team abgesprochen und rotiert, sodass jede Abteilung an jedem Werktag besetzt ist. Ob sich das Modell langfristig durchsetzt, hängt nach Ansicht der Geschäftsführung davon ab, ob die Produktivität stabil bleibt. Andere Unternehmen beobachten den Versuch aufmerksam, warten aber noch ab, bevor sie eigene Entscheidungen treffen.", "qs": [["Wie war die Arbeitszeit während der Testphase organisiert?", ["Vier Tage mit je neun Stunden", "Fünf Tage mit je sieben Stunden", "Vier Tage mit je acht Stunden bei weniger Gehalt"], 0], ["Was wollte die Geschäftsführung vor allem prüfen?", ["Ob die Kunden mehr bestellen", "Ob es weniger Krankmeldungen gibt und die Lieferungen klappen", "Ob die Beschäftigten auf Gehalt verzichten"], 1], ["Welches Problem trat während der Testphase auf?", ["Die Beschäftigten waren weniger konzentriert", "Die Gehälter mussten gesenkt werden", "An manchen Tagen waren Überstunden nötig"], 2], ["Wie wurde das Modell nach der Testphase verändert?", ["Der freie Tag rotiert im Team", "Freitags bleibt die Firma geschlossen", "Nur noch Führungskräfte dürfen zu Hause bleiben"], 0], ["Wie reagieren andere Unternehmen auf den Versuch?", ["Sie haben das Modell sofort übernommen", "Sie beobachten ihn, entscheiden aber noch nicht", "Sie lehnen ihn grundsätzlich ab"], 1]]}, "lesen3": {"notices": ["a) Sprachschule: Intensivkurse am Abend, auch für Berufstätige. Einstufungstest kostenlos.", "b) Fahrradwerkstatt: Reparaturen innerhalb von 24 Stunden, Leihfahrrad inklusive.", "c) Seniorenbetreuung: Wir suchen freundliche Helfer für Einkäufe und Spaziergänge.", "d) Kochkurs: Vegetarische Küche aus aller Welt, jeden Mittwochabend.", "e) Umzugsservice: Günstige Hilfe am Wochenende, Transporter und zwei Helfer.", "f) Nachhilfe Mathematik: Für Schüler der Klassen 5 bis 10, auch online.", "g) Yogastudio: Kurse für Anfänger am Morgen, erste Stunde gratis.", "h) Computerkurs: Sicher im Internet – ein Kurs speziell für ältere Menschen.", "i) Kinderbetreuung: Tagesmutter hat ab September zwei Plätze frei.", "j) Gartenpflege: Wir schneiden Hecken und mähen Rasen, Termine kurzfristig möglich.", "k) Reisebüro: Günstige Bahnreisen durch Europa, Beratung auf Deutsch und Englisch.", "l) Musikschule: Klavier- und Gitarrenunterricht für Kinder und Erwachsene."], "situations": ["Sie arbeiten tagsüber und möchten abends Deutsch lernen.", "Ihr Fahrrad ist kaputt und Sie brauchen es morgen wieder.", "Ihre Tochter hat Probleme in Mathematik und braucht Unterstützung.", "Sie ziehen am Samstag um und brauchen Hilfe beim Tragen.", "Sie möchten morgens Sport machen, sind aber noch Anfängerin.", "Ihr Großvater möchte lernen, sicher im Internet zu surfen.", "Sie suchen ab September eine Betreuung für Ihr zweijähriges Kind.", "Sie möchten vegetarisch kochen lernen.", "Sie planen eine Zugreise durch Europa und brauchen Beratung.", "Ihre Hecke muss dringend geschnitten werden."], "answers": [0, 1, 5, 4, 6, 7, 8, 3, 10, 9]}, "sb1": {"parts": ["Sehr geehrte Frau Berger, vielen Dank für Ihre Nachricht vom 3. Mai. Leider muss ich Ihnen mitteilen, dass ich den vereinbarten Termin am kommenden Dienstag nicht ", " kann, da ich an diesem Tag an einer Fortbildung teilnehme. Ich wäre Ihnen sehr dankbar, wenn wir den Termin auf die folgende Woche ", " könnten. Als Alternative schlage ich Donnerstag, den 15. Mai, um 10 Uhr vor. Falls Ihnen dieser Zeitpunkt nicht ", ", nennen Sie mir bitte zwei andere Möglichkeiten. Außerdem möchte ich Sie darüber ", ", dass sich meine Telefonnummer geändert hat. Sie erreichen mich ab sofort unter der Nummer, die ich in der Signatur ", " habe. Die Unterlagen, um die Sie mich gebeten hatten, sende ich Ihnen noch heute per E-Mail zu, ", " Sie sich in Ruhe darauf vorbereiten können. Ich bitte um Verständnis und freue mich ", " unser Gespräch. Mit freundlichen Grüßen, Daniel Roth"], "gaps": [[["einhalten", "abhalten", "erhalten"], 0], [["verschieben", "verlassen", "vermeiden"], 0], [["passt", "gefällt", "gehört"], 0], [["informieren", "erzählen", "berichten"], 0], [["angegeben", "abgegeben", "aufgegeben"], 0], [["damit", "um", "weil"], 0], [["auf", "über", "an"], 0], [["trotzdem", "deshalb", "außerdem"], 1], [["obwohl", "während", "seitdem"], 0], [["wurde", "wird", "würde"], 2]], "extra": ["Der Termin ist wichtig, ___ bereite ich mich gut vor.", "___ ich viel zu tun habe, nehme ich mir Zeit für das Gespräch.", "Wenn ich mehr Zeit hätte, ___ ich die Unterlagen noch einmal prüfen."]}, "sb2": {"parts": ["Immer mehr Menschen klagen über Rückenschmerzen, die häufig durch langes Sitzen am Arbeitsplatz ", " werden. Ärzte empfehlen deshalb, die Sitzposition regelmäßig zu wechseln und kurze Pausen ", " einzulegen, in denen man sich bewegt. Auch ein höhenverstellbarer Schreibtisch kann dazu beitragen, die Belastung ", " verringern. Wer dagegen den ganzen Tag in derselben Haltung verharrt, riskiert, dass sich die Beschwerden ", " verschlimmern. Studien zeigen außerdem, dass regelmäßige Bewegung nicht nur dem Körper, sondern auch der Konzentration ", ". Bereits ein Spaziergang von zwanzig Minuten in der Mittagspause kann die Leistungsfähigkeit am Nachmittag deutlich ", ". Arbeitgeber, die ihren Beschäftigten Sportangebote zur Verfügung stellen, berichten zudem von weniger Krankmeldungen. ", " ist es wichtig, dass solche Angebote freiwillig bleiben und niemand sich unter Druck gesetzt fühlt. ", " sollte jeder selbst entscheiden, welche Form der Bewegung ihm am besten liegt. Wer klein anfängt und die Gewohnheiten Schritt für Schritt ändert, hat die größten Chancen, langfristig gesund zu ", "."], "gaps": [[["verursacht", "verhindert", "verbessert"], 0], [["einzulegen", "abzulegen", "aufzulegen"], 0], [["zu", "um", "für"], 0], [["allmählich", "plötzlich", "kaum"], 0], [["zugutekommt", "schadet", "fehlt"], 0], [["steigern", "senken", "beenden"], 0], [["Allerdings", "Deshalb", "Trotzdem"], 0], [["Schließlich", "Zunächst", "Beispielsweise"], 0], [["bleiben", "werden", "sein"], 0], [["obwohl", "weil", "damit"], 1]], "extra": ["___ viele Menschen wissen, wie wichtig Bewegung ist, fällt es ihnen schwer, ihre Gewohnheiten zu ändern."]}, "hoeren": [{"title": "Teil 1: Ansagen und Nachrichten", "script": [["female", "Achtung, eine Durchsage für die Fahrgäste nach Hamburg: Der Zug um vierzehn Uhr zwanzig fährt heute nicht von Gleis fünf, sondern von Gleis acht ab. Wir bitten um Ihr Verständnis."], ["male", "Guten Tag, hier ist die Praxis von Doktor Sommer. Ihr Termin am Freitag muss leider verschoben werden. Bitte rufen Sie uns zurück, damit wir einen neuen Termin vereinbaren können."], ["female", "Liebe Kunden, unser Supermarkt bleibt am kommenden Sonntag wegen Renovierungsarbeiten geschlossen. Ab Montag sind wir wieder zu den gewohnten Zeiten für Sie da."], ["male", "Hallo Frau Klein, hier spricht Herr Yilmaz von der Hausverwaltung. Der Handwerker kommt morgen nicht um neun, sondern erst um elf Uhr. Bitte seien Sie dann zu Hause."], ["female", "Und nun das Wetter: Morgen wird es im Norden regnerisch, im Süden scheint dagegen den ganzen Tag die Sonne. Die Temperaturen liegen zwischen zwölf und achtzehn Grad."]], "stmts": [["Der Zug nach Hamburg fährt von Gleis acht ab.", true], ["Der Termin bei Doktor Sommer findet am Freitag statt.", false], ["Der Supermarkt ist am Sonntag geöffnet.", false], ["Der Handwerker kommt um elf Uhr.", true], ["Im Süden regnet es morgen den ganzen Tag.", false]]}, {"title": "Teil 2: Interview", "script": [["female", "Heute spreche ich mit Jonas Weber, der seit drei Jahren als Krankenpfleger arbeitet. Herr Weber, warum haben Sie sich für diesen Beruf entschieden?"], ["male", "Ich wollte schon immer mit Menschen arbeiten. Nach einem Praktikum im Krankenhaus war mir klar, dass ich diesen Weg gehen möchte, auch wenn der Beruf anstrengend ist."], ["female", "Was ist für Sie die größte Herausforderung?"], ["male", "Ganz klar die Schichtarbeit. Nachtdienste sind besonders belastend, weil man danach schlecht schlafen kann. Trotzdem würde ich den Beruf wieder wählen, weil die Arbeit sinnvoll ist und man viel Dankbarkeit erfährt."], ["female", "Wie sieht Ihre Zukunft aus?"], ["male", "Ich mache gerade eine Weiterbildung zur Stationsleitung. In zwei Jahren möchte ich mehr Verantwortung übernehmen. Außerdem hoffe ich, dass sich die Arbeitsbedingungen in der Pflege verbessern, damit mehr junge Menschen sich für diesen Beruf entscheiden."]], "stmts": [["Jonas Weber arbeitet seit drei Jahren als Krankenpfleger.", true], ["Er hat den Beruf wegen des hohen Gehalts gewählt.", false], ["Ein Praktikum hat ihm bei der Entscheidung geholfen.", true], ["Er findet die Schichtarbeit unproblematisch.", false], ["Nachtdienste machen ihm das Schlafen schwer.", true], ["Er bereut seine Berufswahl.", false], ["Er macht eine Weiterbildung zur Stationsleitung.", true], ["Er möchte in Zukunft weniger Verantwortung übernehmen.", false], ["Er hofft auf bessere Arbeitsbedingungen in der Pflege.", true], ["Er rät jungen Menschen vom Pflegeberuf ab.", false]]}, {"title": "Teil 3: Kurze Gespräche", "script": [["female", "Entschuldigung, wissen Sie, ob es hier in der Nähe eine Apotheke gibt?"], ["male", "Ja, gleich um die Ecke. Aber sie schließt in zehn Minuten, Sie müssen sich beeilen."], ["male", "Hast du schon gehört? Frau Berger geht nächsten Monat in Rente."], ["female", "Wirklich? Dann sollten wir ihr zum Abschied etwas schenken. Ich sammle Geld bei den Kollegen."], ["female", "Ich würde gern den Kurs am Dienstag besuchen, aber da arbeite ich immer bis achtzehn Uhr."], ["male", "Kein Problem, derselbe Kurs findet auch donnerstags statt, und zwar eine Stunde später."], ["male", "Der Drucker funktioniert schon wieder nicht. Ich habe schon dreimal die IT-Abteilung angerufen."], ["female", "Versuch es mal mit dem Gerät im zweiten Stock, das läuft ohne Probleme."], ["female", "Wir treffen uns morgen um neun vor dem Bahnhof, einverstanden?"], ["male", "Lieber um halb zehn, mein Zug kommt erst um neun Uhr zwanzig an."]], "stmts": [["Die Apotheke ist noch lange geöffnet.", false], ["Frau Berger geht in Rente.", true], ["Der Kurs findet nur dienstags statt.", false], ["Der Drucker im zweiten Stock funktioniert.", true], ["Die beiden treffen sich um neun Uhr.", false]]}], "schreiben": [{"title": "Aufgabe A: Beschwerde über einen abgesagten Kurs", "prompt": "Sie hatten sich für einen Weiterbildungskurs angemeldet, der kurzfristig abgesagt wurde. Schreiben Sie eine E-Mail an die Kursleitung. Gehen Sie auf folgende Punkte ein: Warum hatten Sie sich angemeldet? Welche Folgen hat die Absage für Sie? Was erwarten Sie jetzt (z. B. neuer Termin oder Rückerstattung)? Schreiben Sie 150 bis 200 Wörter."}, {"title": "Aufgabe B: Bitte um flexiblere Arbeitszeiten", "prompt": "Sie möchten Ihre Arbeitszeiten ändern, weil Sie Ihr Kind morgens in den Kindergarten bringen müssen. Schreiben Sie eine E-Mail an Ihre Vorgesetzte oder Ihren Vorgesetzten. Gehen Sie auf folgende Punkte ein: Warum brauchen Sie andere Arbeitszeiten? Welchen Vorschlag machen Sie? Wie stellen Sie sicher, dass Ihre Aufgaben erledigt werden? Schreiben Sie 150 bis 200 Wörter."}], "sprechen": [{"title": "Teil 1: Präsentation", "prompt": "Wählen Sie ein Thema und sprechen Sie etwa drei Minuten darüber: „Sollten Unternehmen ihren Beschäftigten ein Deutschlandticket bezahlen?“ oder „Ist Homeoffice gut für die Zusammenarbeit im Team?“ Gliedern Sie: Einleitung, Vor- und Nachteile, Ihre Meinung, Schluss."}, {"title": "Teil 2: Diskussion", "prompt": "Diskutieren Sie mit Ihrer Partnerin oder Ihrem Partner (oder allein laut): „In Zukunft werden viele Berufe durch künstliche Intelligenz ersetzt.“ Äußern Sie Ihre Meinung, reagieren Sie auf Gegenargumente und machen Sie Vorschläge."}, {"title": "Teil 3: Gemeinsam planen", "prompt": "Planen Sie gemeinsam einen Ausflug für Ihr Team oder Ihren Deutschkurs: Wohin fahren Sie? Wann? Wie kommen Sie dorthin? Was kostet es? Wer organisiert was? Einigen Sie sich auf einen Plan."}]};
+var KEY="telc-sim-v1";
+var st;
+try{st=JSON.parse(localStorage.getItem(KEY)||"null")||{};}catch(e){st={};}
+st.sec=st.sec||"intro"; st.ans=st.ans||{}; st.played=st.played||{};
+st.essay=st.essay||""; st.task=st.task||0; st.self=st.self||{};
+st.done=!!st.done; st.history=st.history||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fa(n){return (typeof faNum==="function")?faNum(n):String(n);}
+var timer=null, remain=0;
+function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return fa(m)+":"+(x<10?"۰":"")+fa(x);}
+function startTimer(min,el){
+ stopTimer(); remain=min*60;
+ function tick(){ if(el)el.textContent="⏱ "+fmt(Math.max(0,remain))+(remain<=0?" — وقت تمام شد؛ برای تمرین می‌توانی ادامه بدهی":""); }
+ tick();
+ timer=setInterval(function(){remain--;tick();if(remain<=-3600)stopTimer();},1000);
+}
+var SECS=[["intro","شروع"],["lesen","خواندن و جای خالی"],["hoeren","شنیدن"],["schreiben","نوشتن"],["sprechen","گفتار"],["result","نتیجه"]];
+function navHtml(){
+ var h="<div class=\"telc-nav\">";
+ SECS.forEach(function(s){h+="<button type=\"button\" data-sec=\""+s[0]+"\" class=\""+(st.sec===s[0]?"on":"")+"\">"+s[1]+"</button>";});
+ return h+"</div><p class=\"telc-timer\" id=\"telcTimer\"></p>";
+}
+function optBtn(key,oi,label){
+ var sel=st.ans[key]===oi, cls="telc-opt"+(sel?" sel":"");
+ if(st.done){ /* review colouring handled by caller via data-right */ }
+ return "<button type=\"button\" class=\""+cls+"\" data-ans=\""+key+"\" data-opt=\""+oi+"\">"+esc(label)+"</button>";
+}
+function reviewCls(key,oi,right){
+ if(!st.done)return "";
+ if(oi===right)return " right";
+ if(st.ans[key]===oi)return " wrong";
+ return "";
+}
+function mcHtml(key,q,opts,right){
+ var h="<div class=\"telc-q\"><p class=\"de-q\">"+esc(q)+"</p>";
+ opts.forEach(function(o,oi){
+  var cls="telc-opt"+(st.ans[key]===oi?" sel":"")+reviewCls(key,oi,right);
+  h+="<button type=\"button\" class=\""+cls+"\" data-ans=\""+key+"\" data-opt=\""+oi+"\">"+esc(o)+"</button>";
+ });
+ return h+"</div>";
+}
+function clozeHtml(id,sb){
+ var inline=sb.parts.length-1, h="<div class=\"telc-text\">";
+ for(var i=0;i<inline;i++){
+  h+=esc(sb.parts[i])+" <select class=\"telc-sel\" data-ans=\""+id+i+"\" aria-label=\"جای خالی "+(i+1)+"\">"
+    +"<option value=\"\">…</option>";
+  sb.gaps[i][0].forEach(function(o,oi){
+   h+="<option value=\""+oi+"\""+(st.ans[id+i]===oi?" selected":"")+">"+esc(o)+"</option>";
+  });
+  h+="</select> ";
+ }
+ h+=esc(sb.parts[inline])+"</div>";
+ (sb.extra||[]).forEach(function(sent,k){
+  var gi=inline+k, key=id+gi;
+  h+="<div class=\"telc-q\"><p class=\"de-q\">"+esc(sent)+"</p>";
+  sb.gaps[gi][0].forEach(function(o,oi){
+   var cls="telc-opt"+(st.ans[key]===oi?" sel":"")+reviewCls(key,oi,sb.gaps[gi][1]);
+   h+="<button type=\"button\" class=\""+cls+"\" data-ans=\""+key+"\" data-opt=\""+oi+"\">"+esc(o)+"</button>";
+  });
+  h+="</div>";
+ });
+ return h;
+}
+function introHtml(){
+ var h="<h3>ساختار آزمون</h3><ul>"
+ +"<li><b>خواندن</b> (۲۰ سؤال) و <b>جای خالی گرامر و واژه</b> (۲۰ سؤال) با هم ۹۰ دقیقه.</li>"
+ +"<li><b>شنیدن</b> ۲۰ سؤال درست/غلط؛ هر بخش فقط <b>یک بار</b> پخش می‌شود، مثل آزمون واقعی.</li>"
+ +"<li><b>نوشتن</b> انتخاب یکی از دو موضوع، ۱۵۰ تا ۲۰۰ کلمه در ۳۰ دقیقه.</li>"
+ +"<li><b>گفتار</b> ارائه، بحث و برنامه‌ریزی دونفره؛ ۲۰ دقیقه آمادگی.</li></ul>"
+ +"<p class=\"mini\">نمره کل ۳۰۰: بخش کتبی ۲۲۵ و گفتار ۷۵. در telc برای قبولی هر بخش دست‌کم ۶۰٪ لازم است. نمره خواندن، جای خالی و شنیدن خودکار حساب می‌شود؛ نوشتن و گفتار را با معیارهای داده‌شده خودت ارزیابی می‌کنی، پس نتیجه برآورد است نه نمره رسمی.</p>";
+ if(st.history.length){
+  h+="<h3>تلاش‌های قبلی</h3>";
+  st.history.slice(-5).reverse().forEach(function(r){
+   h+="<p class=\"mini\">"+esc(r.date)+" — کتبی: "+fa(r.written)+" از ۲۲۵، گفتار: "+fa(r.oral)+" از ۷۵</p>";
+  });
+ }
+ h+="<div class=\"row\"><button type=\"button\" class=\"ctl\" id=\"telcStart\">شروع آزمون تازه</button>"
+   +(Object.keys(st.ans).length?" <button type=\"button\" class=\"ctl\" id=\"telcContinue\">ادامه تلاش قبلی</button>":"")
+   +"</div>";
+ return h;
+}
+function lesenHtml(){
+ var h="<h3>Lesen Teil 1: عنوان مناسب هر متن</h3><p class=\"mini\">برای هر متن، عنوان درست را از فهرست انتخاب کن. سه عنوان اضافه‌اند.</p>";
+ D.lesen1.texts.forEach(function(t,i){
+  var key="l1-"+i;
+  h+="<div class=\"telc-q\"><p class=\"de-q\">"+esc(t)+"</p>"
+    +"<select class=\"telc-sel\" data-ans=\""+key+"\" aria-label=\"عنوان متن "+(i+1)+"\"><option value=\"\">…</option>";
+  D.lesen1.headings.forEach(function(hd,oi){
+   h+="<option value=\""+oi+"\""+(st.ans[key]===oi?" selected":"")+">"+esc(hd)+"</option>";
+  });
+  h+="</select>"+(st.done?"<p class=\"mini\">پاسخ درست: <span dir=\"ltr\">"+esc(D.lesen1.headings[D.lesen1.answers[i]])+"</span></p>":"")+"</div>";
+ });
+ h+="<h3>Lesen Teil 2: متن و سؤال‌ها</h3><div class=\"telc-text\">"+esc(D.lesen2.text)+"</div>";
+ D.lesen2.qs.forEach(function(q,i){h+=mcHtml("l2-"+i,q[0],q[1],q[2]);});
+ h+="<h3>Lesen Teil 3: موقعیت و آگهی مناسب</h3><div class=\"telc-text\">"
+   +D.lesen3.notices.map(esc).join("<br>")+"</div>";
+ D.lesen3.situations.forEach(function(s,i){
+  var key="l3-"+i;
+  h+="<div class=\"telc-q\"><p class=\"de-q\">"+esc(s)+"</p>"
+    +"<select class=\"telc-sel\" data-ans=\""+key+"\" aria-label=\"آگهی موقعیت "+(i+1)+"\"><option value=\"\">…</option>";
+  D.lesen3.notices.forEach(function(n,oi){
+   h+="<option value=\""+oi+"\""+(st.ans[key]===oi?" selected":"")+">"+esc(n.slice(0,3))+"</option>";
+  });
+  h+="</select>"+(st.done?"<p class=\"mini\">پاسخ درست: <span dir=\"ltr\">"+esc(D.lesen3.notices[D.lesen3.answers[i]])+"</span></p>":"")+"</div>";
+ });
+ h+="<h3>Sprachbausteine Teil 1: ایمیل رسمی</h3>"+clozeHtml("sb1-",D.sb1);
+ h+="<h3>Sprachbausteine Teil 2: متن روزنامه‌ای</h3>"+clozeHtml("sb2-",D.sb2);
+ h+="<div class=\"row\"><button type=\"button\" class=\"ctl\" data-goto=\"hoeren\">بخش بعدی: شنیدن</button></div>";
+ return h;
+}
+function speakQueue(lines){
+ if(!("speechSynthesis" in window))return false;
+ window.speechSynthesis.cancel();
+ var picked=(typeof pickGermanVoices==="function")?pickGermanVoices():{};
+ lines.forEach(function(l){
+  var u=new SpeechSynthesisUtterance(l[1]);
+  u.lang="de-DE"; u.rate=0.92;
+  if(l[0]==="male"){u.voice=picked.male||undefined;u.pitch=0.95;}
+  else{u.voice=picked.female||undefined;u.pitch=1.05;}
+  window.speechSynthesis.speak(u);
+ });
+ return true;
+}
+function hoerenHtml(){
+ var h="<p class=\"mini\">هر بخش فقط یک بار پخش می‌شود. اول سؤال‌ها را بخوان، بعد پخش کن. صدا صدای آلمانی گوشی توست؛ اگر پخش نشد، دکمه «صدا پخش نشد» را بزن تا دوباره فعال شود.</p>";
+ D.hoeren.forEach(function(part,pi){
+  h+="<h3 dir=\"ltr\" style=\"text-align:left\">"+esc(part.title)+"</h3>"
+    +"<div class=\"row\"><button type=\"button\" class=\"ctl\" data-play=\""+pi+"\""+(st.played[pi]?" disabled":"")+">▶ پخش (فقط یک بار)</button>"
+    +" <button type=\"button\" class=\"ctl\" data-replay=\""+pi+"\">صدا پخش نشد</button></div>";
+  part.stmts.forEach(function(s,i){
+   var key="h"+pi+"-"+i, right=s[1]?0:1;
+   h+="<div class=\"telc-q\"><p class=\"de-q\">"+esc(s[0])+"</p>";
+   ["richtig","falsch"].forEach(function(o,oi){
+    var cls="telc-opt"+(st.ans[key]===oi?" sel":"")+reviewCls(key,oi,right);
+    h+="<button type=\"button\" class=\""+cls+"\" data-ans=\""+key+"\" data-opt=\""+oi+"\">"+o+"</button>";
+   });
+   h+="</div>";
+  });
+  if(st.done){
+   h+="<details><summary>متن شنیداری</summary><div class=\"telc-text\">"
+     +part.script.map(function(l){return esc(l[1]);}).join("<br>")+"</div></details>";
+  }
+ });
+ h+="<div class=\"row\"><button type=\"button\" class=\"ctl\" data-goto=\"schreiben\">بخش بعدی: نوشتن</button></div>";
+ return h;
+}
+function wordCount(t){var m=t.trim().match(/\S+/g);return m?m.length:0;}
+function schreibenHtml(){
+ var h="<p class=\"mini\">یکی از دو موضوع را انتخاب کن و ۱۵۰ تا ۲۰۰ کلمه بنویس. زمان: ۳۰ دقیقه. متن خودکار ذخیره می‌شود.</p>";
+ D.schreiben.forEach(function(t,i){
+  h+="<div class=\"telc-q\"><label><input type=\"radio\" name=\"telcTask\" value=\""+i+"\""+(st.task===i?" checked":"")+"> <b dir=\"ltr\">"+esc(t.title)+"</b></label>"
+    +"<p class=\"de-q\">"+esc(t.prompt)+"</p></div>";
+ });
+ h+="<textarea class=\"telc-ta\" id=\"telcEssay\" aria-label=\"متن ایمیل\" placeholder=\"Sehr geehrte Damen und Herren, …\">"+esc(st.essay)+"</textarea>"
+   +"<p class=\"mini\" id=\"telcWords\"></p>"
+   +"<h3>خودارزیابی نوشتن (از ۴۵)</h3>"
+   +selfRange("w-inhalt","پوشش هر سه نکته موضوع",15)
+   +selfRange("w-aufbau","ساختار ایمیل: آغاز، بدنه، پایان و لحن رسمی",10)
+   +selfRange("w-wort","واژگان متنوع و دقیق سطح B2",10)
+   +selfRange("w-gram","گرامر و جمله‌بندی درست",10)
+   +"<div class=\"row\"><button type=\"button\" class=\"ctl\" data-goto=\"sprechen\">بخش بعدی: گفتار</button></div>";
+ return h;
+}
+function selfRange(id,label,max){
+ var v=st.self[id]||0;
+ return "<div class=\"telc-q\"><label for=\""+id+"\">"+label+" — <b id=\""+id+"-v\">"+fa(v)+"</b> از "+fa(max)+"</label>"
+  +"<input class=\"telc-range\" type=\"range\" min=\"0\" max=\""+max+"\" step=\"1\" value=\""+v+"\" id=\""+id+"\" data-self=\""+id+"\"></div>";
+}
+function sprechenHtml(){
+ var h="<p class=\"mini\">۲۰ دقیقه برای آماده‌شدن داری. بلند صحبت کن؛ اگر هم‌تمرینی داری دونفره انجامش بدهید. بعد با معیارها خودت را ارزیابی کن.</p>"
+  +"<div class=\"row\"><button type=\"button\" class=\"ctl\" id=\"telcPrep\">شروع زمان آمادگی (۲۰ دقیقه)</button></div>";
+ D.sprechen.forEach(function(t){
+  h+="<div class=\"telc-q\"><p class=\"de-q\"><b>"+esc(t.title)+"</b></p><p class=\"de-q\">"+esc(t.prompt)+"</p></div>";
+ });
+ h+="<h3>خودارزیابی گفتار (از ۷۵)</h3>"
+  +selfRange("s-praes","ارائه: ساختار، نظر و دلیل",25)
+  +selfRange("s-disk","بحث: واکنش به نظر مخالف و پیشنهاد",25)
+  +selfRange("s-plan","برنامه‌ریزی: توافق و تقسیم کار",25)
+  +"<div class=\"row\"><button type=\"button\" class=\"ctl\" id=\"telcSubmit\">پایان آزمون و دیدن نتیجه</button></div>";
+ return h;
+}
+function countCorrect(){
+ var lesen=0,sb=0,hoer=0,i;
+ D.lesen1.answers.forEach(function(a,i){if(st.ans["l1-"+i]===a)lesen++;});
+ D.lesen2.qs.forEach(function(q,i){if(st.ans["l2-"+i]===q[2])lesen++;});
+ D.lesen3.answers.forEach(function(a,i){if(st.ans["l3-"+i]===a)lesen++;});
+ ["sb1","sb2"].forEach(function(id){
+  D[id].gaps.forEach(function(g,i){if(st.ans[id+"-"+i]===g[1])sb++;});
+ });
+ D.hoeren.forEach(function(part,pi){
+  part.stmts.forEach(function(s,i){if(st.ans["h"+pi+"-"+i]===(s[1]?0:1))hoer++;});
+ });
+ return {lesen:lesen,sb:sb,hoer:hoer};
+}
+function scores(){
+ var c=countCorrect();
+ var lesenPts=c.lesen*75/20, sbPts=c.sb*30/20, hoerPts=c.hoer*75/20;
+ var writePts=(st.self["w-inhalt"]||0)+(st.self["w-aufbau"]||0)+(st.self["w-wort"]||0)+(st.self["w-gram"]||0);
+ var oralPts=(st.self["s-praes"]||0)+(st.self["s-disk"]||0)+(st.self["s-plan"]||0);
+ return {c:c,lesen:lesenPts,sb:sbPts,hoer:hoerPts,write:writePts,oral:oralPts,
+         written:lesenPts+sbPts+hoerPts+writePts};
+}
+function r1(n){return fa(Math.round(n*10)/10);}
+function pair(a,b){var L=function(x){return String(x).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);});};return "<bdi dir=\"ltr\">"+L(a)+" / "+L(b)+"</bdi>";}
+function resultHtml(){
+ var s=scores();
+ var passW=s.written>=135, passO=s.oral>=45;
+ var h="<p class=\"telc-score\">خواندن: "+pair(fa(s.c.lesen),"۲۰")+" ("+pair(r1(s.lesen),"۷۵")+")<br>"
+  +"جای خالی: "+pair(fa(s.c.sb),"۲۰")+" ("+pair(r1(s.sb),"۳۰")+")<br>"
+  +"شنیدن: "+pair(fa(s.c.hoer),"۲۰")+" ("+pair(r1(s.hoer),"۷۵")+")<br>"
+  +"نوشتن (خودارزیابی): "+pair(fa(s.write),"۴۵")+"<br>"
+  +"بخش کتبی: "+pair(r1(s.written),"۲۲۵")+" — "+(passW?"✅ بالای مرز ۶۰٪":"❌ زیر مرز ۶۰٪ (۱۳۵)")+"<br>"
+  +"گفتار (خودارزیابی): "+pair(fa(s.oral),"۷۵")+" — "+(passO?"✅ بالای مرز ۶۰٪":"❌ زیر مرز ۶۰٪ (۴۵)")+"</p>"
+  +"<p class=\"mini\">این برآورد تمرینی است، نه نمره رسمی telc؛ نمره نوشتن و گفتار را خودت داده‌ای. برای دیدن پاسخ‌های درست، به بخش‌های خواندن و شنیدن برگرد؛ پاسخ درست سبز شده و متن شنیداری‌ها باز می‌شود.</p>"
+  +"<div class=\"row\"><button type=\"button\" class=\"ctl\" data-goto=\"lesen\">مرور پاسخ‌ها</button> "
+  +"<button type=\"button\" class=\"ctl\" id=\"telcAgain\">تلاش تازه</button></div>";
+ return h;
+}
+function render(){
+ var body=document.getElementById("telcBody"); if(!body)return;
+ var h=navHtml();
+ if(st.sec==="intro")h+=introHtml();
+ else if(st.sec==="lesen")h+=lesenHtml();
+ else if(st.sec==="hoeren")h+=hoerenHtml();
+ else if(st.sec==="schreiben")h+=schreibenHtml();
+ else if(st.sec==="sprechen")h+=sprechenHtml();
+ else if(st.sec==="result")h+=resultHtml();
+ body.innerHTML=h;
+ bind(body);
+ var t=document.getElementById("telcTimer");
+ if(st.sec==="lesen")startTimer(90,t);
+ else if(st.sec==="schreiben")startTimer(30,t);
+ else stopTimer();
+}
+function fresh(){
+ st={sec:"lesen",ans:{},played:{},essay:"",task:0,self:{},done:false,history:st.history||[]};
+ save();render();window.scrollTo({top:0,behavior:"instant"});
+}
+function bind(body){
+ body.querySelectorAll("[data-sec]").forEach(function(b){b.onclick=function(){st.sec=b.getAttribute("data-sec");save();render();window.scrollTo({top:0,behavior:"instant"});};});
+ body.querySelectorAll("[data-goto]").forEach(function(b){b.onclick=function(){st.sec=b.getAttribute("data-goto");save();render();window.scrollTo({top:0,behavior:"instant"});};});
+ body.querySelectorAll("button[data-ans]").forEach(function(b){b.onclick=function(){
+  st.ans[b.getAttribute("data-ans")]=+b.getAttribute("data-opt");save();
+  var key=b.getAttribute("data-ans");
+  body.querySelectorAll("button[data-ans=\""+key+"\"]").forEach(function(x){x.classList.toggle("sel",x===b);});
+ };});
+ body.querySelectorAll("select[data-ans]").forEach(function(sel){sel.onchange=function(){
+  if(sel.value==="")delete st.ans[sel.getAttribute("data-ans")];
+  else st.ans[sel.getAttribute("data-ans")]=+sel.value;
+  save();};});
+ body.querySelectorAll("[data-play]").forEach(function(b){b.onclick=function(){
+  var pi=+b.getAttribute("data-play");
+  if(speakQueue(D.hoeren[pi].script)){st.played[pi]=true;save();b.disabled=true;}
+ };});
+ body.querySelectorAll("[data-replay]").forEach(function(b){b.onclick=function(){
+  delete st.played[+b.getAttribute("data-replay")];save();render();};});
+ var start=document.getElementById("telcStart"); if(start)start.onclick=fresh;
+ var cont=document.getElementById("telcContinue");
+ if(cont)cont.onclick=function(){st.sec="lesen";save();render();};
+ var again=document.getElementById("telcAgain"); if(again)again.onclick=fresh;
+ var prep=document.getElementById("telcPrep");
+ if(prep)prep.onclick=function(){startTimer(20,document.getElementById("telcTimer"));};
+ var essay=document.getElementById("telcEssay");
+ if(essay){
+  var wc=document.getElementById("telcWords");
+  function upd(){var n=wordCount(essay.value);
+   wc.textContent="تعداد کلمه: "+fa(n)+" (هدف: ۱۵۰ تا ۲۰۰)"+(n>=150&&n<=200?" ✅":"");}
+  upd();
+  essay.oninput=function(){st.essay=essay.value;save();upd();};
+ }
+ body.querySelectorAll("input[name=telcTask]").forEach(function(r){r.onchange=function(){st.task=+r.value;save();};});
+ body.querySelectorAll("[data-self]").forEach(function(r){r.oninput=function(){
+  st.self[r.getAttribute("data-self")]=+r.value;save();
+  var v=document.getElementById(r.getAttribute("data-self")+"-v");if(v)v.textContent=fa(r.value);};});
+ var submit=document.getElementById("telcSubmit");
+ if(submit)submit.onclick=function(){
+  st.done=true;st.sec="result";
+  var s=scores();
+  st.history.push({date:new Date().toISOString().slice(0,10),
+    written:Math.round(s.written),oral:s.oral});
+  save();render();window.scrollTo({top:0,behavior:"instant"});
+ };
+}
+function openTelc(){
+ if(st.done&&st.sec==="result")st.sec="intro";
+ if(typeof showOnly==="function")showOnly("telcView");
+ render();window.scrollTo({top:0,behavior:"instant"});
+}
+window.openTelc=openTelc;
+var back=document.getElementById("telcBack");
+if(back)back.onclick=function(){stopTimer();if("speechSynthesis" in window)window.speechSynthesis.cancel();showOnly("practiceView");};
+var hub=document.querySelector("#practiceView .hub-list");
+if(hub&&!document.getElementById("telcHub")){
+ var b=document.createElement("button");b.className="hub-item";b.id="telcHub";b.type="button";
+ b.innerHTML="<b>شبیه‌ساز آزمون telc B2</b><span>آزمون کامل با زمان و نمره؛ خواندن، شنیدن، نوشتن و گفتار</span>";
+ b.onclick=openTelc;
+ hub.appendChild(b);
 }
 })();
 </script>
