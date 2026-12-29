@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<!-- security-hardening-v1 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), microphone=(self)">
 <link rel="icon" href="data:,">
 <title>آلمانی برای کار | Deutsch für den Beruf</title>
 <script>
@@ -7124,12 +7128,61 @@ LESSONS.forEach(function(l){
   l.vocab.forEach(function(v){ v._id = l.titleDe + "|" + v[0] + " " + v[1]; });
 });
 function correctKey(i,j){ return LESSONS[i].titleDe + "#ex" + j; }
+
+/* ===== امنیت: پاک‌سازی داده پیشرفت (واردشده از فایل پشتیبان یا ذخیره قدیمی) =====
+   فقط کلیدها و نوع‌های شناخته‌شده می‌مانند؛ رشته‌ها و شمارها سقف دارند و
+   کلیدهای خطرناک (__proto__ و مانند آن) حذف می‌شوند تا فایل پشتیبان
+   دست‌کاری‌شده نتواند اسکریپت ذخیره‌شده اجرا کند. */
+function sanitizeProgress(d){
+  if(!d || typeof d!=="object" || Array.isArray(d)) return null;
+  function badKey(k){ return k==="__proto__"||k==="constructor"||k==="prototype"; }
+  function trueMap(o){
+    var out={};
+    if(o && typeof o==="object" && !Array.isArray(o)){
+      Object.keys(o).slice(0,20000).forEach(function(k){
+        if(!badKey(k) && k.length<=300 && o[k]===true) out[k]=true;
+      });
+    }
+    return out;
+  }
+  function num(v,max){ return (typeof v==="number" && isFinite(v) && v>=0) ? Math.min(v,max) : 0; }
+  function day(v){ return (typeof v==="string" && /^[0-9-]{0,20}$/.test(v)) ? v : ""; }
+  function str(v){ return (typeof v==="string") ? v.slice(0,500) : ""; }
+  var srs={};
+  if(d.srs && typeof d.srs==="object" && !Array.isArray(d.srs)){
+    Object.keys(d.srs).slice(0,20000).forEach(function(k){
+      var r=d.srs[k];
+      if(badKey(k) || k.length>300 || !r || typeof r!=="object" || Array.isArray(r)) return;
+      var e={level:Math.min(4,Math.floor(num(r.level,4))),
+             due:num(r.due,4102444800000),
+             wrong:Math.floor(num(r.wrong,10000))};
+      if(r.story && typeof r.story==="object" && !Array.isArray(r.story)){
+        e.story={de:str(r.story.de),fa:str(r.story.fa),
+                 plural:str(r.story.plural),example:str(r.story.example)};
+        if(!e.story.de && !e.story.fa) delete e.story;
+      }
+      srs[k]=e;
+    });
+  }
+  return {
+    version:2,
+    correct:trueMap(d.correct), known:trueMap(d.known),
+    xp:num(d.xp,10000000), streak:Math.floor(num(d.streak,100000)),
+    lastPlayDay:day(d.lastPlayDay), dailyDoneDay:day(d.dailyDoneDay),
+    playDone:trueMap(d.playDone), srs:srs,
+    grammarCorrect:trueMap(d.grammarCorrect),
+    careerCorrect:trueMap(d.careerCorrect),
+    writingCorrect:trueMap(d.writingCorrect),
+    jobsCorrect:trueMap(d.jobsCorrect),
+    theme:(d.theme==="dark"||d.theme==="light") ? d.theme : undefined
+  };
+}
 function loadSavedKey(key){
   try{
     var raw = localStorage.getItem(key);
     if(!raw) return null;
     var data = JSON.parse(raw);
-    return (data && typeof data === "object" && !Array.isArray(data)) ? data : null;
+    return sanitizeProgress(data);
   }catch(e){ return null; }
 }
 var savedV2 = loadSavedKey(STORAGE_KEY);
@@ -7913,6 +7966,7 @@ function renderRoleplay(){
 
 
 /* ===== جعبه اشتباهات، مرور فاصله‌دار، واژه‌نامه و پشتیبان ===== */
+function escHtml(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function srsDueItems(){
   var now=Date.now(), out=[];
   LESSONS.forEach(function(l){ l.vocab.forEach(function(v){
@@ -7956,7 +8010,7 @@ function renderSrsCard(){
     renderSrsStatus(); return;
   }
   var v=srsQueue[srsPos];
-  box.innerHTML='<p>معنی: <b>'+v[3]+'</b> <span class="mini">('+faNum(srsPos+1)+' از '+faNum(srsQueue.length)+')</span></p>'+
+  box.innerHTML='<p>معنی: <b>'+escHtml(v[3])+'</b> <span class="mini">('+faNum(srsPos+1)+' از '+faNum(srsQueue.length)+')</span></p>'+
     '<input type="text" id="srsInput" dir="ltr" autocomplete="off" placeholder="der/die/das + Wort" aria-label="واژه آلمانی را تایپ کن">'+
     '<button class="ctl" id="srsCheck" type="button">بررسی کن</button> <span id="srsFb" role="status"></span>';
   $("srsInput").focus();
@@ -7994,9 +8048,9 @@ $("dictSearch").addEventListener("input",function(){
     if((v[0]+" "+v[1]+" "+v[2]+" "+v[3]).toLowerCase().indexOf(q)>=0) hits.push({l:l,v:v});
   });});
   box.innerHTML = hits.slice(0,12).map(function(h){
-    return '<div class="dict-hit"><span class="de"><b>'+h.v[0]+" "+h.v[1]+'</b></span> · '+h.v[3]+
-      '<br><span class="mini">جمع: <span class="de">'+h.v[2]+'</span> · '+h.l.title+'</span>'+
-      '<br><span class="de">'+h.v[4]+'</span><br>'+h.v[5]+'</div>';
+    return '<div class="dict-hit"><span class="de"><b>'+escHtml(h.v[0]+" "+h.v[1])+'</b></span> · '+escHtml(h.v[3])+
+      '<br><span class="mini">جمع: <span class="de">'+escHtml(h.v[2])+'</span> · '+escHtml(h.l.title)+'</span>'+
+      '<br><span class="de">'+escHtml(h.v[4])+'</span><br>'+escHtml(h.v[5])+'</div>';
   }).join("") || '<p class="mini">پیدا نشد.</p>';
 });
 $("exportProgress").addEventListener("click",function(){
@@ -8007,10 +8061,16 @@ $("exportProgress").addEventListener("click",function(){
 });
 $("importProgress").addEventListener("change",function(){
   var f=this.files[0]; if(!f) return;
+  if(f.size>5*1024*1024){ alert("فایل پشتیبان بیش از حد بزرگ است."); this.value=""; return; }
   f.text().then(function(t){
     var d=JSON.parse(t);
     if(!d || typeof d!=="object" || Array.isArray(d)) throw new Error("bad");
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+    var known=["version","correct","known","xp","streak","srs","playDone",
+      "grammarCorrect","careerCorrect","writingCorrect","jobsCorrect"];
+    if(!known.some(function(k){ return k in d; })) throw new Error("bad");
+    var clean=sanitizeProgress(d);
+    if(!clean) throw new Error("bad");
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
     location.reload();
   }).catch(function(){ alert("فایل پشتیبان معتبر نیست."); });
 });
@@ -8402,6 +8462,8 @@ var courseLoaded=false, courseLoading=false;
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function premiumUntil(){try{return +localStorage.getItem("premium-until")||0;}catch(e){return 0;}}
 function isPremium(){return premiumUntil()>Date.now();}
+function trialUsed(){try{return localStorage.getItem("trial-used")==="1"||(premiumUntil()>0&&!isPremium());}catch(e){return false;}}
+function trialButtonHtml(html){return trialUsed()?'<p class="mini">هفته آزمایشی قبلاً استفاده شده است؛ بخش رایگان، پیشرفت و مرور همچنان باز است.</p>':html;}
 function itemUnlocked(it){return it.free||isPremium();}
 function loadCourse(cb){
   if(courseLoaded){cb();return;}
@@ -8513,9 +8575,9 @@ function openPremium(note){
   "<h3>رایگان، واقعاً به‌دردبخور</h3><p>از هر مسیر یک برش کامل رایگان است: ۴ درس اول A1 و ۲ درس اول A2، درس اول B1، ۴ ماژول اول گرامر، نمونه‌های اول نامه و تصویر و نمونه اول هر مهارت telc B2. مرور فاصله‌دار، جعبه اشتباهات و پشتیبان پیشرفت همیشه رایگان می‌ماند.</p>"+
   "<h3>اشتراک</h3><p>ادامه همه مسیرها، مجموعه‌های کامل telc B2 و ابزار عمیق با اشتراک باز می‌شود؛ بدون تمدید خودکار و بدون قفل‌شدن پیشرفت قبلی. پرداخت آنلاین به‌زودی فعال می‌شود و قیمت نهایی همان‌جا شفاف نمایش داده خواهد شد.</p>"+
   (active?"<p class='feedback show ok'>دسترسی کامل تو فعال است تا "+new Date(premiumUntil()).toLocaleDateString("fa-IR")+"</p>":
-   "<button class='btn btn-amber' id='trialBtn' type='button'>فعال‌کردن ۷ روز آزمایشی رایگان</button><p class='mini'>بدون اطلاعات کارت؛ بعد از ۷ روز آرام به نسخه رایگان برمی‌گردی و پیشرفتت می‌ماند.</p>")+
+   trialButtonHtml("<button class='btn btn-amber' id='trialBtn' type='button'>فعال‌کردن ۷ روز آزمایشی رایگان</button><p class='mini'>بدون اطلاعات کارت؛ بعد از ۷ روز آرام به نسخه رایگان برمی‌گردی و پیشرفتت می‌ماند.</p>"))+
   "</section>";
-  var tb=$("trialBtn"); if(tb)tb.addEventListener("click",function(){localStorage.setItem("premium-until",String(Date.now()+7*864e5));openPremium("هفته آزمایشی فعال شد؛ همه مسیرها باز است.");});
+  var tb=$("trialBtn"); if(tb)tb.addEventListener("click",function(){localStorage.setItem("trial-used","1");localStorage.setItem("premium-until",String(Date.now()+7*864e5));openPremium("هفته آزمایشی فعال شد؛ همه مسیرها باز است.");});
 }
 $("courseBtn").addEventListener("click",continueLearning);$("courseOpen").addEventListener("click",openCourse);$("navCourse").addEventListener("click",openCourse);
 $("premiumOpen").addEventListener("click",function(){openPremium("");});$("navPremium").addEventListener("click",function(){openPremium("");});
@@ -9015,14 +9077,14 @@ window.openPremium=function(note){
  "<tr><td>پرداخت و قیمت</td><td>۷ روز آزمایشی بدون کارت</td><td>پرداخت آنلاین و قیمت نهایی هنوز فعال نیست؛ عددی حدس زده نمی‌شود</td></tr>"+
  "</tbody></table>"+
  (active?"<p class='feedback show ok'>دسترسی کامل تو فعال است تا "+new Date(premiumUntil()).toLocaleDateString("fa-IR")+"</p>":
- "<div class='p0-actions'><button class='btn btn-amber' id='trialBtn' type='button'>فعال‌کردن ۷ روز آزمایشی رایگان</button><button class='ctl' id='p0FreeStart' type='button'>شروع رایگان همین حالا</button></div><p class='mini'>بدون اطلاعات کارت و بدون تمدید خودکار؛ بعد از ۷ روز پیشرفتت می‌ماند.</p>")+
+ trialButtonHtml("<div class='p0-actions'><button class='btn btn-amber' id='trialBtn' type='button'>فعال‌کردن ۷ روز آزمایشی رایگان</button><button class='ctl' id='p0FreeStart' type='button'>شروع رایگان همین حالا</button></div><p class='mini'>بدون اطلاعات کارت و بدون تمدید خودکار؛ بعد از ۷ روز پیشرفتت می‌ماند.</p>"))+
  "<h3>حساب کاربری و همگام‌سازی</h3><p class='p0-sub'>فعلاً پیشرفت روی همین مرورگر ذخیره می‌شود و پشتیبان دانلود/بازیابی داری. همگام‌سازی واقعی میان گوشی و دستگاه دیگر، حساب امن و حق دسترسی اشتراک به بک‌اند، پایگاه داده و درگاه پرداخت نیاز دارد؛ تا آن‌ها ساخته نشوند، ورود جعلی یا همگام‌سازی ادعایی نمی‌گذاریم.</p>"+
  "<h3>پرسش‌های مهم</h3>"+
  "<details class='fold'><summary>اگر اشتراک تمام شود پیشرفت پاک می‌شود؟</summary><p class='mini'>نه. پیشرفت، مرور و جعبه اشتباهات قفل یا پاک نمی‌شود.</p></details>"+
  "<details class='fold'><summary>این اپ شغل یا نمره آزمون تضمین می‌کند؟</summary><p class='mini'>نه. ابزار تمرین شغلی است؛ نتیجه به تمرین، مدرک، معادل‌سازی و شرایط کارفرما بستگی دارد.</p></details>"+
  "<details class='fold'><summary>صدای ضبط‌شده کجا می‌رود؟</summary><p class='mini'>در حلقه گفتاری روی همین دستگاه می‌ماند و برای سرور ما فرستاده نمی‌شود. تشخیص گفتار مرورگر، اگر فعال باشد، تابع قوانین همان مرورگر است.</p></details>"+
  "</section>";
- var tb=$("trialBtn");if(tb)tb.onclick=function(){localStorage.setItem("premium-until",String(Date.now()+7*864e5));openPremium("هفته آزمایشی فعال شد؛ همه مسیرها باز است.");};
+ var tb=$("trialBtn");if(tb)tb.onclick=function(){localStorage.setItem("trial-used","1");localStorage.setItem("premium-until",String(Date.now()+7*864e5));openPremium("هفته آزمایشی فعال شد؛ همه مسیرها باز است.");};
  var fs=$("p0FreeStart");if(fs)fs.onclick=function(){showOnly("homeView");if(typeof continueLearning==="function")continueLearning();};
 };
 
