@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <!-- security-hardening-v1 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src https://api.majidizahed.cv; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), microphone=(self)">
 <link rel="icon" href="data:,">
@@ -11687,7 +11687,7 @@ if(hub&&!document.getElementById("queueHub")){
    سرور: api.majidizahed.cv (backend/). اگر سرور هنوز وصل نشده باشد،
    کارت صادقانه می‌گوید و هیچ ورود ساختگی‌ای اتفاق نمی‌افتد. */
 (function(){
-var API="https://api.majidizahed.cv";
+var API="/api";
 var body=document.getElementById("accountBody");
 if(!body) return;
 var me=null, pendingEmail="", resendTimer=null, lastPushed="";
