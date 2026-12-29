@@ -11646,8 +11646,9 @@ function busy(btn,on,label){
   if(!btn)return; btn.disabled=!!on;
   btn.innerHTML=on?'<span class="account-spin" aria-hidden="true"></span>'+escA(label||"در حال انجام…"):escA(btn.getAttribute("data-label")||label||"");
 }
-function serverDown(){
-  msg("info","سرور ورود هنوز وصل نشده است؛ پیشرفتت فعلاً روی همین مرورگر امن می‌ماند و به محض وصل‌شدن سرور، همین‌جا وارد می‌شوی.");
+function serverDown(err){
+  var detail=err&&err.message?(" ("+err.message+")"):"";
+  msg("info","اتصال به سرور ورود برقرار نشد؛ اینترنت یا فیلترشکن را بررسی کن و دوباره تلاش کن."+detail);
 }
 
 function renderLogin(){
@@ -11669,7 +11670,7 @@ function renderLogin(){
       else if(r.status===429)msg("err","درخواست‌ها زیاد شده؛ کمی صبر کن و دوباره تلاش کن.");
       else if(r.status===503)msg("err","فرستادن ایمیل فعلاً ممکن نیست؛ کمی بعد دوباره تلاش کن.");
       else msg("err","نشد؛ ایمیل را بررسی کن و دوباره تلاش کن.");
-    }).catch(function(){busy(btn,false);serverDown();});
+    }).catch(function(e){busy(btn,false);serverDown(e);});
   }
   btn.addEventListener("click",send);
   input.addEventListener("keydown",function(e){if(e.key==="Enter")send();});
@@ -11704,7 +11705,7 @@ function renderCode(){
       busy(btn,false);
       if(r.status===200){clearInterval(resendTimer);onSignedIn(r.j,true);}
       else msg("err","کد درست نیست یا منقضی شده؛ دوباره بررسی کن یا کد تازه بگیر.");
-    }).catch(function(){busy(btn,false);serverDown();});
+    }).catch(function(e){busy(btn,false);serverDown(e);});
   }
   btn.addEventListener("click",verify);
   input.addEventListener("keydown",function(e){if(e.key==="Enter")verify();});
@@ -11772,7 +11773,7 @@ function syncNow(manual){
     var line=document.getElementById("accountSyncLine");
     if(line)line.textContent=premiumLine()+" پیشرفت همگام شد ✓";
     if(manual)msg("ok","پیشرفتت روی حسابت ذخیره شد.");
-  }).catch(function(){busy(btn,false);if(manual)serverDown();});
+  }).catch(function(e){busy(btn,false);if(manual)serverDown(e);});
 }
 function onSignedIn(j,justLoggedIn){
   me={email:j.email,premiumUntil:j.premiumUntil||0,trialUsed:!!j.trialUsed};
