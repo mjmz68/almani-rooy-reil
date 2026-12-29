@@ -11719,6 +11719,7 @@ function renderLogin(){
    '<label class="account-label" for="accountEmail">ایمیل تو</label>'
   +'<input class="account-input" id="accountEmail" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="name@example.com">'
   +'<button class="account-btn" id="accountSend" type="button" data-label="فرستادن کد ورود">فرستادن کد ورود</button>'
+  +'<button class="account-btn account-btn-ghost" id="accountHaveCode" type="button">کد ورود دارم؛ واردش کنم</button>'
   +'<div class="account-msg" id="accountMsg" role="status" aria-live="polite"></div>'
   +'<p class="account-note">کد شش‌رقمی به ایمیلت می‌آید و ۱۰ دقیقه معتبر است. رمز عبوری ساخته یا ذخیره نمی‌شود.</p>';
   var input=document.getElementById("accountEmail"), btn=document.getElementById("accountSend");
@@ -11731,10 +11732,15 @@ function renderLogin(){
       if(r.status===200){pendingEmail=email;renderCode();}
       else if(r.status===429)msg("err","درخواست‌ها زیاد شده؛ کمی صبر کن و دوباره تلاش کن.");
       else if(r.status===503)msg("err","فرستادن ایمیل فعلاً ممکن نیست؛ کمی بعد دوباره تلاش کن.");
-      else msg("err","نشد؛ ایمیل را بررسی کن و دوباره تلاش کن.");
+      else msg("err","نشد (خطای "+r.status+")؛ صفحه را تازه کن و دوباره تلاش کن.");
     }).catch(function(e){busy(btn,false);serverDown(e);});
   }
   btn.addEventListener("click",send);
+  document.getElementById("accountHaveCode").addEventListener("click",function(){
+    var email=input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg("err","اول ایمیلت را کامل بنویس، بعد کد را وارد کن.");input.focus();return;}
+    pendingEmail=email;renderCode();
+  });
   input.addEventListener("keydown",function(e){if(e.key==="Enter")send();});
 }
 function renderCode(){
