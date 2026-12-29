@@ -7986,9 +7986,18 @@ function updateLessonNav(){
 ["nextLessonTop","nextLessonBottom"].forEach(function(id){
   $(id).addEventListener("click",function(){ if(state.lesson<LESSONS.length-1) openLesson(state.lesson+1); });
 });
+function buildCardOrder(vocab){
+  var now=Date.now();
+  return vocab.map(function(v,j){return j;}).filter(function(j){
+    var v=vocab[j];
+    if(!state.known[v._id]) return true;
+    var r=state.srs[v._id];
+    return !!(r && r.due<=now); /* known words return only when long-term review is due */
+  });
+}
 function openLesson(i){
   state.lesson=i; state.reviewAll=false; state.role="all"; state.cardIndex=0;
-  state.cardOrder = LESSONS[i].vocab.map(function(_,j){return j;});
+  state.cardOrder = buildCardOrder(LESSONS[i].vocab);
   var l=LESSONS[i];
   var level = l.level || "A1";
   var within = LESSONS.slice(0,i+1).filter(function(x){return (x.level||"A1")===level;}).length;
@@ -8008,10 +8017,10 @@ function openLesson(i){
 function openReview(){
   state.reviewAll=true; state.cardIndex=0;
   var all=currentVocab();
-  state.cardOrder = all.map(function(_,j){return j;});
+  state.cardOrder = buildCardOrder(all);
   $("lessonTitle").textContent = "مرور همهٔ واژه‌ها";
   $("lessonTitleDe").textContent = "Alle Wörter wiederholen";
-  $("lessonIntro").textContent = faNum(all.length)+" واژه از هر "+faNum(LESSONS.length)+" درس A1 و A2؛ کارت را بزن تا معنی‌اش را ببینی.";
+  $("lessonIntro").textContent = faNum(state.cardOrder.length)+" واژه برای مرور مانده از "+faNum(all.length)+" واژهٔ هر "+faNum(LESSONS.length)+" درس A1 و A2؛ واژه‌های بلد تا موعد مرور بلندمدت نمی‌آیند.";
   updateLessonNav();
   renderCard();
   setTab("cards");
@@ -8081,11 +8090,27 @@ document.querySelectorAll("#roleFilter .chip").forEach(function(c){
 /* ===== فلش‌کارت ===== */
 function currentCard(){
   var vocab=currentVocab();
+  if(!state.cardOrder.length) return null;
+  if(state.cardIndex>=state.cardOrder.length) state.cardIndex=0;
   return vocab[state.cardOrder[state.cardIndex]];
 }
 function renderCard(){
   var vocab=currentVocab(), v=currentCard();
   var card=$("flashCard"); card.classList.remove("flipped");
+  var empty=!v;
+  ["prevCard","nextCard","speakCard","knowBtn","notYetBtn"].forEach(function(id){ $(id).disabled=empty; });
+  $("shuffleBtn").textContent = empty ? "مرور همه از اول" : "بر بزن";
+  if(empty){
+    $("cardFront").innerHTML =
+      '<span class="word">همهٔ واژه‌های این دور را بلدی ✓</span>'+
+      '<span class="hint">واژه‌های «بلدم» در مرور بلندمدت برمی‌گردند، نه همین امروز.</span>';
+    $("cardBack").innerHTML =
+      '<span class="meaning">آفرین ✓</span>'+
+      '<span class="hint">اگر خواستی، با «مرور همه از اول» دوباره همه را ببین.</span>';
+    $("cardCount").textContent = "۰ کارت مانده";
+    $("knownNote").textContent = "";
+    return;
+  }
   $("cardFront").innerHTML =
     '<span class="article art-'+v[0]+'">'+v[0]+'</span>'+
     '<span class="word">'+v[1]+'</span>'+
@@ -8095,28 +8120,46 @@ function renderCard(){
     '<span class="meaning">'+v[3]+'</span>'+
     '<span class="example"><span class="de">'+v[4]+'</span><br>'+v[5]+'</span>'+
     '<span class="hint">'+v[0]+" "+v[1]+' · جمع: '+v[2]+'</span>';
-  $("cardCount").textContent = faNum(state.cardIndex+1)+" از "+faNum(vocab.length);
-  $("knownNote").textContent = state.known[v._id] ? "✓ این واژه را بلدی" : "";
+  $("cardCount").textContent = faNum(state.cardIndex+1)+" از "+faNum(state.cardOrder.length)+" کارت مانده در این دور";
+  $("knownNote").textContent = "«بلدم» از این دور بیرون می‌رود و در مرور بلندمدت برمی‌گردد؛ «هنوز نه» همین دور دوباره می‌آید.";
 }
 $("flashCard").addEventListener("click",function(){ $("flashCard").classList.toggle("flipped"); });
 $("nextCard").addEventListener("click",function(){
+  if(!state.cardOrder.length) return;
   state.cardIndex=(state.cardIndex+1)%state.cardOrder.length; renderCard();
 });
 $("prevCard").addEventListener("click",function(){
+  if(!state.cardOrder.length) return;
   state.cardIndex=(state.cardIndex-1+state.cardOrder.length)%state.cardOrder.length; renderCard();
 });
 $("speakCard").addEventListener("click",function(){
-  var v=currentCard(); speak(v[0]+" "+v[1]+". "+v[4]);
+  var v=currentCard(); if(v) speak(v[0]+" "+v[1]+". "+v[4]);
 });
 $("knowBtn").addEventListener("click",function(){
-  state.known[currentCard()._id]=true; saveProgress(); updateProgress();
-  state.cardIndex=(state.cardIndex+1)%state.cardOrder.length; renderCard();
+  var v=currentCard(); if(!v) return;
+  state.known[v._id]=true;
+  var r=state.srs[v._id]||{level:0,wrong:0};
+  var days=[3,7,21,60][Math.min(r.level||0,3)];
+  r.level=Math.min((r.level||0)+1,4);
+  r.due=Math.max(r.due||0, Date.now()+days*86400000);
+  state.srs[v._id]=r;
+  state.cardOrder.splice(state.cardIndex,1); /* out of this session */
+  if(state.cardIndex>=state.cardOrder.length) state.cardIndex=0;
+  saveProgress(); updateProgress(); renderSrsStatus(); renderCard();
 });
 $("notYetBtn").addEventListener("click",function(){
-  delete state.known[currentCard()._id]; queueMistake(currentCard()); saveProgress(); updateProgress();
-  state.cardIndex=(state.cardIndex+1)%state.cardOrder.length; renderCard();
+  var v=currentCard(); if(!v) return;
+  delete state.known[v._id]; queueMistake(v);
+  var cur=state.cardOrder.splice(state.cardIndex,1)[0];
+  state.cardOrder.push(cur); /* repeats later in this same session */
+  if(state.cardIndex>=state.cardOrder.length-1 && state.cardOrder.length>1) state.cardIndex=0;
+  saveProgress(); updateProgress(); renderCard();
 });
 $("shuffleBtn").addEventListener("click",function(){
+  if(!state.cardOrder.length){
+    state.cardOrder=currentVocab().map(function(_,j){return j;});
+    state.cardIndex=0; renderCard(); return;
+  }
   for(var i=state.cardOrder.length-1;i>0;i--){
     var j=Math.floor(Math.random()*(i+1));
     var t=state.cardOrder[i]; state.cardOrder[i]=state.cardOrder[j]; state.cardOrder[j]=t;
@@ -8724,7 +8767,7 @@ function openCareer(i){
     "<div class='mini' data-cw-count></div><div class='cw-progress'><i data-cw-bar style='width:0%'></i></div></div><div data-cw-body></div>";
   }
   function bindWords(scope,raw){
-    var items=raw.map(cwNorm), filter="all", mode="flash", query="", idx=0, flipped=false;
+    var items=raw.map(cwNorm), filter="all", mode="flash", query="", idx=0, flipped=false, queue=null;
     var root=$("careerPanel"); if(!root)return;
     function key(it){return scope+"|"+it.de;}
     function visible(){ var st=cwStore(); return items.filter(function(it){
@@ -8733,7 +8776,16 @@ function openCareer(i){
       if(filter==="known")return st[key(it)]===1;
       if(filter==="review")return st[key(it)]!==1;
       return true; }); }
-    function mark(it,val){ var st=cwStore(); st[key(it)]=val; cwSave(st); }
+    function mark(it,val){ var st=cwStore(); st[key(it)]=val;
+      if(val===1) st[key(it)+"|due"]=Date.now()+7*86400000; else delete st[key(it)+"|due"];
+      cwSave(st); }
+    function flashVisible(){ var st=cwStore(), now=Date.now();
+      return visible().filter(function(it){
+        if(filter==="known") return true;
+        if(st[key(it)]!==1) return true;
+        var due=st[key(it)+"|due"];
+        return !!(due && due<=now); /* known returns only at long-term due date */
+      }); }
     function render(){
       var vis=visible(), st=cwStore(), known=items.filter(function(it){return st[key(it)]===1;}).length;
       var count=root.querySelector("[data-cw-count]"), bar=root.querySelector("[data-cw-bar]"), body=root.querySelector("[data-cw-body]");
@@ -8749,24 +8801,32 @@ function openCareer(i){
         body.querySelectorAll("[data-cw-toggle]").forEach(function(b){b.onclick=function(){var it=vis[+b.getAttribute("data-cw-toggle")];mark(it,st[key(it)]===1?-1:1);render();};});
         return;
       }
-      if(idx>=vis.length)idx=0; var it=vis[idx], a=cwArt(it.de);
+      if(!queue) queue=flashVisible();
+      if(!queue.length){
+        body.innerHTML="<div class='cw-empty'>همهٔ واژه‌های این دور را بلدی ✓<br>واژه‌های «بلدم» بعد از یک هفته برای مرور بلندمدت برمی‌گردند؛ «هنوز نه» همین دور دوباره می‌آید.</div>"+
+        "<div class='cw-actions'><button class='cw-know' data-cw-restart>مرور همه از اول</button></div>";
+        body.querySelector("[data-cw-restart]").onclick=function(){queue=visible();idx=0;flipped=false;render();};
+        return;
+      }
+      if(idx>=queue.length)idx=0; var it=queue[idx], a=cwArt(it.de);
       body.innerHTML="<div class='cw-flash"+(flipped?" flipped":"")+"' data-cw-flash><div class='cw-flash-inner'>"+
       "<div class='cw-face'><span class='cw-art art-"+a+"'>"+(a==="other"?"واژه":a)+"</span><div class='cw-word'>"+it.de+"</div>"+(it.extra?"<small class='de'>"+it.extra+"</small>":"")+"<div class='cw-hint'>معنی را حدس بزن، بعد روی کارت بزن</div></div>"+
       "<div class='cw-face back'><div class='cw-meaning'>"+it.fa+"</div><div class='cw-word' style='font-size:1.3rem'>"+it.de+"</div></div></div></div>"+
       "<div class='cw-actions'><button class='cw-review' data-cw-no>هنوز نه</button><button class='cw-know' data-cw-yes>بلدم ✓</button></div>"+
-      "<div class='cw-nav'><button data-cw-prev>→ قبلی</button><span class='mini'>"+faNum(idx+1)+" از "+faNum(vis.length)+"</span><button data-cw-speak-one>▶ تلفظ</button><button data-cw-shuffle>بر بزن</button><button data-cw-next>بعدی ←</button></div>";
+      "<div class='mini' style='text-align:center;margin-top:6px'>«بلدم» از این دور بیرون می‌رود و یک هفته بعد برمی‌گردد؛ «هنوز نه» همین دور دوباره می‌آید.</div>"+
+      "<div class='cw-nav'><button data-cw-prev>→ قبلی</button><span class='mini'>"+faNum(idx+1)+" از "+faNum(queue.length)+" کارت مانده</span><button data-cw-speak-one>▶ تلفظ</button><button data-cw-shuffle>بر بزن</button><button data-cw-next>بعدی ←</button></div>";
       body.querySelector("[data-cw-flash]").onclick=function(){flipped=!flipped;render();};
-      body.querySelector("[data-cw-yes]").onclick=function(){mark(it,1);idx=(idx+1)%vis.length;flipped=false;render();};
-      body.querySelector("[data-cw-no]").onclick=function(){mark(it,-1);idx=(idx+1)%vis.length;flipped=false;render();};
-      body.querySelector("[data-cw-prev]").onclick=function(){idx=(idx-1+vis.length)%vis.length;flipped=false;render();};
-      body.querySelector("[data-cw-next]").onclick=function(){idx=(idx+1)%vis.length;flipped=false;render();};
-      body.querySelector("[data-cw-shuffle]").onclick=function(){idx=Math.floor(Math.random()*vis.length);flipped=false;render();};
+      body.querySelector("[data-cw-yes]").onclick=function(){mark(it,1);queue.splice(idx,1);if(idx>=queue.length)idx=0;flipped=false;render();};
+      body.querySelector("[data-cw-no]").onclick=function(){mark(it,-1);var cur=queue.splice(idx,1)[0];queue.push(cur);if(idx>=queue.length-1&&queue.length>1)idx=0;flipped=false;render();};
+      body.querySelector("[data-cw-prev]").onclick=function(){idx=(idx-1+queue.length)%queue.length;flipped=false;render();};
+      body.querySelector("[data-cw-next]").onclick=function(){idx=(idx+1)%queue.length;flipped=false;render();};
+      body.querySelector("[data-cw-shuffle]").onclick=function(){for(var i=queue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=queue[i];queue[i]=queue[j];queue[j]=t;}idx=0;flipped=false;render();};
       body.querySelector("[data-cw-speak-one]").onclick=function(){speak(it.de,"passenger");};
     }
     var search=root.querySelector(".cw-search");
-    if(search)search.oninput=function(){query=search.value.trim().toLowerCase();idx=0;flipped=false;render();};
-    root.querySelectorAll("[data-cw-filter]").forEach(function(b){b.onclick=function(){filter=b.getAttribute("data-cw-filter");root.querySelectorAll("[data-cw-filter]").forEach(function(x){x.classList.toggle("active",x===b);});idx=0;flipped=false;render();};});
-    root.querySelectorAll("[data-cw-mode]").forEach(function(b){b.onclick=function(){mode=b.getAttribute("data-cw-mode");root.querySelectorAll("[data-cw-mode]").forEach(function(x){x.classList.toggle("active",x===b);});idx=0;flipped=false;render();};});
+    if(search)search.oninput=function(){query=search.value.trim().toLowerCase();idx=0;queue=null;flipped=false;render();};
+    root.querySelectorAll("[data-cw-filter]").forEach(function(b){b.onclick=function(){filter=b.getAttribute("data-cw-filter");root.querySelectorAll("[data-cw-filter]").forEach(function(x){x.classList.toggle("active",x===b);});idx=0;queue=null;flipped=false;render();};});
+    root.querySelectorAll("[data-cw-mode]").forEach(function(b){b.onclick=function(){mode=b.getAttribute("data-cw-mode");root.querySelectorAll("[data-cw-mode]").forEach(function(x){x.classList.toggle("active",x===b);});idx=0;queue=null;flipped=false;render();};});
     render();
   }
   function showChapters(){
