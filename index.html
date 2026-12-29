@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <!-- security-hardening-v1 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://majidizahed.cv; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), microphone=(self)">
 <link rel="icon" href="data:,">
@@ -11695,10 +11695,16 @@ var me=null, pendingEmail="", resendTimer=null, lastPushed="";
 function escA(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function api(path,opts){
   opts=opts||{};
-  return fetch(API+path,{method:opts.method||"GET",credentials:"include",
-    headers:{"Content-Type":"application/json","X-Requested-With":"almani-app"},
-    body:opts.body?JSON.stringify(opts.body):undefined})
-    .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,j:j};});});
+  function call(base){
+    return fetch(base+path,{method:opts.method||"GET",credentials:"include",
+      headers:{"Content-Type":"application/json","X-Requested-With":"almani-app"},
+      body:opts.body?JSON.stringify(opts.body):undefined})
+      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,j:j};});});
+  }
+  return call(API).then(function(r){
+    if(r.status===404||r.status===405)return call("https://majidizahed.cv/api");
+    return r;
+  }).catch(function(){return call("https://majidizahed.cv/api");});
 }
 function msg(kind,text){
   var m=document.getElementById("accountMsg");
