@@ -11697,7 +11697,7 @@ function api(path,opts){
   opts=opts||{};
   function call(base){
     return fetch(base+path,{method:opts.method||"GET",credentials:"include",
-      headers:{"Content-Type":"application/json","X-Requested-With":"almani-app"},
+      cache:"no-store",headers:{"Content-Type":"application/json","X-Requested-With":"almani-app"},
       body:opts.body?JSON.stringify(opts.body):undefined})
       .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,j:j};});});
   }
