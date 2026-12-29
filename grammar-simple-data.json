@@ -1,0 +1,1424 @@
+{
+ "ga-a1-01": {
+  "ex": [
+   "Ich bin müde und habe Hunger.",
+   "من خسته‌ام و گرسنه‌ام."
+  ],
+  "mistake": "نباید بگویی ich ist؛ با ich همیشه bin می‌آید، نه ist.",
+  "more": [
+   [
+    "Sie ist meine Chefin.",
+    "او رئیس من است."
+   ],
+   [
+    "Wir haben heute viel Arbeit.",
+    "امروز کار زیادی داریم."
+   ]
+  ],
+  "rule": "فعل sein یعنی «بودن» و haben یعنی «داشتن»؛ شکلشان با هر ضمیر عوض می‌شود: ich bin / habe، du bist / hast، er ist / hat، wir sind / haben."
+ },
+ "ga-a1-02": {
+  "ex": [
+   "Er fährt morgen nach Berlin.",
+   "او فردا به برلین می‌رود."
+  ],
+  "mistake": "نباید بگویی er fahrt؛ شکل درست fährt است، یعنی صدای a می‌شود ä.",
+  "more": [
+   [
+    "Ich arbeite heute bis acht.",
+    "امروز تا ساعت ۸ کار می‌کنم."
+   ],
+   [
+    "Sie spricht sehr gut Deutsch.",
+    "او خیلی خوب آلمانی صحبت می‌کند."
+   ]
+  ],
+  "rule": "در حال ساده بیشتر فعل‌ها آخرشان -e, -st, -t, -en می‌گیرند؛ بعضی فعل‌ها فقط با du و er/sie صدای وسطشان عوض می‌شود، مثل fahren می‌شود fährt."
+ },
+ "ga-a1-03": {
+  "ex": [
+   "Wo arbeiten Sie?",
+   "کجا کار می‌کنید؟"
+  ],
+  "mistake": "نباید بگویی Wo Sie arbeiten؟؛ درستش Wo arbeiten Sie؟ است، چون فعل باید دوم باشد.",
+  "more": [
+   [
+    "Wann beginnt der Kurs?",
+    "دوره کی شروع می‌شود؟"
+   ],
+   [
+    "Hast du heute Zeit?",
+    "امروز وقت داری؟"
+   ]
+  ],
+  "rule": "در سؤال با کلمهٔ پرسشی مثل wo یا wann، فعل همیشه نفر دوم جمله است؛ در سؤال بله/نه فعل اول می‌آید، مثل Kommst du morgen؟"
+ },
+ "ga-a1-04": {
+  "ex": [
+   "Das ist kein Problem.",
+   "این مشکلی نیست."
+  ],
+  "mistake": "نباید بگویی Ich habe nicht Zeit؛ درستش Ich habe keine Zeit است.",
+  "more": [
+   [
+    "Die Kinder spielen draußen.",
+    "بچه‌ها بیرون بازی می‌کنند."
+   ],
+   [
+    "Ich habe keine Zeit.",
+    "وقت ندارم."
+   ]
+  ],
+  "rule": "هر اسم آلمانی یکی از سه حرف der, die, das را دارد و باید با خود کلمه یادش بگیری؛ برای «نه/هیچ» قبل از اسم kein می‌آید و برای رد کردن فعل یا صفت nicht."
+ },
+ "ga-a1-05": {
+  "ex": [
+   "Ich sehe den Mann.",
+   "آن مرد را می‌بینم."
+  ],
+  "mistake": "نباید بگویی Ich sehe der Mann؛ درستش den Mann است، چون مرد مفعول جمله است.",
+  "more": [
+   [
+    "Sie kauft einen Kaffee.",
+    "او یک قهوه می‌خرد."
+   ],
+   [
+    "Wir brauchen das Auto heute.",
+    "امروز به ماشین نیاز داریم."
+   ]
+  ],
+  "rule": "کسی یا چیزی که کار رویش انجام می‌شود مفعول مستقیم است؛ در این حالت فقط der عوض می‌شود و می‌شود den، ولی die و das همان می‌مانند."
+ },
+ "ga-a1-06": {
+  "ex": [
+   "Ich gebe meiner Kollegin den Schlüssel.",
+   "کلید را به همکارم می‌دهم."
+  ],
+  "mistake": "نباید بگویی Ich helfe dich؛ فعل helfen با داتیو می‌آید و درستش dir است.",
+  "more": [
+   [
+    "Kannst du mir bitte helfen?",
+    "می‌توانی لطفاً به من کمک کنی؟"
+   ],
+   [
+    "Das ist mein Handy.",
+    "این گوشی من است."
+   ]
+  ],
+  "rule": "داتیو یعنی «به چه کسی»؛ der و das می‌شوند dem و die می‌شود der، و ضمیرهایش mir, dir, ihm, ihr هستند؛ mein/dein هم یعنی «مال من/مال تو» و مثل حرف تعریف تغییر می‌کنند."
+ },
+ "ga-a1-07": {
+  "ex": [
+   "Ich muss heute früher gehen.",
+   "امروز باید زودتر بروم."
+  ],
+  "mistake": "نباید بگویی Ich muss gehen heute؛ فعل دوم باید آخر جمله باشد: Ich muss heute gehen.",
+  "more": [
+   [
+    "Er steht um sechs Uhr auf.",
+    "او ساعت ۶ بیدار می‌شود."
+   ],
+   [
+    "Warten Sie bitte hier!",
+    "لطفاً اینجا منتظر بمانید!"
+   ]
+  ],
+  "rule": "فعل‌هایی مثل müssen (باید) و können (توانستن) فعل دوم را بدون تغییر به آخر جمله می‌فرستند؛ فعل جداشدنی مثل aufstehen تکهٔ اولش به آخر می‌رود، و امر یعنی دستور کوتاه مثل Komm bitte!."
+ },
+ "ga-a1-08": {
+  "ex": [
+   "Der Zug kommt um neun Uhr an.",
+   "قطار ساعت ۹ می‌رسد."
+  ],
+  "mistake": "نباید بگویی Ich gehe nach Hause با zu؛ درستش nach Hause است، ولی در خانه می‌شود zu Hause.",
+  "more": [
+   [
+    "Am Montag habe ich frei.",
+    "دوشنبه تعطیلم."
+   ],
+   [
+    "Ich gehe zum Arzt.",
+    "پیش دکتر می‌روم."
+   ]
+  ],
+  "rule": "برای ساعت um، برای روز am و برای ماه و فصل im می‌گوییم؛ به شهرها nach و به آدم‌ها و مکان‌های خاص zu می‌رود، مثل zu Hause یعنی در خانه."
+ },
+ "ga-a2-01": {
+  "ex": [
+   "Ich habe gestern lange gearbeitet.",
+   "دیروز مدت زیادی کار کردم."
+  ],
+  "mistake": "نباید بگویی Ich habe gegangen؛ رفتن با sein می‌آید: Ich bin gegangen.",
+  "more": [
+   [
+    "Sie ist nach Hause gegangen.",
+    "او به خانه رفت."
+   ],
+   [
+    "Wir haben einen Film gesehen.",
+    "یک فیلم دیدیم."
+   ]
+  ],
+  "rule": "گذشتهٔ کامل یعنی habe یا bin به‌علاوهٔ شکل سوم فعل در آخر جمله؛ بیشتر فعل‌ها با haben می‌آیند، ولی رفتن و جابه‌جا شدن مثل gehen و fahren با sein می‌آیند."
+ },
+ "ga-a2-02": {
+  "ex": [
+   "Gestern war ich krank.",
+   "دیروز مریض بودم."
+  ],
+  "mistake": "نباید بگویی Ich warte gestern برای «بودم»؛ warte یعنی منتظر می‌مانم، شکل درست war است.",
+  "more": [
+   [
+    "Wir hatten keine Zeit.",
+    "وقت نداشتیم."
+   ],
+   [
+    "Er konnte nicht kommen.",
+    "او نتوانست بیاید."
+   ]
+  ],
+  "rule": "در حرف زدن روزمره، sein و haben و فعل‌های وجهی را بیشتر با گذشتهٔ ساده می‌گوییم: war یعنی بودم، hatte یعنی داشتم و musste یعنی مجبور بودم."
+ },
+ "ga-a2-03": {
+  "ex": [
+   "Ich freue mich auf das Wochenende.",
+   "برای آخر هفته ذوق دارم."
+  ],
+  "mistake": "نباید mich را جا بیندازی و بگویی Ich freue auf…؛ درستش Ich freue mich auf… است.",
+  "more": [
+   [
+    "Er wäscht sich die Hände.",
+    "او دست‌هایش را می‌شوید."
+   ],
+   [
+    "Wir treffen uns um sieben.",
+    "ساعت ۷ همدیگر را می‌بینیم."
+   ]
+  ],
+  "rule": "بعضی فعل‌ها یک ضمیر اضافه مثل mich, dich, sich می‌خواهند که یعنی کار به خود شخص برمی‌گردد؛ این ضمیر را باید با خود فعل یاد بگیری، مثل sich freuen یعنی خوشحال بودن."
+ },
+ "ga-a2-04": {
+  "ex": [
+   "Ich lege das Buch auf den Tisch.",
+   "کتاب را روی میز می‌گذارم."
+  ],
+  "mistake": "نباید بگویی Das Buch liegt auf den Tisch؛ وقتی کتاب سر جایش است، درستش auf dem Tisch است.",
+  "more": [
+   [
+    "Das Buch liegt auf dem Tisch.",
+    "کتاب روی میز است."
+   ],
+   [
+    "Sie hängt das Bild an die Wand.",
+    "او تابلو را به دیوار می‌زند."
+   ]
+  ],
+  "rule": "حرف‌هایی مثل in, auf, unter دو حالت دارند: اگر چیزی را جابه‌جا می‌کنی و می‌پرسی «به کجا؟» مفعول مستقیم می‌آید، ولی اگر چیزی سر جایش است و می‌پرسی «کجا؟» داتیو می‌آید."
+ },
+ "ga-a2-05": {
+  "ex": [
+   "Das ist ein guter Plan.",
+   "این یک برنامهٔ خوب است."
+  ],
+  "mistake": "نباید بگویی ein gut Plan؛ درستش ein guter Plan است، چون Plan مذکر است و صفت -er می‌گیرد.",
+  "more": [
+   [
+    "Ich sehe den neuen Kollegen.",
+    "همکار جدید را می‌بینم."
+   ],
+   [
+    "Sie trägt eine rote Jacke.",
+    "او یک کت قرمز پوشیده است."
+   ]
+  ],
+  "rule": "صفت قبل از اسم یک پسوند می‌گیرد که به حرف تعریف و حالت اسم بستگی دارد؛ بعد از der/die/das بیشتر وقت‌ها -e یا -en می‌آید، ولی بعد از ein باید جنس اسم را خود صفت نشان بدهد."
+ },
+ "ga-a2-06": {
+  "ex": [
+   "Dieser Zug ist schneller als der Bus.",
+   "این قطار از اتوبوس سریع‌تر است."
+  ],
+  "mistake": "نباید بگویی schneller wie؛ برای مقایسه همیشه als می‌آید، نه wie.",
+  "more": [
+   [
+    "Heute ist es wärmer als gestern.",
+    "امروز از دیروز گرم‌تر است."
+   ],
+   [
+    "Das ist die beste Lösung.",
+    "این بهترین راه‌حل است."
+   ]
+  ],
+  "rule": "برای «تر» به صفت -er اضافه می‌کنیم و برای مقایسه als می‌آوریم؛ برای «ترین» می‌گوییم am …-sten، مثل am schnellsten یعنی سریع‌ترین."
+ },
+ "ga-a2-07": {
+  "ex": [
+   "Ich bleibe zu Hause, weil ich krank bin.",
+   "در خانه می‌مانم، چون مریضم."
+  ],
+  "mistake": "نباید بگویی weil ich bin krank؛ فعل باید آخر باشد: weil ich krank bin.",
+  "more": [
+   [
+    "Er sagt, dass er morgen kommt.",
+    "او می‌گوید که فردا می‌آید."
+   ],
+   [
+    "Wenn es regnet, nehme ich den Bus.",
+    "اگر باران بیاید، اتوبوس می‌گیرم."
+   ]
+  ],
+  "rule": "بعد از weil (چون)، dass (که) و wenn (اگر/وقتی) فعل به آخر جملهٔ دوم می‌رود؛ این تکهٔ دوم به‌تنهایی کامل نیست و به جملهٔ اول وصل است."
+ },
+ "ga-a2-08": {
+  "ex": [
+   "Der Bahnhof ist in der Nähe.",
+   "ایستگاه قطار نزدیک است."
+  ],
+  "mistake": "نباید کلمهٔ ترکیبی را جدا بنویسی، مثل Bahn Hof؛ درستش یک کلمه است: Bahnhof.",
+  "more": [
+   [
+    "Die Arbeitszeit beginnt um acht.",
+    "ساعت کاری ساعت ۸ شروع می‌شود."
+   ],
+   [
+    "Das ist doch kein Problem!",
+    "این که مشکلی نیست!"
+   ]
+  ],
+  "rule": "در آلمانی دو کلمه به هم می‌چسبند و کلمهٔ تازه می‌سازند و جنسش را کلمهٔ آخر تعیین می‌کند؛ ذره‌های کوچکی مثل doch و mal جمله را نرم‌تر و طبیعی‌تر می‌کنند، مثل Komm mal her! یعنی بیا اینجا ببینم."
+ },
+ "ga-b1-01": {
+  "ex": [
+   "Als ich ankam, war der Zug schon abgefahren.",
+   "وقتی رسیدم، قطار قبلاً راه افتاده بود."
+  ],
+  "mistake": "برای هر گذشته‌ای Plusquamperfekt نزن؛ فقط وقتی از یک گذشتهٔ دیگر جلوتر است.",
+  "more": [
+   [
+    "Gestern arbeitete er bis spät.",
+    "دیروز تا دیر وقت کار کرد."
+   ],
+   [
+    "Sie hatte das Ticket schon gekauft, bevor sie losfuhr.",
+    "قبل از راه افتادن، بلیت را خریده بود."
+   ]
+  ],
+  "rule": "Präteritum گذشتهٔ نوشتاری است و بیشتر در متن و خبر می‌آید، مثل er arbeitete یعنی کار می‌کرد. Plusquamperfekt یعنی کاری قبل از یک گذشتهٔ دیگر تمام شده بود و با hatte یا war و شکل سوم فعل ساخته می‌شود."
+ },
+ "ga-b1-02": {
+  "ex": [
+   "Ich warte darauf, dass der Zug kommt.",
+   "منتظرم قطار بیاید."
+  ],
+  "mistake": "برای آدم نگو darauf؛ بگو auf ihn یا auf sie.",
+  "more": [
+   [
+    "Worauf freust du dich?",
+    "منتظر چه چیزی هستی و ذوقش را داری؟"
+   ],
+   [
+    "Ich denke oft daran.",
+    "زیاد به آن فکر می‌کنم."
+   ]
+  ],
+  "rule": "بعضی فعل‌ها حرف اضافهٔ ثابت دارند و برای «چیزها» به‌جای حرف اضافه و ضمیر، da و حرف اضافه را یکی می‌کنی، مثل darauf یعنی منتظر آن. برای پرسیدن wo و حرف اضافه می‌آید، ولی برای آدم حرف اضافه و ضمیر جدا می‌مانند، مثل auf ihn."
+ },
+ "ga-b1-03": {
+  "ex": [
+   "Wenn ich Zeit hätte, würde ich dir helfen.",
+   "اگر وقت داشتم، کمکت می‌کردم."
+  ],
+  "mistake": "بعد از wenn در این ساختار würde نیاور؛ بگو wenn ich Zeit hätte.",
+  "more": [
+   [
+    "Könnten Sie mir bitte helfen?",
+    "می‌شود لطفاً کمکم کنید؟"
+   ],
+   [
+    "Ich wäre gern zu Hause.",
+    "دلم می‌خواست خانه باشم."
+   ]
+  ],
+  "rule": "Konjunktiv II برای آرزو، شرط غیرواقعی و درخواست مؤدبانه است. شکل‌های پرکاربردش hätte و wäre و könnte است و برای بقیهٔ فعل‌ها بیشتر würde و مصدر می‌آید."
+ },
+ "ga-b1-04": {
+  "ex": [
+   "Das Zimmer wird jeden Tag gereinigt.",
+   "اتاق هر روز تمیز می‌شود."
+  ],
+  "mistake": "مجهول را با ist و شکل سوم فعل قاطی نکن؛ آن بیشتر نتیجهٔ تمام‌شده را نشان می‌دهد.",
+  "more": [
+   [
+    "Morgen wird es regnen.",
+    "فردا باران می‌بارد."
+   ],
+   [
+    "Der Brief wurde gestern geschickt.",
+    "نامه دیروز فرستاده شد."
+   ]
+  ],
+  "rule": "مجهول یعنی چه کسی کار را می‌کند مهم نیست و با werden و شکل سوم فعل ساخته می‌شود، پس فاعل جمله گیرندهٔ کار است. آینده هم با werden و مصدر ساخته می‌شود و اغلب قول یا حدس را می‌رساند."
+ },
+ "ga-b1-05": {
+  "ex": [
+   "Ich lasse mein Auto reparieren.",
+   "ماشینم را می‌دهم تعمیر کنند."
+  ],
+  "mistake": "بعد از lassen فعل را صرف نکن و zu هم نیاور؛ بگو ich lasse ihn gehen.",
+  "more": [
+   [
+    "Das Buch liegt auf dem Tisch.",
+    "کتاب روی میز است."
+   ],
+   [
+    "Leg das Buch auf den Tisch!",
+    "کتاب را روی میز بگذار!"
+   ]
+  ],
+  "rule": "lassen یعنی کاری را به دیگری بسپاری، اجازه بدهی یا چیزی را همان‌طور بگذاری و فعل اصلی بعدش مصدر می‌آید. برای جای ثابت stehen و liegen و sitzen و برای جابه‌جا کردن و گذاشتن stellen و legen و setzen را بیاور."
+ },
+ "ga-b1-06": {
+  "ex": [
+   "Das ist das Auto meines Bruders.",
+   "این ماشین برادر من است."
+  ],
+  "mistake": "به Student در حالت مفعولی n را جا نینداز؛ dem Studenten درست است.",
+  "more": [
+   [
+    "Ich helfe dem Studenten.",
+    "به آن دانشجو کمک می‌کنم."
+   ],
+   [
+    "Sie ist eine Bekannte von mir.",
+    "او یکی از آشناهای من است."
+   ]
+  ],
+  "rule": "حالت ملکی یا گنیتیو مالکیت و وابستگی را نشان می‌دهد و اسم مذکر و خنثی معمولاً s می‌گیرد. بعضی اسم‌های مذکر مثل Student و Kollege در همهٔ حالت‌ها جز فاعل مفرد n یا en می‌گیرند و صفت اسمی‌شده مثل ein Deutscher مثل صفت صرف می‌شود."
+ },
+ "ga-b1-07": {
+  "ex": [
+   "Das ist der Mann, der gestern angerufen hat.",
+   "این همان مردی است که دیروز زنگ زد."
+  ],
+  "mistake": "در سؤال غیرمستقیم فعل را دوم نیاور؛ بگو wo er wohnt.",
+  "more": [
+   [
+    "Ich weiß nicht, ob er heute kommt.",
+    "نمی‌دانم امروز می‌آید یا نه."
+   ],
+   [
+    "Kennst du die Frau, mit der er spricht?",
+    "زنی را که با او صحبت می‌کند می‌شناسی؟"
+   ]
+  ],
+  "rule": "ضمیر موصولی جنس و شمار اسم قبلی را می‌گیرد، ولی حالتش از نقشش در جملهٔ خودش می‌آید و فعل آخر می‌رود. در سؤال غیرمستقیم هم فعل آخر است و سؤال بله و خیر با ob شروع می‌شود."
+ },
+ "ga-b1-08": {
+  "ex": [
+   "Ich spare Geld, um ein Fahrrad zu kaufen.",
+   "پول پس‌انداز می‌کنم تا دوچرخه بخرم."
+  ],
+  "mistake": "اگر فاعل دو بخش یکی نیست، um ... zu نیاور و جمله را با damit بساز.",
+  "more": [
+   [
+    "Er ging, ohne etwas zu sagen.",
+    "بدون اینکه چیزی بگوید رفت."
+   ],
+   [
+    "Nachdem ich gegessen hatte, ging ich spazieren.",
+    "بعد از اینکه غذا خورده بودم، رفتم قدم بزنم."
+   ]
+  ],
+  "rule": "um ... zu یعنی تا اینکه وقتی فاعل دو بخش یکی است، و ohne ... zu یعنی بدون اینکه و statt ... zu یعنی به‌جای اینکه. بعد از bevor و nachdem و während فعل آخر می‌رود و nachdem معمولاً یک زمان جلوتر از جملهٔ اصلی می‌خواهد."
+ },
+ "ga-b1-09": {
+  "ex": [
+   "Je mehr ich übe, desto besser spreche ich.",
+   "هرچه بیشتر تمرین می‌کنم، بهتر صحبت می‌کنم."
+  ],
+  "mistake": "بعد از desto فعل را آخر نبر؛ بگو desto besser spreche ich.",
+  "more": [
+   [
+    "Er ist weder müde noch hungrig.",
+    "نه خسته است نه گرسنه."
+   ],
+   [
+    "Die schlafende Katze liegt auf dem Sofa.",
+    "گربهٔ در حال خواب روی مبل دراز کشیده است."
+   ]
+  ],
+  "rule": "در je ... desto هر دو طرف صفت تفضیلی می‌آید و فعل در بخش desto دوم است. Partizip I یعنی مصدر و d و کار در حال انجام را مثل صفت توصیف می‌کند، مثل der wartende Mann یعنی مرد منتظر."
+ },
+ "ga-b1-10": {
+  "ex": [
+   "Das Lernen macht mir Spaß.",
+   "یاد گرفتن برایم لذت‌بخش است."
+  ],
+  "mistake": "اسم‌شده را با حرف کوچک ننویس؛ das Lernen درست است.",
+  "more": [
+   [
+    "Beim Essen spreche ich nicht.",
+    "موقع غذا خوردن صحبت نمی‌کنم."
+   ],
+   [
+    "Das Lesen hilft mir.",
+    "خواندن کمکم می‌کند."
+   ]
+  ],
+  "rule": "مصدر با حرف بزرگ و das اسم می‌شود و صفت هم می‌تواند اسم شود، مثل das Gute یعنی چیز خوب. وقتی فعل اسم می‌شود، مفعولش اغلب با von یا حالت ملکی می‌آید."
+ },
+ "ga-b1-11": {
+  "ex": [
+   "Wegen des Wetters bleiben wir zu Hause.",
+   "به خاطر هوا خانه می‌مانیم."
+  ],
+  "mistake": "بعد از trotz حالت داتیو نیاور؛ بگو trotz des Regens.",
+  "more": [
+   [
+    "Trotz des Regens gehen wir spazieren.",
+    "با وجود باران می‌رویم قدم بزنیم."
+   ],
+   [
+    "Während der Fahrt schläft er.",
+    "در طول سفر می‌خوابد."
+   ]
+  ],
+  "rule": "wegen یعنی به خاطر، trotz یعنی با وجود و während یعنی در طول، و بعدشان حالت ملکی می‌آید. در حرف زدن روزمره بعد از wegen گاهی حالت داتیو هم می‌شنوی، ولی در نوشتار رسمی حالت ملکی درست است."
+ },
+ "ga-b1-12": {
+  "ex": [
+   "Er sagt, dass er morgen kommt.",
+   "می‌گوید فردا می‌آید."
+  ],
+  "mistake": "در جملهٔ dass فعل را دوم نیاور؛ بگو dass er kommt.",
+  "more": [
+   [
+    "Sie fragt, ob du Zeit hast.",
+    "می‌پرسد وقت داری یا نه."
+   ],
+   [
+    "Er soll schon angekommen sein.",
+    "می‌گویند قبلاً رسیده است."
+   ]
+  ],
+  "rule": "حرف کسی را با dass برای خبر و ob برای سؤال بله و خیر نقل کن و فعل را آخر ببر. sollen یعنی گفته می‌شود یا قرار است، مثل Er soll krank sein یعنی می‌گویند مریض است."
+ },
+ "ga-b2-01": {
+  "ex": [
+   "Der Minister sagte, er habe keine Zeit.",
+   "وزیر گفت وقت ندارد."
+  ],
+  "mistake": "در گزارش رسمی هر er hat را نگه ندار؛ برای نقل قول er habe بیاور.",
+  "more": [
+   [
+    "Die Firma erklärte, sie werde neue Leute einstellen.",
+    "شرکت اعلام کرد نیروی جدید استخدام می‌کند."
+   ],
+   [
+    "Er behauptet, er wisse nichts davon.",
+    "ادعا می‌کند از آن خبر ندارد."
+   ]
+  ],
+  "rule": "در خبر رسمی حرف دیگران را با Konjunktiv I نقل می‌کنند تا معلوم شود این ادعای آن‌هاست، نه حرف قطعی ما. شکلش از ریشهٔ مصدر و e می‌آید، مثل er habe و sie sei، و اگر با حال ساده یکی شد از würde استفاده می‌شود."
+ },
+ "ga-b2-02": {
+  "ex": [
+   "Wenn ich das gewusst hätte, wäre ich früher gekommen.",
+   "اگر این را دانسته بودم، زودتر آمده بودم."
+  ],
+  "mistake": "برای گذشتهٔ غیرواقعی فقط würde و مصدر نیاور؛ hätte یا wäre لازم است.",
+  "more": [
+   [
+    "Ich hätte gern geholfen.",
+    "کاش کمک کرده بودم."
+   ],
+   [
+    "Wärst du doch früher gekommen!",
+    "کاش زودتر آمده بودی!"
+   ]
+  ],
+  "rule": "برای حسرت و شرطی که در گذشته رخ نداده، hätte یا wäre و شکل سوم فعل می‌آید. با فعل‌های حرکت و تغییر حالت wäre بیاور و برای بقیه بیشتر hätte استفاده کن."
+ },
+ "ga-b2-03": {
+  "ex": [
+   "Bis morgen werde ich die Arbeit fertig gemacht haben.",
+   "تا فردا کار را تمام کرده‌ام."
+  ],
+  "mistake": "haben یا sein پایانی را جا نینداز؛ فقط شکل سوم فعل کافی نیست.",
+  "more": [
+   [
+    "Sie wird den Brief schon gelesen haben.",
+    "حتماً تا حالا نامه را خوانده است."
+   ],
+   [
+    "Bis Freitag werden wir umgezogen sein.",
+    "تا جمعه اسباب‌کشی کرده‌ایم."
+   ]
+  ],
+  "rule": "Futur II یعنی تا یک وقت در آینده کاری تمام شده است و با werden و شکل سوم فعل و haben یا sein ساخته می‌شود. با wohl یا schon هم حدس دربارهٔ گذشته می‌زند، مثل Er wird schon angekommen sein یعنی حتماً تا حالا رسیده است."
+ },
+ "ga-b2-04": {
+  "ex": [
+   "Das Fenster muss repariert werden.",
+   "پنجره باید تعمیر شود."
+  ],
+  "mistake": "در مجهول وجهی werden را حذف نکن؛ muss repariert werden درست است.",
+  "more": [
+   [
+    "Das lässt sich leicht erklären.",
+    "این را می‌شود راحت توضیح داد."
+   ],
+   [
+    "Der Text ist gut lesbar.",
+    "متن خوانا است و خوب خوانده می‌شود."
+   ]
+  ],
+  "rule": "مجهول با فعل وجهی یعنی فعل وجهی صرف می‌شود و شکل سوم فعل و werden آخر می‌آید. به‌جای مجهول می‌توانی man، یا sich lassen و مصدر، یا صفت با bar بیاوری تا جمله سبک‌تر شود."
+ },
+ "ga-b2-05": {
+  "ex": [
+   "Er muss schon zu Hause sein.",
+   "حتماً تا حالا خانه است."
+  ],
+  "mistake": "Er muss krank sein را «باید مریض باشد» ترجمه نکن؛ یعنی حتماً مریض است.",
+  "more": [
+   [
+    "Sie dürfte müde sein.",
+    "احتمالاً خسته است."
+   ],
+   [
+    "Er will alles gesehen haben.",
+    "ادعا می‌کند همه چیز را دیده است."
+   ]
+  ],
+  "rule": "فعل وجهی ذهنی درجهٔ اطمینان گوینده را نشان می‌دهد، نه اجبار را؛ muss یعنی تقریباً مطمئنم، dürfte یعنی احتمالاً و könnte یعنی شاید. wollen یعنی خودش ادعا می‌کند و sollen یعنی دیگران می‌گویند."
+ },
+ "ga-b2-06": {
+  "ex": [
+   "Das ist alles, was ich weiß.",
+   "این همه چیزی است که می‌دانم."
+  ],
+  "mistake": "بعد از alles ضمیر das نیاور؛ بگو alles, was.",
+  "more": [
+   [
+    "Der Mann, dessen Auto kaputt ist, wartet hier.",
+    "مردی که ماشینش خراب است اینجا منتظر است."
+   ],
+   [
+    "Das Dorf, wo ich geboren bin, ist klein.",
+    "روستایی که در آن به دنیا آمدم کوچک است."
+   ]
+  ],
+  "rule": "بعد از alles و nichts و etwas و صفت عالیِ اسمی‌شده was می‌آید و برای جا wo استفاده می‌شود. dessen و deren مالکیت را نشان می‌دهند و اسم بعدشان حرف تعریف نمی‌گیرد."
+ },
+ "ga-b2-07": {
+  "ex": [
+   "Der gestern angekommene Zug war voll.",
+   "قطاری که دیروز رسیده بود پر بود."
+  ],
+  "mistake": "این تکهٔ فشرده را بعد از اسم نیاور؛ قبل از اسم می‌آید.",
+  "more": [
+   [
+    "Die auf dem Tisch liegenden Bücher gehören mir.",
+    "کتاب‌هایی که روی میز هستند مال من‌اند."
+   ],
+   [
+    "Das von ihr geschriebene Buch ist bekannt.",
+    "کتابی که او نوشته معروف است."
+   ]
+  ],
+  "rule": "این ساختار یک جملهٔ موصولی را فشرده می‌کند و قبل از اسم می‌نشیند؛ Partizip I کار در حال انجام و Partizip II کار تمام‌شده یا مجهول را نشان می‌دهد. همهٔ توضیح‌ها بین حرف تعریف و اسم جمع می‌شوند و صفت پایانی مثل صفت صرف می‌شود."
+ },
+ "ga-b2-08": {
+  "ex": [
+   "Er scheint müde zu sein.",
+   "به نظر می‌رسد خسته است."
+  ],
+  "mistake": "بعد از scheinen، zu را جا نینداز؛ بگو er scheint zu schlafen.",
+  "more": [
+   [
+    "Du brauchst nur anzurufen.",
+    "فقط لازم است زنگ بزنی."
+   ],
+   [
+    "Ich habe noch viel zu erledigen.",
+    "هنوز کارهای زیادی دارم که باید انجام بدهم."
+   ]
+  ],
+  "rule": "scheinen ... zu یعنی به نظر می‌رسد و brauchen nur ... zu یعنی فقط لازم است. haben ... zu یعنی باید کاری را انجام بدهی و sein ... zu یعنی کاری باید انجام شود، مثل Die Aufgabe ist zu machen یعنی تکلیف باید انجام شود."
+ },
+ "ga-b2-09": {
+  "ex": [
+   "Obwohl es regnet, gehen wir spazieren.",
+   "با اینکه باران می‌بارد، می‌رویم قدم بزنیم."
+  ],
+  "mistake": "بعد از trotzdem فعل را آخر نبر؛ بگو trotzdem gehe ich.",
+  "more": [
+   [
+    "Er war so müde, dass er sofort einschlief.",
+    "آن‌قدر خسته بود که فوری خوابش برد."
+   ],
+   [
+    "Falls du Zeit hast, ruf mich an.",
+    "اگر وقت داشتی، به من زنگ بزن."
+   ]
+  ],
+  "rule": "falls و sofern شرط، obwohl امتیاز یعنی با اینکه، و sodass نتیجه را نشان می‌دهد و در هر سه فعل آخر می‌رود. trotzdem یعنی با این حال و فعل بعدش دوم است، چون قید است نه پیونددهندهٔ فرعی."
+ },
+ "ga-b2-10": {
+  "ex": [
+   "Ich treffe eine Entscheidung.",
+   "تصمیم می‌گیرم."
+  ],
+  "mistake": "eine Entscheidung machen نگو؛ treffen درست است.",
+  "more": [
+   [
+    "Er bringt das Problem zur Sprache.",
+    "مسئله را مطرح می‌کند."
+   ],
+   [
+    "Wir nehmen Rücksicht auf die Nachbarn.",
+    "مراعات همسایه‌ها را می‌کنیم."
+   ]
+  ],
+  "rule": "در این ترکیب‌ها اسم معنی اصلی را می‌دهد و فعل سبک فقط آن را کامل می‌کند، مثل eine Frage stellen یعنی سؤال پرسیدن. این‌ها را تکه‌تکه ترجمه نکن و کل ترکیب را با حرف اضافه و حالتش حفظ کن."
+ },
+ "ga-b2-11": {
+  "ex": [
+   "Die Ankunft des Zuges verzögert sich.",
+   "رسیدن قطار به تأخیر می‌افتد."
+  ],
+  "mistake": "در گفت‌وگوی روزمره سبک اسمی سنگین نیاور؛ جمله را با فعل بگو.",
+  "more": [
+   [
+    "Nach der Ankunft gingen wir nach Hause.",
+    "بعد از رسیدن رفتیم خانه."
+   ],
+   [
+    "Die Prüfung der Unterlagen dauert lange.",
+    "بررسی مدارک طول می‌کشد."
+   ]
+  ],
+  "rule": "در سبک اسمی کارها به اسم تبدیل می‌شوند و جمله رسمی و فشرده می‌شود، مثل aus Angst یعنی از ترس. برای فهمش اسم را به فعل برگردان، و در حرف زدن روزمره جملهٔ فعلی ساده‌تر و طبیعی‌تر است."
+ },
+ "ga-b2-12": {
+  "ex": [
+   "Einerseits ist er müde, andererseits will er weiterarbeiten.",
+   "از یک طرف خسته است، از طرف دیگر می‌خواهد به کار ادامه بدهد."
+  ],
+  "mistake": "بعد از infolgedessen فعل را آخر نبر؛ دوم می‌آید.",
+  "more": [
+   [
+    "Er bleibt zu Hause, zumal er krank ist.",
+    "خانه می‌ماند، مخصوصاً چون مریض است."
+   ],
+   [
+    "Es regnete stark; infolgedessen fiel das Spiel aus.",
+    "باران شدیدی بارید؛ در نتیجه بازی لغو شد."
+   ]
+  ],
+  "rule": "این پیونددهنده‌ها رابطهٔ دقیق‌تری می‌سازند؛ zumal یعنی مخصوصاً چون و فعل را آخر می‌برد، ولی infolgedessen یعنی در نتیجه و فعل بعدش دوم است. اول جای فعل را از نوع پیونددهنده تشخیص بده، بعد معنی را انتخاب کن."
+ },
+ "sein": {
+  "ex": [
+   "Ich bin müde.",
+   "من خسته‌ام."
+  ],
+  "mistake": "نگو ich ist؛ برای ich همیشه bin می‌آید.",
+  "more": [
+   [
+    "Du bist pünktlich.",
+    "تو سرِ وقت هستی."
+   ],
+   [
+    "Wir sind im Zug.",
+    "ما توی قطار هستیم."
+   ]
+  ],
+  "rule": "فعل «بودن» بی‌قاعده است: ich bin، du bist، er/sie/es ist، wir sind، ihr seid و sie/Sie sind."
+ },
+ "haben": {
+  "ex": [
+   "Ich habe Zeit.",
+   "من وقت دارم."
+  ],
+  "mistake": "نگو du habst؛ شکل درست برای du، ‏hast است.",
+  "more": [
+   [
+    "Hast du ein Ticket?",
+    "بلیت داری؟"
+   ],
+   [
+    "Sie hat einen Bruder.",
+    "او یک برادر دارد."
+   ]
+  ],
+  "rule": "فعل «داشتن» این‌طور صرف می‌شود: ich habe، du hast، er/sie/es hat، wir haben، ihr habt و sie/Sie haben."
+ },
+ "regular": {
+  "ex": [
+   "Ich mache das Fenster auf.",
+   "پنجره را باز می‌کنم."
+  ],
+  "mistake": "برای er پایان ‎-st نمی‌آید؛ بگو er macht، نه er machst.",
+  "more": [
+   [
+    "Du lernst Deutsch.",
+    "تو آلمانی یاد می‌گیری."
+   ],
+   [
+    "Ihr arbeitet heute.",
+    "شما امروز کار می‌کنید."
+   ]
+  ],
+  "rule": "در فعل باقاعده، پایان ‎-en‎ را بردار و به ریشه اضافه کن: ‎-e، ‎-st، ‎-t، ‎-en، ‎-t، ‎-en."
+ },
+ "stem": {
+  "ex": [
+   "Der Zug fährt um acht Uhr ab.",
+   "قطار ساعت هشت حرکت می‌کند."
+  ],
+  "mistake": "برای wir ریشه عوض نمی‌شود؛ بگو wir fahren، نه wir fähren.",
+  "more": [
+   [
+    "Du sprichst sehr gut.",
+    "تو خیلی خوب صحبت می‌کنی."
+   ],
+   [
+    "Er liest die Zeitung.",
+    "او روزنامه می‌خواند."
+   ]
+  ],
+  "rule": "در بعضی فعل‌ها فقط برای du و er/sie/es حرف صدادار ریشه عوض می‌شود؛ مثلاً fahren می‌شود du fährst و er fährt."
+ },
+ "v2": {
+  "ex": [
+   "Heute fahre ich nach Berlin.",
+   "امروز به برلین می‌روم."
+  ],
+  "mistake": "نگو Heute ich fahre؛ چون Heute اول آمده، فعل باید دوم باشد: Heute fahre ich.",
+  "more": [
+   [
+    "Morgen beginnt der Kurs.",
+    "کلاس فردا شروع می‌شود."
+   ],
+   [
+    "Im Bahnhof wartet Anna.",
+    "آنا در ایستگاه منتظر است."
+   ]
+  ],
+  "rule": "در جمله خبری، فعل صرف‌شده همیشه جایگاه دوم است؛ هرچه اول جمله بیاید، فعل باز هم دوم می‌ماند و فاعل بعدش می‌آید."
+ },
+ "wfrage": {
+  "ex": [
+   "Wo wohnst du?",
+   "کجا زندگی می‌کنی؟"
+  ],
+  "mistake": "نگو Wo du wohnst؟ در سؤال، فعل باید درست بعد از کلمه پرسشی بیاید.",
+  "more": [
+   [
+    "Wann kommt der Zug?",
+    "قطار کی می‌آید؟"
+   ],
+   [
+    "Warum lernst du Deutsch?",
+    "چرا آلمانی یاد می‌گیری؟"
+   ]
+  ],
+  "rule": "کلمه پرسشی مثل wo، wann و warum اول می‌آید و فعل صرف‌شده بلافاصله بعدش، یعنی در جایگاه دوم، قرار می‌گیرد."
+ },
+ "yesno": {
+  "ex": [
+   "Kommst du morgen?",
+   "فردا می‌آیی؟"
+  ],
+  "mistake": "به سؤال منفی با ja جواب مثبت نده؛ برای «چرا، هستم/می‌آیم» بگو doch.",
+  "more": [
+   [
+    "Hast du Hunger?",
+    "گرسنه‌ای؟"
+   ],
+   [
+    "Kommst du nicht mit? — Doch, ich komme mit.",
+    "با ما نمی‌آیی؟ — چرا، می‌آیم."
+   ]
+  ],
+  "rule": "در سؤال بله/خیر فعل اول جمله می‌آید؛ اگر سؤال منفی بود و جوابت مثبت است، به‌جای ja بگو doch."
+ },
+ "articles": {
+  "ex": [
+   "Das ist ein Zug.",
+   "این یک قطار است."
+  ],
+  "mistake": "نگو ein Frau؛ چون Frau مؤنث است، باید بگویی eine Frau.",
+  "more": [
+   [
+    "Die Tür ist offen.",
+    "در باز است."
+   ],
+   [
+    "Ich sehe eine Frau.",
+    "یک زن می‌بینم."
+   ]
+  ],
+  "rule": "برای اسم مشخص از der/die/das و برای اسم نامشخص یا اولین‌بار از ein/eine استفاده می‌کنیم؛ das خنثی ein می‌گیرد، نه eine."
+ },
+ "gender-plural": {
+  "ex": [
+   "Die Kinder spielen im Garten.",
+   "بچه‌ها در باغ بازی می‌کنند."
+  ],
+  "mistake": "برای همه اسم‌ها جمعِ ‎-s نساز؛ مثلاً جمع Buch می‌شود Bücher، نه Buchs.",
+  "more": [
+   [
+    "Die Bücher sind neu.",
+    "کتاب‌ها نو هستند."
+   ],
+   [
+    "Die Autos stehen hier.",
+    "ماشین‌ها اینجا ایستاده‌اند."
+   ]
+  ],
+  "rule": "جنسیت هر اسم را باید همراه خود اسم حفظ کنی و جمع‌ها هم چند شکل دارند: ‎-e، ‎-er، ‎-n/-en، ‎-s، تغییر صدا یا بدون تغییر."
+ },
+ "accusative": {
+  "ex": [
+   "Ich sehe den Mann.",
+   "مرد را می‌بینم."
+  ],
+  "mistake": "نگو Ich sehe der Mann؛ مرد اینجا مفعول است، پس باید den Mann بگویی.",
+  "more": [
+   [
+    "Sie kauft einen Apfel.",
+    "او یک سیب می‌خرد."
+   ],
+   [
+    "Wir besuchen die Stadt.",
+    "ما از شهر دیدن می‌کنیم."
+   ]
+  ],
+  "rule": "مفعول مستقیم در حالت آکوزاتیو است؛ فقط مذکر عوض می‌شود: der می‌شود den و ein می‌شود einen، ولی die و das همان می‌مانند."
+ },
+ "acc-pronouns": {
+  "ex": [
+   "Ich kenne ihn gut.",
+   "او را خوب می‌شناسم."
+  ],
+  "mistake": "برای «او را» درباره یک مرد نگو ich kenne er؛ درستش ihn است.",
+  "more": [
+   [
+    "Siehst du mich?",
+    "من را می‌بینی؟"
+   ],
+   [
+    "Wir laden euch ein.",
+    "ما شما را دعوت می‌کنیم."
+   ]
+  ],
+  "rule": "ضمیر مفعولی جای اسم مفعول می‌نشیند: mich، dich، ihn، sie، es، uns، euch و sie/Sie."
+ },
+ "possessive": {
+  "ex": [
+   "Das ist mein Ticket.",
+   "این بلیت من است."
+  ],
+  "mistake": "نگو mein Tasche؛ چون Tasche مؤنث است، بگو meine Tasche.",
+  "more": [
+   [
+    "Wo ist deine Tasche?",
+    "کیفت کجاست؟"
+   ],
+   [
+    "Unser Zug ist pünktlich.",
+    "قطار ما سرِ وقت است."
+   ]
+  ],
+  "rule": "ضمیر ملکی مالک را نشان می‌دهد: mein، dein، sein، ihr، unser، euer و ihr/Ihr؛ پایانش مثل ein با جنسیت و حالت اسم جور می‌شود."
+ },
+ "negation": {
+  "ex": [
+   "Ich habe kein Geld.",
+   "پول ندارم."
+  ],
+  "mistake": "نگو Ich habe nicht Geld؛ برای اسم «پول» باید kein بیاید.",
+  "more": [
+   [
+    "Der Zug ist nicht schnell.",
+    "قطار سریع نیست."
+   ],
+   [
+    "Sie trinkt keinen Kaffee.",
+    "او قهوه نمی‌نوشد."
+   ]
+  ],
+  "rule": "برای منفی‌کردن فعل یا صفت از nicht و برای منفی‌کردن اسمِ با ein یا بدون حرف تعریف از kein/keine استفاده می‌کنیم."
+ },
+ "modal": {
+  "ex": [
+   "Ich kann heute nicht kommen.",
+   "امروز نمی‌توانم بیایم."
+  ],
+  "mistake": "فعل اصلی را صرف نکن؛ بگو ich kann kommen، نه ich kann komme.",
+  "more": [
+   [
+    "Du musst früh aufstehen.",
+    "باید زود بیدار شوی."
+   ],
+   [
+    "Wir wollen Deutsch lernen.",
+    "می‌خواهیم آلمانی یاد بگیریم."
+   ]
+  ],
+  "rule": "فعل وجهی مثل können و müssen صرف می‌شود و در جایگاه دوم می‌نشیند؛ فعل اصلی به شکل مصدر در آخر جمله می‌رود."
+ },
+ "separable": {
+  "ex": [
+   "Ich stehe um sechs Uhr auf.",
+   "ساعت شش بیدار می‌شوم."
+  ],
+  "mistake": "نگو Ich aufstehe um sechs؛ پیشوند auf باید آخر جمله بیاید.",
+  "more": [
+   [
+    "Der Zug kommt gleich an.",
+    "قطار همین حالا می‌رسد."
+   ],
+   [
+    "Mach bitte das Fenster zu!",
+    "لطفاً پنجره را ببند!"
+   ]
+  ],
+  "rule": "در فعل جداشدنی، پیشوند جدا می‌شود و به آخر جمله می‌رود؛ بخش اصلی فعل صرف می‌شود و در جایگاه دوم می‌ماند."
+ },
+ "imperative": {
+  "ex": [
+   "Kommen Sie bitte herein!",
+   "لطفاً بفرمایید داخل!"
+  ],
+  "mistake": "در شکل مؤدبانه Sie را حذف نکن؛ بگو Kommen Sie!، نه فقط Kommen!",
+  "more": [
+   [
+    "Warte bitte kurz!",
+    "لطفاً یک لحظه صبر کن!"
+   ],
+   [
+    "Kommt bitte pünktlich!",
+    "لطفاً سرِ وقت بیایید!"
+   ]
+  ],
+  "rule": "برای مؤدبانه از شکل Sie با خودِ Sie استفاده کن؛ برای دوستانه به یک نفر معمولاً فقط ریشه فعل می‌آید و به چند نفر پایان ‎-t می‌گیرد."
+ },
+ "time-prep": {
+  "ex": [
+   "Der Kurs beginnt am Montag um neun Uhr.",
+   "کلاس دوشنبه ساعت نه شروع می‌شود."
+  ],
+  "mistake": "نگو in Montag؛ برای روز هفته بگو am Montag.",
+  "more": [
+   [
+    "Im Juli fahren wir ans Meer.",
+    "در ماه ژوئیه به کنار دریا می‌رویم."
+   ],
+   [
+    "Ich arbeite von acht bis sechzehn Uhr.",
+    "از ساعت هشت تا شانزده کار می‌کنم."
+   ]
+  ],
+  "rule": "برای ساعت um، برای روز هفته و بیشتر بخش‌های روز am و برای ماه و فصل im می‌آید؛ فقط «شب» استثناست و in der Nacht گفته می‌شود."
+ },
+ "place-prep": {
+  "ex": [
+   "Ich fahre nach Berlin.",
+   "به برلین می‌روم."
+  ],
+  "mistake": "نگو Ich fahre zu Berlin؛ برای شهر بگو nach Berlin.",
+  "more": [
+   [
+    "Sie geht zum Arzt.",
+    "او پیش پزشک می‌رود."
+   ],
+   [
+    "Wir sind im Bahnhof.",
+    "ما در ایستگاه هستیم."
+   ]
+  ],
+  "rule": "برای شهر و کشورِ بدون حرف تعریف nach، برای آدم و خیلی از مکان‌ها zu و برای رفتن به داخل یک جا in با آکوزاتیو می‌آید؛ ماندن در یک جا با in و داتیو است."
+ },
+ "dative": {
+  "ex": [
+   "Ich gebe dem Kind ein Buch.",
+   "به بچه یک کتاب می‌دهم."
+  ],
+  "mistake": "بعد از helfen مفعول داتیو است؛ بگو Hilf mir!، نه Hilf mich!",
+  "more": [
+   [
+    "Kannst du mir helfen?",
+    "می‌توانی به من کمک کنی؟"
+   ],
+   [
+    "Das gefällt meiner Schwester.",
+    "خواهرم از این خوشش می‌آید."
+   ]
+  ],
+  "rule": "گیرنده یا طرفِ کار در داتیو است: der و das می‌شوند dem، die می‌شود der و در جمع den می‌آید و اسم معمولاً ‎-n می‌گیرد."
+ },
+ "adjective": {
+  "ex": [
+   "Der Zug ist schnell.",
+   "قطار سریع است."
+  ],
+  "mistake": "نگو Der Zug ist schnelle؛ بعد از ist صفت ساده و بدون پایان می‌آید.",
+  "more": [
+   [
+    "Das Zimmer ist groß.",
+    "اتاق بزرگ است."
+   ],
+   [
+    "Ich sehe ein großes Zimmer.",
+    "یک اتاق بزرگ می‌بینم."
+   ]
+  ],
+  "rule": "صفت بعد از sein هیچ پایانی نمی‌گیرد، ولی قبل از اسم پایان می‌گیرد؛ مثل der schnelle Zug یا ein schneller Zug."
+ },
+ "numbers-time": {
+  "ex": [
+   "Es ist halb acht.",
+   "ساعت هفت‌ونیم است."
+  ],
+  "mistake": "halb acht را «هشت‌ونیم» ترجمه نکن؛ یعنی هفت‌ونیم.",
+  "more": [
+   [
+    "Der Zug fährt um Viertel nach neun.",
+    "قطار ساعت نه و ربع حرکت می‌کند."
+   ],
+   [
+    "Das Ticket kostet zwanzig Euro.",
+    "بلیت بیست یورو قیمت دارد."
+   ]
+  ],
+  "rule": "در آلمانی halb acht یعنی نیم ساعت مانده به هشت، یعنی هفت‌ونیم؛ برای تاریخ هم از عدد ترتیبی با am استفاده می‌شود، مثل am dritten Mai."
+ },
+ "conjunctions": {
+  "ex": [
+   "Ich bleibe zu Hause, weil ich krank bin.",
+   "در خانه می‌مانم، چون مریضم."
+  ],
+  "mistake": "نگو weil ich bin krank؛ بعد از weil فعل باید آخر بیاید: weil ich krank bin.",
+  "more": [
+   [
+    "Ich lerne Deutsch und er lernt Englisch.",
+    "من آلمانی یاد می‌گیرم و او انگلیسی یاد می‌گیرد."
+   ],
+   [
+    "Sie sagt, dass sie morgen kommt.",
+    "او می‌گوید که فردا می‌آید."
+   ]
+  ],
+  "rule": "بعد از und، aber، oder و denn ترتیب جمله عادی می‌ماند، ولی بعد از weil و dass فعل صرف‌شده به آخر جمله می‌رود."
+ },
+ "perfekt": {
+  "ex": [
+   "Ich habe gestern gearbeitet.",
+   "دیروز کار کردم."
+  ],
+  "mistake": "نگو Ich habe nach Hause gefahren؛ fahren اینجا sein می‌خواهد: Ich bin gefahren.",
+  "more": [
+   [
+    "Wir sind nach Hause gefahren.",
+    "ما به خانه رفتیم."
+   ],
+   [
+    "Sie hat einen Brief geschrieben.",
+    "او یک نامه نوشت."
+   ]
+  ],
+  "rule": "گذشته Perfekt با haben یا sein در جایگاه دوم و شکل سوم فعل در آخر ساخته می‌شود؛ فعل‌های حرکت و تغییر حالت معمولاً sein می‌گیرند."
+ },
+ "past-esgibt": {
+  "ex": [
+   "Gestern war ich zu Hause.",
+   "دیروز در خانه بودم."
+  ],
+  "mistake": "نگو Es gibt ein Bahnhof؛ بعد از es gibt باید einen Bahnhof بگویی.",
+  "more": [
+   [
+    "Es gibt einen Bahnhof in der Nähe.",
+    "نزدیک اینجا یک ایستگاه هست."
+   ],
+   [
+    "Hier darf man nicht rauchen.",
+    "اینجا نباید سیگار کشید."
+   ]
+  ],
+  "rule": "گذشته sein می‌شود war و گذشته haben می‌شود hatte؛ es gibt یعنی «هست/وجود دارد» و بعدش آکوزاتیو می‌آید و man یعنی «آدم/مردم» با فعل سوم‌شخص مفرد."
+ },
+ "gern-compare": {
+  "ex": [
+   "Ich fahre gern mit dem Zug.",
+   "دوست دارم با قطار سفر کنم."
+  ],
+  "mistake": "برای مقایسه نگو mehr schnell؛ بگو schneller.",
+  "more": [
+   [
+    "Ich trinke lieber Tee als Kaffee.",
+    "چای را به قهوه ترجیح می‌دهم."
+   ],
+   [
+    "Dieser Zug ist schneller als der Bus.",
+    "این قطار از اتوبوس سریع‌تر است."
+   ]
+  ],
+  "rule": "gern یعنی «با میل»، lieber یعنی «ترجیحاً بیشتر» و am liebsten یعنی «از همه بیشتر»؛ برای مقایسه صفت هم ‎-er و als می‌آید."
+ },
+ "determiners": {
+  "ex": [
+   "Welcher Zug fährt nach Köln?",
+   "کدام قطار به کلن می‌رود؟"
+  ],
+  "mistake": "نگو Was für ein Kaffee möchtest du؟ چون Kaffee مفعول مذکر است، بگو was für einen Kaffee.",
+  "more": [
+   [
+    "Dieser Platz ist frei.",
+    "این صندلی خالی است."
+   ],
+   [
+    "Was für einen Kaffee möchtest du?",
+    "چه جور قهوه‌ای می‌خواهی؟"
+   ]
+  ],
+  "rule": "dieser یعنی «این» و welcher یعنی «کدام» و پایانشان مثل der/die/das است؛ was für ein یعنی «چه جور/چه نوع» و ein در آن صرف می‌شود."
+ },
+ "شش قانون طلایی جمله": {
+  "ex": [
+   "Heute muss ich früh aufstehen.",
+   "امروز باید زود بیدار شوم."
+  ],
+  "mistake": "فقط فاعل را اول جمله نگذار و فعل را فراموش نکن؛ فعل صرف‌شده باید جایگاه درستش را داشته باشد.",
+  "more": [
+   [
+    "Morgen fahre ich nach Hause.",
+    "فردا به خانه می‌روم."
+   ],
+   [
+    "Ich bleibe hier, weil es regnet.",
+    "اینجا می‌مانم، چون باران می‌بارد."
+   ]
+  ],
+  "rule": "شش قانون این‌هاست: فعل صرف‌شده در جمله خبری دوم است، در سؤال بله/خیر اول است، بعد از weil و dass آخر می‌رود، مصدر با فعل وجهی آخر می‌آید، پیشوند جداشدنی آخر می‌نشیند و اسم‌ها با حرف بزرگ نوشته می‌شوند."
+ },
+ "بازی حدس آرتیکل از پسوند اسم": {
+  "ex": [
+   "Die Zeitung liegt auf dem Tisch.",
+   "روزنامه روی میز است."
+  ],
+  "mistake": "فقط از روی معنی حدس نزن؛ مثلاً Mädchen یعنی دختر، ولی آرتیکلش das است.",
+  "more": [
+   [
+    "Das Mädchen spielt draußen.",
+    "دختربچه بیرون بازی می‌کند."
+   ],
+   [
+    "Die Freiheit ist wichtig.",
+    "آزادی مهم است."
+   ]
+  ],
+  "rule": "پسوندها سرنخ خوبی‌اند: ‎-ung، ‎-heit، ‎-keit و ‎-schaft معمولاً die هستند، ‎-chen و ‎-lein همیشه das و ‎-ismus معمولاً der است؛ ولی این بازی صددرصدی نیست."
+ },
+ "پرسش با wo + حرف اضافه در محل کار": {
+  "ex": [
+   "Womit fährst du zur Arbeit?",
+   "با چه وسیله‌ای سر کار می‌روی؟"
+  ],
+  "mistake": "برای آدم از wo استفاده نکن؛ برای «منتظر چه کسی هستی؟» بگو Auf wen wartest du?",
+  "more": [
+   [
+    "Worauf wartest du?",
+    "منتظر چه چیزی هستی؟"
+   ],
+   [
+    "Wofür ist dieses Formular?",
+    "این فرم برای چیست؟"
+   ]
+  ],
+  "rule": "برای پرسیدن درباره یک چیز، wo را به حرف اضافه می‌چسبانیم، مثل womit و worauf؛ اگر حرف اضافه با حرف صدادار شروع شود، یک r اضافه می‌شود."
+ },
+ "قصد و برنامه با vorhaben": {
+  "ex": [
+   "Ich habe vor, morgen früh abzufahren.",
+   "قصد دارم فردا صبح زود حرکت کنم."
+  ],
+  "mistake": "zu را جا نینداز؛ بگو Ich habe vor zu kommen، نه Ich habe vor kommen.",
+  "more": [
+   [
+    "Wir haben vor, Deutsch zu lernen.",
+    "قصد داریم آلمانی یاد بگیریم."
+   ],
+   [
+    "Hast du vor, heute zu arbeiten?",
+    "قصد داری امروز کار کنی؟"
+   ]
+  ],
+  "rule": "vorhaben جداشدنی است و برای برنامه‌ات می‌گویی Ich habe vor و بعدش مصدر با zu می‌آید؛ یعنی «قصد دارم که…»."
+ },
+ "تفاوت dabei و dazu و قیدهای ضمیری": {
+  "ex": [
+   "Ich arbeite und höre dabei Musik.",
+   "کار می‌کنم و هم‌زمان موسیقی گوش می‌دهم."
+  ],
+  "mistake": "dabei و dazu را جابه‌جا نکن؛ برای «برای این کار» معمولاً dazu درست است.",
+  "more": [
+   [
+    "Er isst Brot und trinkt dazu Wasser.",
+    "او نان می‌خورد و همراهش آب می‌نوشد."
+   ],
+   [
+    "Dazu brauche ich mehr Zeit.",
+    "برای این کار به وقت بیشتری نیاز دارم."
+   ]
+  ],
+  "rule": "dabei یعنی «هم‌زمان با آن کار» یا «همراه آن»، ولی dazu یعنی «برای آن» یا «علاوه بر آن»؛ این‌ها جای حرف اضافه و یک چیز را می‌گیرند، نه جای آدم."
+ },
+ "بیان وسیله و روش: indem": {
+  "ex": [
+   "Er spart Geld, indem er zu Fuß geht.",
+   "او با پیاده‌رفتن پول پس‌انداز می‌کند."
+  ],
+  "mistake": "بعد از indem فعل صرف‌شده را آخر جمله بگذار؛ نگو indem er geht zu Fuß، بگو indem er zu Fuß geht.",
+  "more": [
+   [
+    "Sie lernt Deutsch, indem sie jeden Tag spricht.",
+    "او با هر روز صحبت‌کردن آلمانی یاد می‌گیرد."
+   ],
+   [
+    "Man bleibt fit, indem man sich bewegt.",
+    "آدم با تحرک‌داشتن سرحال می‌ماند."
+   ]
+  ],
+  "rule": "indem یعنی «با انجام‌دادنِ…» و روش رسیدن به یک نتیجه را می‌گوید؛ جمله‌اش فرعی است و فعل صرف‌شده به آخر می‌رود."
+ },
+ "رابط دوتایی: nicht nur … sondern auch": {
+  "ex": [
+   "Er spricht nicht nur Deutsch, sondern auch Englisch.",
+   "او نه‌تنها آلمانی، بلکه انگلیسی هم صحبت می‌کند."
+  ],
+  "mistake": "بعد از sondern auch فعل را بی‌دلیل به آخر نبر؛ در جمله ساده، ساختار عادی می‌ماند.",
+  "more": [
+   [
+    "Der Zug ist nicht nur schnell, sondern auch bequem.",
+    "قطار نه‌تنها سریع، بلکه راحت هم هست."
+   ],
+   [
+    "Sie arbeitet nicht nur am Montag, sondern auch am Samstag.",
+    "او نه‌تنها دوشنبه، بلکه شنبه هم کار می‌کند."
+   ]
+  ],
+  "rule": "nicht nur … sondern auch یعنی «نه‌تنها… بلکه… هم» و دو بخش جمله باید هم‌جنس و موازی باشند تا جمله تمیز دربیاید."
+ },
+ "عادت و روتین: gewöhnt sein an": {
+  "ex": [
+   "Ich bin an das frühe Aufstehen gewöhnt.",
+   "به زود بیدارشدن عادت دارم."
+  ],
+  "mistake": "بعد از an اینجا داتیو نگذار؛ بگو an den Lärm، نه an dem Lärm.",
+  "more": [
+   [
+    "Sie ist an den Lärm gewöhnt.",
+    "او به سروصدا عادت دارد."
+   ],
+   [
+    "Wir gewöhnen uns an die neue Stadt.",
+    "داریم به شهر جدید عادت می‌کنیم."
+   ]
+  ],
+  "rule": "gewöhnt sein an با آکوزاتیو یعنی «به چیزی عادت داشتن»؛ برای خودِ عادت‌کردن و روندش از sich gewöhnen an استفاده می‌کنیم."
+ },
+ "واژه‌های مشابه و گیج‌کننده": {
+  "ex": [
+   "Das Wetter ist heute schön.",
+   "هوا امروز خوب و زیباست."
+  ],
+  "mistake": "schon و schön را قاطی نکن؛ نقطه‌های روی ö معنی را عوض می‌کند.",
+  "more": [
+   [
+    "Ich bin schon da.",
+    "من از قبل اینجام."
+   ],
+   [
+    "Wir essen und dann gehen wir.",
+    "غذا می‌خوریم و بعد می‌رویم."
+   ]
+  ],
+  "rule": "schon یعنی «از قبل/دیگر» ولی schön یعنی «زیبا/خوب»؛ denn یعنی «چون» و dann یعنی «بعد/سپس»، پس فقط یک حرفشان فرق دارد ولی معنی‌شان زمین تا آسمان است."
+ },
+ "پاسخ مشروط: Das hängt davon ab": {
+  "ex": [
+   "Das hängt davon ab, ob der Zug pünktlich ist.",
+   "بستگی دارد که قطار سرِ وقت باشد یا نه."
+  ],
+  "mistake": "davon را جا نینداز؛ بگو Das hängt davon ab، نه Das hängt ab.",
+  "more": [
+   [
+    "Das hängt vom Wetter ab.",
+    "به هوا بستگی دارد."
+   ],
+   [
+    "Es hängt davon ab, wie viel Zeit wir haben.",
+    "بستگی دارد چقدر وقت داشته باشیم."
+   ]
+  ],
+  "rule": "Das hängt davon ab یعنی «بستگی دارد» و بعدش معمولاً جمله‌ای با ob، wie یا wann می‌آید که فعلش آخر جمله است؛ با von و داتیو هم می‌شود گفت به چه چیزی بستگی دارد."
+ },
+ "ذره‌های معنایی: eben، halt، einfach": {
+  "ex": [
+   "Das ist eben so.",
+   "خب، همین است که هست."
+  ],
+  "mistake": "این ذره‌ها را کلمه‌به‌کلمه ترجمه نکن؛ بیشتر لحن می‌سازند تا معنی تازه.",
+  "more": [
+   [
+    "Dann warten wir halt.",
+    "خب پس صبر می‌کنیم."
+   ],
+   [
+    "Mach es einfach so!",
+    "فقط همین‌طوری انجامش بده!"
+   ]
+  ],
+  "rule": "eben و halt حس «چاره‌ای نیست، همین است» می‌دهند و einfach یعنی «ساده/فقط» و حرفت را محکم‌تر و بی‌تعارف‌تر می‌کند؛ این‌ها معنی اصلی جمله را عوض نمی‌کنند، لحنش را عوض می‌کنند."
+ },
+ "تفاوت zwar … aber با trotzdem": {
+  "ex": [
+   "Der Zug ist zwar langsam, aber bequem.",
+   "قطار درست است که کند است، ولی راحت است."
+  ],
+  "mistake": "بعد از trotzdem در اول جمله فاعل را قبل از فعل نگذار؛ بگو trotzdem gehen wir، نه trotzdem wir gehen.",
+  "more": [
+   [
+    "Es regnet, trotzdem gehen wir spazieren.",
+    "باران می‌بارد، با این حال به پیاده‌روی می‌رویم."
+   ],
+   [
+    "Sie ist zwar müde, aber sie arbeitet weiter.",
+    "او درست است که خسته است، ولی به کارش ادامه می‌دهد."
+   ]
+  ],
+  "rule": "zwar … aber یعنی «درست است که… ولی…» و دو جمله اصلی را به هم وصل می‌کند؛ trotzdem یعنی «با این حال» و اگر اول جمله بیاید، فعل بلافاصله بعدش می‌آید."
+ },
+ "یک فعل، چند معنی: ausmachen": {
+  "ex": [
+   "Mach bitte das Licht aus!",
+   "لطفاً چراغ را خاموش کن!"
+  ],
+  "mistake": "ausmachen را همیشه «خاموش‌کردن» ترجمه نکن؛ معنی‌اش را از جمله بفهم.",
+  "more": [
+   [
+    "Wir machen einen Termin aus.",
+    "یک قرار با هم می‌گذاریم."
+   ],
+   [
+    "Das macht mir nichts aus.",
+    "برای من فرقی نمی‌کند."
+   ]
+  ],
+  "rule": "ausmachen چند معنی دارد: خاموش‌کردن، قرار گذاشتن و توافق‌کردن، و در جمله‌ای مثل Das macht nichts aus یعنی «مهم نیست/فرقی نمی‌کند»."
+ }
+}
