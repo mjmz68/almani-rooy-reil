@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <!-- security-hardening-v1 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://majidizahed.cv; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://majidizahed.cv https://almani-auth.anderetulisn.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), microphone=(self)">
 <link rel="icon" href="data:,">
@@ -11695,16 +11695,27 @@ var me=null, pendingEmail="", resendTimer=null, lastPushed="";
 function escA(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function api(path,opts){
   opts=opts||{};
+  var bases=[API,"https://majidizahed.cv/api","https://almani-auth.anderetulisn.workers.dev"];
   function call(base){
+    var headers={"Content-Type":"application/json","X-Requested-With":"almani-app"};
+    try{var t=localStorage.getItem("almani-session-token");if(t)headers["Authorization"]="Bearer "+t;}catch(e){}
     return fetch(base+path,{method:opts.method||"GET",credentials:"include",
-      cache:"no-store",headers:{"Content-Type":"application/json","X-Requested-With":"almani-app"},
+      cache:"no-store",headers:headers,
       body:opts.body?JSON.stringify(opts.body):undefined})
-      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,j:j};});});
+      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){
+        if(j&&j.token){try{localStorage.setItem("almani-session-token",j.token);}catch(e){}}
+        return{status:r.status,j:j};});});
   }
-  return call(API).then(function(r){
-    if(r.status===404||r.status===405)return call("https://majidizahed.cv/api");
-    return r;
-  }).catch(function(){return call("https://majidizahed.cv/api");});
+  function attempt(i){
+    return call(bases[i]).then(function(r){
+      if((r.status===404||r.status===405)&&i<bases.length-1)return attempt(i+1);
+      return r;
+    }).catch(function(e){
+      if(i<bases.length-1)return attempt(i+1);
+      throw e;
+    });
+  }
+  return attempt(0);
 }
 function msg(kind,text){
   var m=document.getElementById("accountMsg");
@@ -11800,14 +11811,14 @@ function renderAccount(){
   document.getElementById("accountSync").addEventListener("click",function(){syncNow(true);});
   document.getElementById("accountLogout").addEventListener("click",function(){
     api("/auth/logout",{method:"POST",body:{}}).catch(function(){}).then(function(){
-      window.__serverPremiumUntil=0;renderLogin();msg("ok","خارج شدی؛ پیشرفت روی همین مرورگر می‌ماند.");
+      try{localStorage.removeItem("almani-session-token");}catch(e){}window.__serverPremiumUntil=0;renderLogin();msg("ok","خارج شدی؛ پیشرفت روی همین مرورگر می‌ماند.");
     });
   });
   var del=document.getElementById("accountDelete"), armed=false;
   del.addEventListener("click",function(){
     if(!armed){armed=true;del.textContent="مطمئنی؟ برای حذف نهایی دوباره بزن";setTimeout(function(){armed=false;del.textContent="حذف حساب و داده‌های سرور";},5000);return;}
     api("/auth/account",{method:"DELETE"}).then(function(r){
-      if(r.status===200){window.__serverPremiumUntil=0;renderLogin();msg("ok","حسابت حذف شد؛ پیشرفت روی همین مرورگر دست‌نخورده ماند.");}
+      if(r.status===200){try{localStorage.removeItem("almani-session-token");}catch(e){}window.__serverPremiumUntil=0;renderLogin();msg("ok","حسابت حذف شد؛ پیشرفت روی همین مرورگر دست‌نخورده ماند.");}
       else msg("err","حذف حساب انجام نشد؛ دوباره تلاش کن.");
     }).catch(serverDown);
   });
