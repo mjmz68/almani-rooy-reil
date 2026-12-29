@@ -11098,8 +11098,8 @@ function renderPlacement(){
   body.innerHTML=homeBtn()+"<h3>تعیین سطح کوتاه</h3>"+
   "<p class='mini'>سؤال "+fa(i+1)+" از "+fa(PLACE.length)+" · "+esc(q[0])+" · "+esc(q[1])+" — حدس هم بزنی اشکالی ندارد؛ نتیجه فقط برای برنامه‌ریزی است، نه نمره رسمی.</p>"+
   "<div class='story-progress'>"+PLACE.map(function(_,j){return "<i class='"+(j<i?"done":j===i?"now":"")+"'></i>";}).join("")+"</div>"+
-  "<div class='phrase-card' style='padding:16px;margin:10px 0'><b>"+esc(q[2])+"</b>"+
-  q[3].map(function(o,oi){return "<button class='chip' style='display:block;width:100%;text-align:right;margin:8px 0;padding:12px' data-pa='"+oi+"'>"+esc(o)+"</button>";}).join("")+"</div>";
+  "<div class='phrase-card' style='padding:16px;margin:10px 0'><b dir='auto' style='display:block;unicode-bidi:plaintext'>"+esc(q[2])+"</b>"+
+  q[3].map(function(o,oi){return "<button class='chip' dir='auto' style='display:block;width:100%;text-align:start;unicode-bidi:plaintext;margin:8px 0;padding:12px' data-pa='"+oi+"'>"+esc(o)+"</button>";}).join("")+"</div>";
   bindHome();
   body.querySelectorAll("[data-pa]").forEach(function(b){b.onclick=function(){
    answers.push(+b.getAttribute("data-pa")===q[4]);i++;step();};});
@@ -11171,8 +11171,8 @@ function runQuiz(qs,title,opts){
  function step(){
   if(i>=qs.length)return finish(false);
   var q=qs[i];
-  body.innerHTML=head()+"<div class='phrase-card' style='padding:16px;margin:10px 0'><b>"+esc(q[0])+"</b>"+
-  q[1].map(function(o,oi){return "<button class='chip' style='display:block;width:100%;text-align:right;margin:8px 0;padding:12px' data-qa='"+oi+"'>"+esc(o)+"</button>";}).join("")+
+  body.innerHTML=head()+"<div class='phrase-card' style='padding:16px;margin:10px 0'><b dir='auto' style='display:block;unicode-bidi:plaintext'>"+esc(q[0])+"</b>"+
+  q[1].map(function(o,oi){return "<button class='chip' dir='auto' style='display:block;width:100%;text-align:start;unicode-bidi:plaintext;margin:8px 0;padding:12px' data-qa='"+oi+"'>"+esc(o)+"</button>";}).join("")+
   "<p class='mini' id='smartFb'></p></div>";
   bindHome();
   body.querySelectorAll("[data-qa]").forEach(function(b){b.onclick=function(){
