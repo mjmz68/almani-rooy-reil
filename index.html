@@ -1147,6 +1147,11 @@ color:#231600;border-color:#c77400;box-shadow:0 3px 0 #c77400}
 .bnav{font-size:.74rem;padding:7px 1px 6px;min-width:0;white-space:nowrap}
 .bnav span{white-space:nowrap}
 .bottom-nav-inner{gap:2px;padding:6px}
+
+/* bidi-answer-fix-v1 */
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ex.answered .opt,.news-q.answered .opt{cursor:default}
+.opt:disabled{opacity:1}
 </style>
 </head>
 <body>
@@ -1184,16 +1189,16 @@ color:#231600;border-color:#c77400;box-shadow:0 3px 0 #c77400}
       <div class="progress-head">
         <span class="ring-wrap"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="progGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><circle class="ring-bg" cx="32" cy="32" r="27" fill="none" stroke-width="7"/><circle class="ring-fg" id="progressRing" cx="32" cy="32" r="27" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" transform="rotate(-90 32 32)"/></svg><span id="progressRingTxt">۰٪</span></span>
         <strong>پیشرفت شما</strong>
-        <span id="progressPct">۰ درصد</span>
+        <span id="progressPct">۰٪</span>
       </div>
       <div class="bar"><i id="progressBar"></i></div>
       <div class="progress-stats">
-        <span>تمرین درست: <b id="statEx">۰ از ۰</b></span>
-        <span>واژهٔ بلدم: <b id="statWords">۰ از ۰</b></span>
-        <span>درس کامل‌شده: <b id="statLessons">۰ از ۰</b></span>
+        <span>تمرین درست: <b class="num" id="statEx">۰/۰</b></span>
+        <span>واژهٔ بلدم: <b class="num" id="statWords">۰/۰</b></span>
+        <span>درس کامل‌شده: <b class="num" id="statLessons">۰/۰</b></span>
       </div>
       <div class="xp-row">
-        <div class="xp-pill xp-amber"><span class="xp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><span class="xp-label">امتیاز <bdi dir="ltr">XP</bdi></span><b id="statXp">۰</b></div>
+        <div class="xp-pill xp-amber"><span class="xp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><span class="xp-label">امتیاز</span><b id="statXp">۰</b></div>
         <div class="xp-pill xp-teal"><span class="xp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><span class="xp-label">روزهای پشت سر هم</span><b id="statStreak">۰ روز</b></div>
         <div class="xp-pill xp-navy"><span class="xp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><span class="xp-label">چالش امروز</span><b id="statDaily">انجام نشده</b></div>
       </div>
@@ -1237,7 +1242,7 @@ color:#231600;border-color:#c77400;box-shadow:0 3px 0 #c77400}
     </section>
     
     <section class="write-card" aria-label="نوشتن و ارتباط کاری"><h2 class="section" style="margin-top:0">نوشتن و ارتباط کاری</h2><p class="section-sub">انگیزه‌نامه، ایمیل و نامه رسمی، رزومه، پیگیری، جلسه، تلفن و مشتری؛ با قالب اصل، عبارت آماده، چک‌لیست، تمرین و بازخورد روی متن خودت.</p><button class="ctl" id="writingOpen" type="button">باز کردن نوشتن و ارتباط کاری</button> <button class="ctl" id="jobsOpen" type="button">نام مشاغل (مردانه/زنانه)</button></section>
-<section class="write-card" aria-label="مسیر کامل"><h2 class="section" style="margin-top:0">مسیر کامل A1 تا B2</h2><p class="section-sub">درس‌های A1/A2/B1، گرامر A1 تا B2، نامه و توصیف تصویر و تمرین telc B2؛ از هر بخش یک برش کامل رایگان است و ادامه با دسترسی ۳۰/۹۰ روزه باز می‌شود. پیشرفت و مرور تو هیچ‌وقت قفل نمی‌شود.</p><button class="ctl" id="courseOpen" type="button">دیدن مسیر کامل</button> <button class="ctl" id="premiumOpen" type="button">اشتراک و بخش رایگان</button></section>
+<section class="write-card" aria-label="مسیر کامل"><h2 class="section" style="margin-top:0">مسیر کامل A1 تا B2</h2><p class="section-sub">درس‌های A1/A2/B1، گرامر A1 تا B2، نامه و توصیف تصویر و تمرین telc B2؛ از هر بخش یک برش کامل رایگان است و ادامه با دسترسی ۳۰ یا ۹۰ روزه باز می‌شود. پیشرفت و مرور تو هیچ‌وقت قفل نمی‌شود.</p><button class="ctl" id="courseOpen" type="button">دیدن مسیر کامل</button> <button class="ctl" id="premiumOpen" type="button">اشتراک و بخش رایگان</button></section>
 <section class="grammar-card" aria-label="گرامر کامل A1">
       <h2 class="section" style="margin-top:0">گرامر کامل A1</h2>
       <p class="section-sub" id="grammarSummary">همه قواعد پایه A1 با توضیح فارسی، مثال و تمرین فوری.</p>
@@ -7761,10 +7766,10 @@ function updateProgress(){
   $("progressBar").style.width = pct+"%";
   var _ring=$("progressRing"); if(_ring)_ring.style.strokeDashoffset=(169.6*(1-pct/100)).toFixed(1);
   var _rt=$("progressRingTxt"); if(_rt)_rt.textContent=faNum(pct)+"٪";
-  $("progressPct").textContent = faNum(pct)+" درصد";
-  $("statEx").textContent = faNum(ex)+" از "+faNum(TOTAL_EX);
-  $("statWords").textContent = faNum(words)+" از "+faNum(TOTAL_WORDS);
-  $("statLessons").textContent = faNum(done)+" از "+faNum(LESSONS.length);
+  $("progressPct").textContent = faNum(pct)+"٪";
+  $("statEx").textContent = faNum(ex)+"/"+faNum(TOTAL_EX);
+  $("statWords").textContent = faNum(words)+"/"+faNum(TOTAL_WORDS);
+  $("statLessons").textContent = faNum(done)+"/"+faNum(LESSONS.length);
   if($("statXp")) $("statXp").textContent = faNum(state.xp);
   if($("statStreak")) $("statStreak").textContent = faNum(state.streak)+" روز";
   if($("statDaily")) $("statDaily").textContent = state.dailyDoneDay === todayKey() ? "تمام شد ✓" : "انجام نشده";
@@ -8134,9 +8139,8 @@ function renderExercises(){
       '<div class="feedback" role="status"></div>';
     var fb=div.querySelector(".feedback");
     if(state.correct[correctKey(state.lesson,j)]){
-      div.querySelector('[data-opt="'+ex.answer+'"]').classList.add("correct");
       fb.className="feedback show ok";
-      fb.textContent="این تمرین را قبلاً درست حل کرده‌ای. "+ex.why;
+      fb.textContent="این تمرین را قبلاً درست حل کرده‌ای؛ برای دیدن پاسخ دوباره انتخاب کن.";
     }
     div.querySelectorAll(".opt").forEach(function(btn){
       btn.addEventListener("click",function(){
@@ -8629,7 +8633,7 @@ function paginateExercises(container){
   items[0].parentNode.insertBefore(pager,items[0]);
   function draw(scroll){
     items.forEach(function(el,i){ el.style.display=(i>=page*per&&i<(page+1)*per)?"":"none"; });
-    pager.querySelector(".ex-page-info").textContent="تمرین "+faNum(page*per+1)+" تا "+faNum(Math.min(items.length,(page+1)*per))+" از "+faNum(items.length);
+    pager.querySelector(".ex-page-info").innerHTML="تمرین‌های <bdi class='num'>"+faNum(page*per+1)+" تا "+faNum(Math.min(items.length,(page+1)*per))+"</bdi> از مجموع <bdi class='num'>"+faNum(items.length)+"</bdi>";
     pager.querySelector("[data-ex-prev]").disabled=page===0;
     pager.querySelector("[data-ex-next]").disabled=page===pages-1;
     if(scroll) pager.scrollIntoView({behavior:"instant",block:"start"});
@@ -8670,7 +8674,7 @@ function openGrammar(i){
     +m[5].map(function(e){return "<div class='example-line'><div class='de'>"+e[0]+"</div><div>"+e[1]+"</div></div>";}).join("")
     +"</details>"+
     exerciseHtml("grammar",m[0],m[6])+
-    "<div class='lesson-nav'><button class='ctl' id='grammarPrev'>→ قاعده قبلی</button><span class='nav-pos'>"+faNum(i+1)+" از "+faNum(GRAMMAR_A1.length)+"</span><button class='ctl' id='grammarNext'>قاعده بعدی ←</button></div></section>";
+    "<div class='lesson-nav'><button class='ctl' id='grammarPrev'>→ قاعده قبلی</button><span class='nav-pos num'>"+faNum(i+1)+"/"+faNum(GRAMMAR_A1.length)+"</span><button class='ctl' id='grammarNext'>قاعده بعدی ←</button></div></section>";
   bindModuleExercises("grammar",GRAMMAR_A1);
   $("grammarPrev").disabled=i===0; $("grammarNext").disabled=i===GRAMMAR_A1.length-1;
   $("grammarPrev").addEventListener("click",function(){ if(i>0) openGrammar(i-1); });
@@ -8797,7 +8801,7 @@ function openCareer(i){
     if(tab==="chapters")showChapters();
     else if(tab==="words"){panel(wordsHtml(m[0],m[4],"واژه‌های کاری"));bindWords(m[0],m[4]);}
     else if(tab==="talk")panel("<h4>جمله‌های کاری ("+faNum(m[5].length)+")</h4>"+m[5].map(function(e){return "<div class='example-line'><div class='de'>"+e[0]+"</div><div>"+e[1]+"</div></div>";}).join("")+"<h4>نقش‌بازی گفتاری</h4><p class='mini'>هر خط را بلند بگو، بعد با دکمه شنیدن مقایسه کن.</p>"+m[8].map(function(r,j){return "<div class='role-line'><div class='who'>"+r[0]+"</div><div class='body'><div class='de'>"+r[1]+"</div><div>"+r[2]+"</div></div><button class='speak-mini' data-role-speak='"+j+"' type='button'>▶ بشنو</button></div>";}).join(""));
-    else if(tab==="ex"){panel("<h4>تمرین‌ها ("+faNum(m[6].length)+")</h4>"+exerciseHtml("career",m[0],m[6]));bindModuleExercises("career",CAREER_TRACKS);paginateExercises($("careerPanel").querySelector(".career-panel"));}
+    else if(tab==="ex"){panel("<h4>تمرین‌ها: <bdi class='num'>"+faNum(m[6].length)+"</bdi> تمرین</h4>"+exerciseHtml("career",m[0],m[6]));bindModuleExercises("career",CAREER_TRACKS);paginateExercises($("careerPanel").querySelector(".career-panel"));}
     else panel("<h4>نقشه راه</h4><div class='roadmap'>"+m[7]+"</div>");
     bindSpeak();
   }
@@ -8880,7 +8884,7 @@ function openWriting(i){
   "<h4>چک‌لیست قبل از ارسال</h4>"+m[6].map(function(x,k){return "<label class='skill-check'><input type='checkbox' data-wcheck='"+m[0]+"-"+k+"'> "+x+"</label>";}).join("")+
   "<h4>متن خودت را بنویس و بازخورد بگیر</h4><textarea class='write-area' id='writingText' placeholder='Sehr geehrte …'></textarea><div class='play-actions'><button class='ctl' id='writingAnalyze' type='button'>بررسی متن من</button></div><div class='feedback' id='writingFeedback'></div>"+
   "<h4>تمرین‌ها</h4>"+exerciseHtml("writing",m[0],m[7])+
-  "<div class='lesson-nav'><button class='ctl' id='writingPrev'>→ ماژول قبلی</button><span class='nav-pos'>"+faNum(i+1)+" از "+faNum(WRITING_MODULES.length)+"</span><button class='ctl' id='writingNext'>ماژول بعدی ←</button></div></section>";
+  "<div class='lesson-nav'><button class='ctl' id='writingPrev'>→ ماژول قبلی</button><span class='nav-pos num'>"+faNum(i+1)+"/"+faNum(WRITING_MODULES.length)+"</span><button class='ctl' id='writingNext'>ماژول بعدی ←</button></div></section>";
   bindModuleExercises("writing",WRITING_MODULES);
   $("copyTemplate").addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(m[5]); $("copyTemplate").textContent="کپی شد ✓"; });
   $("writingAnalyze").addEventListener("click",function(){ var fb=$("writingFeedback"); fb.className="feedback show ok"; fb.textContent=analyzeWriting($("writingText").value); });
@@ -8940,7 +8944,7 @@ function openPair(i){
   "<div class='feedback show ok' id='pairClock'>زمان: ۳:۰۰</div>"+
   "<h4>جمله‌های کمکی</h4>"+m[6].map(function(e){return "<div class='example-line'><div class='de'>"+e[0]+"</div><div>"+e[1]+"</div></div>";}).join("")+
   "<h4>چک‌لیست پایان فعالیت</h4><label class='skill-check'><input type='checkbox'> فقط آلمانی حرف زدیم</label><label class='skill-check'><input type='checkbox'> کارت هم را ندیدیم</label><label class='skill-check'><input type='checkbox'> نقش‌ها را عوض کردیم و دوباره اجرا کردیم</label>"+
-  "<div class='lesson-nav'><button class='ctl' id='pairPrev'>→ فعالیت قبلی</button><span class='nav-pos'>"+faNum(i+1)+" از "+faNum(PAIR_ACTIVITIES.length)+"</span><button class='ctl' id='pairNext'>فعالیت بعدی ←</button></div></section>";
+  "<div class='lesson-nav'><button class='ctl' id='pairPrev'>→ فعالیت قبلی</button><span class='nav-pos num'>"+faNum(i+1)+"/"+faNum(PAIR_ACTIVITIES.length)+"</span><button class='ctl' id='pairNext'>فعالیت بعدی ←</button></div></section>";
   $("pairA").addEventListener("click",function(){ $("pairCard").textContent="نفر A: "+m[4]; });
   $("pairB").addEventListener("click",function(){ $("pairCard").textContent="نفر B: "+m[5]; });
   $("pairTimerBtn").addEventListener("click",function(){ var left=180; if(pairTimer) clearInterval(pairTimer);
@@ -8975,7 +8979,7 @@ function loadCourse(cb){
 }
 function courseDoneCount(sec){var n=0;try{var st=JSON.parse(localStorage.getItem("course-correct")||"{}");sec.items.forEach(function(it){it.exercises.forEach(function(e,j){if(st[it.id+"#"+j])n++;});});}catch(e){}return n;}
 function renderCourse(){
-  $("courseStatus").textContent=isPremium()?"دسترسی کامل فعال است (آزمایشی/اشتراک) تا "+new Date(premiumUntil()).toLocaleDateString("fa-IR"):"بخش رایگان هر مسیر باز است؛ ادامه با دسترسی ۳۰/۹۰ روزه. پیشرفت و مرور همیشه رایگان می‌ماند.";
+  $("courseStatus").textContent=isPremium()?"دسترسی کامل فعال است (آزمایشی/اشتراک) تا "+new Date(premiumUntil()).toLocaleDateString("fa-IR"):"بخش رایگان هر مسیر باز است؛ ادامه با دسترسی ۳۰ یا ۹۰ روزه. پیشرفت و مرور همیشه رایگان می‌ماند.";
   var box=$("courseSections"); box.innerHTML="";
   window.CONTENT_SECTIONS.forEach(function(sec,si){
     var totalEx=sec.items.reduce(function(a,i){return a+i.exercises.length;},0);
@@ -8996,7 +9000,7 @@ function renderCourse(){
   });
 }
 function blockHtml(bl,idx){
-  var t=bl.t,d=bl.data,head=bl.title?"<h4>"+esc(bl.title)+"</h4>":"";
+  var t=bl.t,d=bl.data,head=bl.title?(/[\u0600-\u06FF]/.test(bl.title)?"<h4>"+esc(bl.title)+"</h4>":"<h4 dir='ltr' style='text-align:left'>"+esc(bl.title)+"</h4>"):"";
   if(t==="fa")return head+"<p>"+esc(d)+"</p>";
   if(t==="de")return head+"<div class='template-box'>"+esc(d)+"</div>";
   if(t==="template")return head+"<details><summary>نمایش نمونه</summary><div class='template-box'>"+esc(d)+"</div></details>";
@@ -9012,17 +9016,17 @@ function blockHtml(bl,idx){
 }
 function openCourseItem(si,ii){
   var sec=window.CONTENT_SECTIONS[si], it=sec.items[ii];
-  if(!itemUnlocked(it)){ openPremium("این بخش در ادامه مسیر است. برش رایگان "+sec.title_fa+" را تمام کن، بعد با دسترسی ۳۰/۹۰ روزه ادامه بده؛ پیشرفت و مرور تو قفل نمی‌شود."); return; }
+  if(!itemUnlocked(it)){ openPremium("این بخش در ادامه مسیر است. برش رایگان "+sec.title_fa+" را تمام کن، بعد با دسترسی ۳۰ یا ۹۰ روزه ادامه بده؛ پیشرفت و مرور تو قفل نمی‌شود."); return; }
   var html="<section class='detail-box'><h3>"+esc(it.title_fa)+"</h3><div class='de'>"+esc(it.title_de)+" · "+esc(it.level)+"</div>";
   var gsSimple=(sec.id==="grammatik"&&window.__grammarSimpleHtml)?window.__grammarSimpleHtml(it.id):"";
   if(gsSimple){ html+=gsSimple+"<details class='gs-details'><summary>جزئیات کامل (اختیاری)</summary>";
     it.blocks.forEach(function(bl,bi){html+=blockHtml(bl,bi);}); html+="</details>"; }
   else it.blocks.forEach(function(bl,bi){html+=blockHtml(bl,bi);});
-  if(it.exercises.length)html+="<h4>تمرین‌ها ("+faNum(it.exercises.length)+")</h4>"+it.exercises.map(function(e,j){
+  if(it.exercises.length)html+="<h4>تمرین‌ها: <bdi class='num'>"+faNum(it.exercises.length)+"</bdi> تمرین</h4>"+it.exercises.map(function(e,j){
     if(!e[1].length)return "<div class='ex'><div class='ex-type'>تمرین نوشتاری "+faNum(j+1)+"</div><div class='ex-q'><span class='de'>"+esc(e[0])+"</span></div><input class='write-area' style='min-height:44px' data-typed='"+j+"' placeholder='جوابت را بنویس'><button class='ctl' type='button' data-check-typed='"+j+"'>بررسی</button><div class='feedback' id='cfb-"+j+"'></div></div>";
     var faQ=/[\u0600-\u06FF]/.test(e[0]);return "<div class='ex'><div class='ex-type'>تمرین "+faNum(j+1)+"</div><div class='ex-q'>"+(faQ?"<span dir='rtl'>"+esc(e[0])+"</span>":"<span class='de'>"+esc(e[0])+"</span>")+"</div><div class='opts'>"+e[1].map(function(o,k){return "<button class='opt' type='button' data-course-j='"+j+"' data-course-k='"+k+"'>"+(/[\u0600-\u06FF]/.test(o)?"<span dir='rtl'>"+esc(o)+"</span>":"<span class='de'>"+esc(o)+"</span>")+"</button>";}).join("")+"</div><div class='feedback' id='cfb-"+j+"'></div></div>";
   }).join("");
-  html+="<div class='lesson-nav'><button class='ctl' id='coursePrev'>→ قبلی</button><span class='nav-pos'>"+faNum(ii+1)+" از "+faNum(sec.items.length)+"</span><button class='ctl' id='courseNext'>بعدی ←</button></div></section>";
+  html+="<div class='lesson-nav'><button class='ctl' id='coursePrev'>→ قبلی</button><span class='nav-pos num'>"+faNum(ii+1)+"/"+faNum(sec.items.length)+"</span><button class='ctl' id='courseNext'>بعدی ←</button></div></section>";
   $("courseDetail").innerHTML=html; paginateExercises($("courseDetail").querySelector(".detail-box"));
   function mark(j){try{var st=JSON.parse(localStorage.getItem("course-correct")||"{}");if(!st[it.id+"#"+j]){st[it.id+"#"+j]=true;localStorage.setItem("course-correct",JSON.stringify(st));awardXp("course|"+it.id+"|"+j,5);}}catch(e){}}
   document.querySelectorAll("[data-course-j]").forEach(function(btn){btn.addEventListener("click",function(){
@@ -9576,7 +9580,7 @@ window.openPremium=function(note){
  "<div class='p0-step'><b>قدم سوم:</b> با حلقه گفتاری و بازخورد نوشتاری، فقط یک ضعف را اصلاح و دوباره تلاش کن.</div></div>"+
  "<h3>نمونه واقعی بازخورد</h3><div class='p0-sample'>Ich habe Erfahrung im Krankenhaus. Ich arbeite gern mit Menschen.</div>"+
  "<p class='mini'>بازخورد نمونه:<br>انجام تکلیف: ۳ از ۵<br>انسجام: ۲ از ۵<br>واژه: ۳ از ۵<br>گرامر: ۴ از ۵<br>قدم بعدی: دو جمله را با deshalb وصل کن و یک مثال واقعی از کارت اضافه کن.</p>"+
- "<h3>رایگان و دسترسی ۳۰/۹۰ روزه، شفاف</h3><table class='p0-table'><thead><tr><th>بخش</th><th>رایگان</th><th>دسترسی کامل</th></tr></thead><tbody>"+
+ "<h3>رایگان و دسترسی ۳۰ یا ۹۰ روزه، شفاف</h3><table class='p0-table'><thead><tr><th>بخش</th><th>رایگان</th><th>دسترسی کامل</th></tr></thead><tbody>"+
  "<tr><td>مسیر کامل A1 تا B2</td><td>برش کامل آغاز هر بخش</td><td>ادامه همه مسیرها</td></tr>"+
  "<tr><td>مسیرهای شغلی و خبر</td><td>شروع مسیرها و خبر امروز</td><td>آرشیو خبر و ابزار عمیق</td></tr>"+
  "<tr><td>پیشرفت، مرور و جعبه اشتباهات</td><td>همیشه رایگان</td><td>همیشه رایگان و بدون قفل</td></tr>"+
@@ -9664,8 +9668,8 @@ function renderCard(){
   box.innerHTML="<h2>مأموریت شغلی روز</h2>"+
    "<p class='mini'>موقعیت امروز از مسیر «"+escM(d.track[1])+"»: واژه، دیالوگ، کوییز و گفتاری در یک جریان. "+
    (st.completed?"مأموریت امروز کامل شد ✓ فردا موقعیت تازه می‌آید.":"حدود پنج دقیقه؛ خطاها فردا برای مرور برمی‌گردند.")+"</p>"+
-   "<div class='mission-meta'><span>"+escM(d.track[1])+"</span><span>قدم "+fa(Math.min(doneCount+ (st.completed?0:1),steps.length))+" از "+fa(steps.length)+"</span>"+
-   (due?"<span>مرور خطا: "+fa(due)+"</span>":"")+
+   "<div class='mission-meta'><span>"+escM(d.track[1])+"</span><span>قدم <bdi class='num'>"+fa(Math.min(doneCount+ (st.completed?0:1),steps.length))+"/"+fa(steps.length)+"</bdi></span>"+
+   (due?"<span>مرور خطا: <bdi class='num'>"+fa(due)+"</bdi></span>":"")+
    (st.speakScore!=null?"<span>گفتاری: "+fa(st.speakScore)+" درصد</span>":"")+"</div>"+
    "<button class='btn btn-amber' id='missionOpen' type='button'>"+(st.completed?"دیدن مأموریت امروز":(doneCount?"ادامه مأموریت":"شروع مأموریت"))+"</button>";
   document.getElementById("missionOpen").onclick=openMission;
@@ -9685,7 +9689,7 @@ function renderMission(){
   renderJobs(jobId);
   var idx=Math.min(st.step,steps.length-1), step=steps[idx];
   var body=document.getElementById("missionBody");if(!body)return;
-  var head="<div class='mini'>مسیر: "+escM(d.track[1])+" · قدم "+fa(idx+1)+" از "+fa(steps.length)+": "+escM(step.title)+"</div>"+
+  var head="<div class='mini'>مسیر: "+escM(d.track[1])+" · قدم <bdi class='num'>"+fa(idx+1)+"/"+fa(steps.length)+"</bdi>: "+escM(step.title)+"</div>"+
    "<div class='mission-steps' aria-hidden='true'>"+steps.map(function(s,i){
      return "<i class='"+(st.done.indexOf(s.id)>=0?"done":(i===idx?"now":""))+"'></i>";}).join("")+"</div>";
   function finishStep(){
@@ -10546,10 +10550,10 @@ function nativeHtml(career){
    h+="<div class=\"ladder-q\"><b>سؤال <bdi>"+faNum(i+1)+":</bdi></b> کدام نسخه در گفت‌وگوی روزمرهٔ محل کار طبیعی‌تر است؟";
    opts.forEach(function(o,oi){
      var cls="ladder-opt";
-     if(answered!=null){if(oi===rightIdx)cls+=" right";else if(oi===answered)cls+=" wrong";}
+     /* colours only after a fresh click */
      h+="<button type=\"button\" class=\""+cls+"\" dir=\"ltr\" data-native-quiz=\""+i+"\" data-opt=\""+oi+"\">"+esc(o)+"</button>";
    });
-   if(answered!=null)h+="<div class=\"ladder-fb\">"+(answered===rightIdx?"درست است؛ این همان جملهٔ گفتاری است.":"نه؛ نسخهٔ طبیعی با سبز مشخص شده.")+"</div>";
+   if(answered!=null)h+="<div class=\"ladder-fb\">قبلاً جواب داده‌ای؛ برای دیدن رنگ پاسخ دوباره انتخاب کن.</div>";
    h+="</div>";
  });
  pairs.forEach(function(pr){
@@ -12429,7 +12433,7 @@ function renderToday(){
  var doneToday=(state.dailyDoneDay===(typeof todayKey==="function"?todayKey():""));
  box.innerHTML=
  '<h2>امروز</h2><p class="rm-sub">فقط قدم بعدی مهم است؛ بقیه بخش‌ها در کتابخانه پایین صفحه‌اند و هیچ‌کدام حذف نشده‌اند.</p>'
- +'<div class="rm-chips"><span class="rm-chip">واحد فعلی: '+esc(u.level)+' · '+esc(u.title)+'</span>'
+ +'<div class="rm-chips"><span class="rm-chip">واحد فعلی: <bdi class=num>'+esc(u.level)+'</bdi> · '+esc(u.title)+'</span>'
  +(job?'<button class="rm-chip rm-path" id="rmPath" type="button">مسیر تو: '+esc(job)+'</button>':'<button class="rm-chip rm-path" id="rmPath" type="button">مسیرت را انتخاب کن تا مثال‌ها برای تو شوند</button>')
  +'<span class="rm-chip">روزهای پشت سر هم: '+fa(state.streak||0)+' روز</span><span class="rm-chip">امتیاز: '+fa(state.xp||0)+'</span></div>'
  +'<button class="btn btn-amber rm-big" id="rmContinue" type="button">ادامه بده ← '+esc(u.nodes[0][0])+'</button>'
@@ -13416,5 +13420,22 @@ window.__psOpen=openStation;
 })();
 </script>
 <!-- /parallel-station-v1 -->
+
+<script>
+/* bidi-answer-fix-v1: lock quiz options after first answer */
+(function(){
+  document.addEventListener("click",function(ev){
+    var btn=ev.target.closest?ev.target.closest("button.opt,button.ladder-opt"):null;
+    if(!btn)return;
+    var box=btn.closest(".ex,.news-q,.ladder-q,.listen-opts");
+    if(!box)return;
+    if(box.dataset.answered){ev.preventDefault();ev.stopPropagation();return;}
+    box.dataset.answered="1";box.classList.add("answered");
+    setTimeout(function(){
+      box.querySelectorAll("button.opt,button.ladder-opt").forEach(function(b){b.disabled=true;});
+    },0);
+  },true);
+})();
+</script>
 </body>
 </html>
