@@ -912,6 +912,14 @@ bdi.iso{unicode-bidi:isolate}
 </div></div>
 <!-- /batch-all-v1-html -->
 
+<!-- queue-23-35-v1-html -->
+<div id="queueView" class="hidden"><div class="wrap" style="padding-top:10px">
+<button class="back-btn" id="queueBack" type="button">→ برگشت به تمرین‌ها</button>
+<div class="lesson-head"><h2>بسته تازه: از حسابداری تا اصطلاح</h2><div class="de" dir="ltr">Finanzbuchhaltung · Pflegekarten · Lesen &amp; Schreiben B1 · Schicht-Tagebuch</div>
+<p>سیزده بخش تازه یکجا: مسیر شغلی حسابداری مالی، کارت تکنیک زبانی پرستاری، خواندن و نوشتن B1، دفترچه خاطرات شیفت و نه بخش زبان واقعی. همه متن‌ها و تمرین‌ها اصل همین اپ‌اند.</p></div>
+<section class="p0-card" aria-label="بسته تازه"><div id="queueBody"></div></section>
+</div></div>
+<!-- /queue-23-35-v1-html -->
 <!-- zabanto-v1-html -->
 <div id="smartView" class="hidden"><div class="wrap" style="padding-top:10px">
 <button class="back-btn" id="smartBack" type="button">→ برگشت به تمرین‌ها</button>
@@ -8263,8 +8271,8 @@ function resetDetails(){
   });
 }
 function showOnly(id){
-  ["homeView","practiceView","lessonView","grammarView","careerView","writingView","jobsView","pairView","courseView","premiumView","newsView","p0SpeakingView","missionView","storyView","ladderView","telcView","batchView","smartView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
-  var navMap={homeView:"navHome",careerView:"navCareers",courseView:"navCourse",lessonView:"navCourse",practiceView:"navPractice",grammarView:"navPractice",writingView:"navPractice",jobsView:"navPractice",pairView:"navPractice",premiumView:"navPremium",newsView:"navPractice",p0SpeakingView:"navPractice",missionView:"navPractice",storyView:"navPractice",ladderView:"navPractice",telcView:"navPractice",batchView:"navPractice",smartView:"navPractice"};
+  ["homeView","practiceView","lessonView","grammarView","careerView","writingView","jobsView","pairView","courseView","premiumView","newsView","p0SpeakingView","missionView","storyView","ladderView","telcView","batchView","smartView","queueView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
+  var navMap={homeView:"navHome",careerView:"navCareers",courseView:"navCourse",lessonView:"navCourse",practiceView:"navPractice",grammarView:"navPractice",writingView:"navPractice",jobsView:"navPractice",pairView:"navPractice",premiumView:"navPremium",newsView:"navPractice",p0SpeakingView:"navPractice",missionView:"navPractice",storyView:"navPractice",ladderView:"navPractice",telcView:"navPractice",batchView:"navPractice",smartView:"navPractice",queueView:"navPractice"};
   document.querySelectorAll(".bnav").forEach(function(b){var on=b.id===navMap[id];b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   resetDetails();
   jumpTop();
@@ -11218,6 +11226,279 @@ if(hub&&!document.getElementById("smartHub")){
  var b=document.createElement("button");b.className="hub-item";b.id="smartHub";b.type="button";
  b.innerHTML="<b>مسیر هوشمند من</b><span>تعیین سطح و برنامه روزانه، چالش پنج‌دقیقه‌ای، سایه‌خوانی، پادکست هم‌سطح و دوئل با کد</span>";
  b.onclick=openSmart;hub.insertBefore(b,hub.firstChild);
+}
+})();
+
+/* ===== بسته صف ۲۳ تا ۳۵ (2026-12-29، اجازه صریح «همه را همین حالا اعمال کن») =====
+   حسابداری مالی، کارت تکنیک پرستاری، خواندن و نوشتن B1، دفترچه شیفت و
+   بخش‌های ۲۷ تا ۳۵ زبان واقعی. همه محتوا اصل است؛ از کتاب‌ها و کانال فقط
+   حوزه موضوعی و مکانیک آموزشی گرفته شده، هیچ متنی کپی نشده است. */
+(function(){
+"use strict";
+var body=document.getElementById("queueBody"); if(!body)return;
+function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function fa(n){return typeof window.faNum==="function"?window.faNum(n):String(n);}
+function speakQ(t,slow,female){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=slow?0.6:0.92;
+ if(typeof pickGermanVoices==="function"){var p=pickGermanVoices();
+  if(p){var v=female?(p.female||p.male):(p.male||p.female);if(v)u.voice=v;
+   if(p.female&&p.male&&p.female===p.male)u.pitch=female?1.18:0.72;}}
+ speechSynthesis.speak(u);}
+function saved(de){return !!(window.state&&window.state.srs&&window.state.srs["queue:"+de]);}
+function saveW(de,faText){if(!(window.state&&window.state.srs))return;
+ var id="queue:"+de,r=window.state.srs[id]||{level:0,wrong:0};
+ r.level=0;r.due=Date.now();r.story={de:de,fa:faText};window.state.srs[id]=r;
+ if(typeof saveProgress==="function")saveProgress();
+ if(typeof renderSrsStatus==="function")renderSrsStatus();}
+
+var SECTIONS=[
+{id:"acc",title:"مسیر شغلی تازه: حسابداری مالی",level:"A2–B2",intro:"واژه و مکالمه A2 تا B1، مفاهیم تخصصی B1 تا B2. هشدار: این آموزش زبان حسابداری است، نه مشاوره مالیاتی و نه جایگزین آموزش رسمی؛ نرخ‌ها و قانون‌های مالیاتی را همیشه از منبع روز بررسی کن.",
+cards:[
+["der Beleg, die Belege","سند (رسید، فاکتور، صورت‌حساب)","قانون طلایی حسابداری: Keine Buchung ohne Beleg. یعنی هیچ ثبتی بدون سند. سند کامل یعنی تاریخ، مبلغ، نام طرف مقابل و شرح روشن دارد.","Ich lege alle Belege in den Ordner für Mai.","همه سندها را در پوشه ماه مه می‌گذارم."],
+["die Rechnung, die Rechnungen","فاکتور","ترکیب‌های مهم: eine Rechnung schreiben (فاکتور نوشتن)، eine Rechnung buchen (ثبت کردن)، eine Rechnung bezahlen (پرداخت کردن).","Die Rechnung ist noch nicht bezahlt.","فاکتور هنوز پرداخت نشده است."],
+["die Bilanz","ترازنامه","دو طرف دارد: Aktiva (دارایی‌ها: چه داریم؟) و Passiva (بدهی و سرمایه: پول از کجا آمده؟). هر دو طرف همیشه برابرند.","Die Bilanz zeigt Vermögen und Schulden der Firma.","ترازنامه دارایی و بدهی شرکت را نشان می‌دهد."],
+["die Gewinn- und Verlustrechnung (GuV)","صورت سود و زیان","درآمد منهای هزینه: Erträge minus Aufwendungen. نتیجه یا Gewinn (سود) است یا Verlust (زیان).","Am Jahresende erstellen wir die GuV.","در پایان سال صورت سود و زیان را تهیه می‌کنیم."],
+["Soll und Haben","بدهکار و بستانکار","هر ثبت دو طرف دارد: Soll سمت چپ، Haben سمت راست. جمله معروف: Soll an Haben. مثال ساده: خرید نقدی کالا یعنی Wareneinkauf an Kasse.","Er bucht: Wareneinkauf an Kasse.","او ثبت می‌کند: خرید کالا به صندوق."],
+["die Mehrwertsteuer (MwSt.)","مالیات بر ارزش افزوده","روی فاکتور جدا نوشته می‌شود: netto (بدون مالیات) و brutto (با مالیات). نرخ دقیق را اینجا حفظ نمی‌کنیم؛ قانون عوض می‌شود و باید از منبع روز چک شود.","Ist der Preis netto oder brutto?","قیمت بدون مالیات است یا با مالیات؟"],
+["die Abschreibung","استهلاک","ماشین و کامپیوتر هر سال کمی از ارزششان کم می‌شود؛ این کم‌شدن در حساب‌ها ثبت می‌شود: das Gerät abschreiben.","Wir schreiben den Computer über drei Jahre ab.","کامپیوتر را طی سه سال مستهلک می‌کنیم."],
+["das Gehalt / der Lohn","حقوق (کارمند) / دستمزد (کارگر ساعتی)","Gehaltsabrechnung یعنی فیش حقوقی. brutto حقوق قبل از کسورات است، netto پولی که به حساب می‌آید.","Das Gehalt kommt am Monatsende.","حقوق آخر ماه واریز می‌شود."],
+["die Buchhaltung","حسابداری (بخش یا خود کار)","شخص: der Buchhalter / die Buchhalterin. فعل: buchen یعنی ثبت کردن در حساب‌ها.","Frau Klein arbeitet in der Buchhaltung.","خانم کلاین در بخش حسابداری کار می‌کند."],
+["das Konto, die Konten","حساب","Kontenplan یعنی نمودار حساب‌ها؛ فهرست شماره‌دار همه حساب‌های شرکت.","Auf welchem Konto buchen wir das?","این را در کدام حساب ثبت می‌کنیم؟"],
+["der Monatsbericht (BWA)","گزارش ماهانه مدیریت","خلاصه ماه: چقدر فروختیم، چقدر هزینه کردیم، سود یا زیان چقدر است. مدیر با همین گزارش تصمیم می‌گیرد.","Der Chef liest jeden Monat den Bericht.","رئیس هر ماه گزارش را می‌خواند."],
+["die Kasse / das Bankkonto","صندوق نقدی / حساب بانکی","پول نقد در Kasse، پول بانکی در Bankkonto ثبت می‌شود؛ این دو را قاطی نکن.","Der Kunde zahlt bar an der Kasse.","مشتری نقدی در صندوق پرداخت می‌کند."]
+],
+extra:"<h4>گفت‌وگوی دوصدایی: حسابدار و مدیر</h4>"+
+"<p class='mini'>هر خط را با صدای نقش خودش گوش کن؛ حسابدار زن، مدیر مرد.</p>"+
+[["f","Guten Morgen, Herr Braun. Die Belege für Mai sind komplett.","صبح بخیر آقای براون. سندهای ماه مه کامل‌اند."],
+["m","Sehr gut. Und wie sieht der Monatsbericht aus?","خیلی خوب. گزارش ماهانه چطور است؟"],
+["f","Wir haben mehr verkauft als im April, aber die Kosten sind auch gestiegen.","بیشتر از آوریل فروخته‌ایم، اما هزینه‌ها هم بالا رفته‌اند."],
+["m","Gibt es noch offene Rechnungen?","هنوز فاکتور باز داریم؟"],
+["f","Ja, zwei Kunden haben noch nicht bezahlt. Ich schicke heute eine Erinnerung.","بله، دو مشتری هنوز پرداخت نکرده‌اند. امروز یادآوری می‌فرستم."],
+["m","Bitte buchen Sie auch die neue Maschine und die Abschreibung.","لطفاً ماشین جدید و استهلاکش را هم ثبت کنید."],
+["f","Mache ich. Soll an Haben, wie immer mit Beleg.","انجام می‌دهم. بدهکار به بستانکار، مثل همیشه با سند."],
+["m","Danke, Frau Klein. Ohne Sie wäre hier Chaos.","ممنون خانم کلاین. بدون شما اینجا هرج‌ومرج بود."]].map(function(l,i){
+ return "<div class='phrase-card' style='padding:12px;margin:8px 0'><div dir='ltr' style='text-align:left;font-weight:700'>"+esc(l[1])+"</div><div class='mini'>"+esc(l[2])+"</div>"+
+ "<button class='chip' data-qdlg='"+i+"' data-qf='"+l[0]+"'>🔊 گوش کن</button></div>";}).join("")+
+"<h4>چک‌لیست سند کامل، قبل از هر ثبت</h4><p>چهار پرسش: ۱) سند دارم؟ ۲) تاریخ و مبلغ روشن است؟ ۳) طرف مقابل کیست؟ ۴) در کدام حساب ثبت می‌شود؟ اگر یکی جواب ندارد، اول بپرس، بعد ثبت کن.</p>"+
+"<h4>داستان شاخه‌ای کوتاه: سند گمشده (A2)</h4><p>مدیر فاکتور ماشین جدید را می‌خواهد، اما در پوشه نیست. چه می‌کنی؟</p>"+
+"<div class='row' style='display:flex;gap:8px;flex-wrap:wrap'><button class='chip' data-qstory='a'>اول در ایمیل‌ها جست‌وجو می‌کنم</button><button class='chip' data-qstory='b'>بدون سند ثبت می‌کنم</button><button class='chip' data-qstory='c'>از فروشنده نسخه دوم می‌خواهم</button></div><p class='mini' id='qStoryOut'></p>",
+quiz:[
+["«هیچ ثبتی بدون سند» کدام است؟",["Keine Rechnung ohne Chef.","Keine Buchung ohne Beleg.","Kein Geld ohne Konto."],1,"قانون طلایی: Keine Buchung ohne Beleg."],
+["خرید نقدی کالا چطور ثبت می‌شود؟",["Kasse an Wareneinkauf","Wareneinkauf an Kasse","Bank an Gehalt"],1,"Soll an Haben: خرید کالا (بدهکار) به صندوق (بستانکار)."],
+["netto یعنی چه؟",["با مالیات","بدون مالیات","نقدی"],1,"netto بدون مالیات، brutto با مالیات."],
+["مدیر گزارش ماهانه را می‌خواهد. کدام واژه درست است؟",["der Monatsbericht","die Abschreibung","der Beleg"],0,"Monatsbericht همان گزارش ماهانه مدیریت است."],
+["فاکتور مشتری پرداخت نشده؛ چه می‌فرستی؟",["eine Abschreibung","eine Erinnerung","eine Bilanz"],1,"یادآوری پرداخت: eine Erinnerung / Mahnung schicken."]
+]},
+{id:"pflege",title:"کارت تکنیک زبانی پرستاری",level:"A2–B2",intro:"هر کارت پنج قدم دارد: این چیست؟ برای چه؟ چه وسایلی؟ به بیمار چه می‌گویم؟ در پرونده چه می‌نویسم؟ هشدار صریح: این آموزش زبان است، نه آموزش اجرای تکنیک بالینی و نه جایگزین آموزش رسمی و مجوز؛ تکنیک‌های تهاجمی فقط برای شناخت واژه آمده‌اند.",
+cards:[
+["Vitalzeichen messen: Blutdruck, Puls, Temperatur","علائم حیاتی: فشار خون، نبض، دما","این چیست؟ اندازه‌گیری نشانه‌های پایه بدن. برای چه؟ دیدن تغییر حال بیمار. وسایل: das Blutdruckmessgerät، das Thermometer. به بیمار: «Ich messe jetzt Ihren Blutdruck. Bitte entspannen Sie den Arm.» در پرونده: «Blutdruck 120/80, Puls 72, Temperatur 36,8.»","Ich messe jetzt Ihren Blutdruck.","الان فشار خونتان را می‌گیرم."],
+["Grundpflege: Waschen und Ankleiden","مراقبت پایه: شست‌وشو و لباس پوشاندن","این چیست؟ کمک در بهداشت روزانه. برای چه؟ راحتی و سلامت پوست. وسایل: Waschlappen، Handtuch، frische Kleidung. به بیمار: «Möchten Sie sich selbst waschen oder soll ich helfen?» در پرونده: «Grundpflege durchgeführt, Patient war kooperativ.»","Möchten Sie sich selbst waschen?","می‌خواهید خودتان را بشویید؟"],
+["Mobilisation: Aufstehen und Gehen","تحرک: برخاستن و راه رفتن ایمن","این چیست؟ کمک به حرکت بعد از بیماری. برای چه؟ پیشگیری از ضعف و زخم بستر. وسایل: Rollator، rutschfeste Schuhe. به بیمار: «Wir stehen langsam auf. Halten Sie sich an mir fest.» در پرونده: «Patient ist mit Rollator über den Flur gegangen.»","Wir stehen jetzt langsam auf.","حالا آرام بلند می‌شویم."],
+["Prophylaxe: Sturz und Dekubitus","پیشگیری: سقوط و زخم بستر","این چیست؟ جلوگیری قبل از اتفاق. برای چه؟ امنیت بیمار. وسایل: Klingel in Reichweite، Lagerungskissen. به بیمار: «Bitte klingeln Sie, wenn Sie aufstehen möchten.» در پرونده: «Sturzprophylaxe besprochen, Klingel in Reichweite.»","Bitte klingeln Sie, wenn Sie Hilfe brauchen.","لطفاً اگر کمک خواستید زنگ بزنید."],
+["Ernährung und Schlucken","تغذیه و بلع","این چیست؟ کمک هنگام غذا و دیدن مشکل بلع. برای چه؟ جلوگیری از خفگی و کم‌آبی. وسایل: Schnabeltasse، Strohhalm. به بیمار: «Essen Sie langsam und kauen Sie gut.» در پرونده: «Patient hat gut gegessen und getrunken.»","Trinken Sie bitte langsam.","لطفاً آرام بنوشید."],
+["Wunde und Verband","زخم و پانسمان (فقط زبان و توضیح)","این چیست؟ مراقبت از زخم با پانسمان تازه. برای چه؟ تمیزی و بهبود. وسایل: Verband، Handschuhe، Desinfektionsmittel. به بیمار: «Ich wechsle jetzt den Verband. Es kann kurz ziehen.» در پرونده: «Verband gewechselt, Wunde sieht gut aus.»","Ich wechsle jetzt den Verband.","الان پانسمان را عوض می‌کنم."],
+["Medikamente geben","دادن دارو (بررسی پنج‌گانه به زبان ساده)","این چیست؟ دادن داروی درست به بیمار درست. پنج بررسی: بیمار درست، داروی درست، مقدار درست، زمان درست، راه درست. به بیمار: «Das ist Ihre Tablette für den Blutdruck.» در پرونده: «Medikamente wie verordnet gegeben.»","Das ist Ihre Tablette für heute Abend.","این قرص امشب شماست."],
+["Übergabe und Dokumentation","تحویل شیفت و مستندسازی","این چیست؟ گفتن حال بیمار به شیفت بعد و نوشتن در پرونده. برای چه؟ هیچ اطلاعی گم نشود. جمله کلیدی: «Frau Yilmaz geht es heute besser, aber sie isst noch wenig.» در پرونده کوتاه و دقیق بنویس: چه دیدی، چه کردی، بیمار چه گفت.","Ich übergebe den Dienst an die Nachtschicht.","شیفت را به شیفت شب تحویل می‌دهم."]
+],
+quiz:[
+["به بیمار می‌خواهی بگویی فشار خونش را می‌گیری:",["Ich messe jetzt Ihren Blutdruck.","Ich esse jetzt Ihren Blutdruck.","Ich vergesse Ihren Blutdruck."],0,"messen یعنی اندازه گرفتن."],
+["«لطفاً زنگ بزنید» کدام است؟",["Bitte schlafen Sie.","Bitte klingeln Sie.","Bitte laufen Sie."],1,"klingeln یعنی زنگ زدن برای کمک."],
+["در پرونده بعد از پانسمان چه می‌نویسی؟",["Verband gewechselt, Wunde sieht gut aus.","Patient war nett.","Alles ist schön."],0,"مستندسازی کوتاه و دقیق: چه کردی و چه دیدی."],
+["بررسی پنج‌گانه دارو شامل کدام نیست؟",["بیمار درست","زمان درست","رنگ لباس بیمار"],2,"بیمار، دارو، مقدار، زمان و راه درست."],
+["تحویل شیفت به آلمانی:",["die Übergabe","die Abschreibung","die Bilanz"],0,"Übergabe یعنی تحویل شیفت."]
+]},
+{id:"b1rw",title:"خواندن و نوشتن B1",level:"A2→B1",intro:"خواندن روزانه ده دقیقه، نوشتن کوتاه هفتگی. متن‌ها اصل و شغلی‌اند: آگهی، قوانین خوابگاه، ایمیل شکایت و نظرسنجی همکاران؛ با تمرین تطبیق، درست/غلط و نوشتن هدایت‌شده با نکته‌های راهنما.",
+cards:[
+["Anzeige: Zimmer in Wohngemeinschaft","آگهی: اتاق در خانه مشترک","«Helles Zimmer, 16 m², ab 1. Juni frei. Küche und Bad teilen wir. Ruhige Lage, Bus vor der Tür. Miete 380 Euro warm. Nichtraucher bevorzugt.» پرسش: اتاق از کی خالی است؟ اجاره شامل هزینه‌هاست؟ (warm یعنی با هزینه‌ها)","Das Zimmer ist ab Juni frei.","اتاق از ژوئن خالی است."],
+["Hausordnung im Wohnheim","قوانین خوابگاه","«Nach 22 Uhr bitte leise sein. Die Küche nach dem Kochen sauber machen. Besuch ist bis 21 Uhr erlaubt. Rauchen nur draußen.» درست یا غلط؟ مهمان تا ساعت ۲۳ مجاز است. (غلط؛ تا ۲۱)","Nach 22 Uhr müssen wir leise sein.","بعد از ساعت ۲۲ باید ساکت باشیم."],
+["Reklamation: Kaputte Waschmaschine","شکایت: ماشین لباس‌شویی خراب","«Sehr geehrte Damen und Herren, vor zwei Wochen habe ich bei Ihnen eine Waschmaschine gekauft. Leider funktioniert sie nicht mehr. Ich bitte um Reparatur oder Austausch. Mit freundlichen Grüßen …» ساختار شکایت: خرید کی بود، مشکل چیست، چه می‌خواهم.","Ich bitte um Reparatur oder Austausch.","درخواست تعمیر یا تعویض دارم."],
+["Umfrage unter Kollegen","نظرسنجی همکاران","از ۲۰ همکار، ۱۲ نفر با دوچرخه می‌آیند، ۵ نفر با اتوبوس و ۳ نفر با ماشین. جمله گزارش: «Die meisten Kollegen kommen mit dem Fahrrad zur Arbeit.» جدول را به جمله تبدیل کن؛ این مهارت B1 است.","Die meisten kommen mit dem Fahrrad.","بیشترشان با دوچرخه می‌آیند."],
+["Formell oder informell?","رسمی یا خودمانی؟","به رئیس: «Könnten Sie mir bitte helfen?» به دوست: «Kannst du mir helfen?» یک معنی، دو لحن؛ در B1 باید هر دو را بلد باشی و درست انتخاب کنی.","Könnten Sie mir bitte helfen?","می‌توانید لطفاً کمکم کنید؟"]
+],
+extra:"<h4>نوشتن هدایت‌شده B1</h4><p>موضوع: به صاحبخانه ایمیل بنویس؛ بخاری اتاق کار نمی‌کند. نکته‌های راهنما (Leitpunkte): ۱) خودت را معرفی کن ۲) مشکل را بگو ۳) از کی خراب است ۴) درخواست تعمیر و زمان پیشنهاد بده. هدف: ۸۰ تا ۱۰۰ کلمه.</p>"+
+"<textarea id='qWrite' rows='6' style='width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)' placeholder='Sehr geehrter Herr …'></textarea>"+
+"<p class='mini'>تعداد کلمه: <b id='qWriteCount'>۰</b> · چک‌لیست: شروع رسمی؟ هر چهار نکته؟ پایان با Mit freundlichen Grüßen؟</p>",
+quiz:[
+["«Miete warm» یعنی:",["اجاره با هزینه‌ها","اتاق گرم","اجاره ارزان"],0,"warm یعنی شامل هزینه‌های جانبی."],
+["در قوانین خوابگاه، مهمان تا کی مجاز است؟",["تا ۲۲","تا ۲۱","همیشه"],1,"Besuch ist bis 21 Uhr erlaubt."],
+["در ایمیل شکایت اول چه می‌آید؟",["درخواست پول","خرید کی و چه بود","خداحافظی"],1,"اول واقعیت، بعد مشکل، بعد درخواست."],
+["از ۲۰ نفر ۱۲ نفر با دوچرخه می‌آیند:",["Die meisten kommen mit dem Fahrrad.","Niemand kommt mit dem Fahrrad.","Alle kommen mit dem Auto."],0,"۱۲ از ۲۰ یعنی بیشترشان."],
+["به رئیس کدام درست است؟",["Kannst du mir helfen?","Könnten Sie mir bitte helfen?","Hilf mir!"],1,"با رئیس Sie و Konjunktiv مؤدبانه."]
+]},
+{id:"diary",title:"دفترچه خاطرات شغلی: یک هفته در شیفت",level:"A2–B2",intro:"خاطره‌های کوتاه تاریخ‌دار و کاملاً تخیلی از شیفت‌های واقعی‌نما؛ نسخه ساده A2 تا B1 و یک نسخه غنی‌تر B2 از همان صحنه. قاعده طلایی نوشتن خاطره شیفت: ناشناس‌سازی؛ هیچ نام واقعی بیمار، مسافر یا همکار را ننویس.",
+cards:[
+["Montag, Nachtschicht im Krankenhaus (A2–B1)","دوشنبه، شیفت شب بیمارستان","«Um drei Uhr klingelt Frau Y. Sie kann nicht schlafen und hat Angst. Ich bringe ihr Wasser und bleibe fünf Minuten. Danach schläft sie. Manchmal ist Zuhören die beste Medizin.» بازتاب: تو چه می‌کردی؟","Manchmal ist Zuhören die beste Medizin.","گاهی گوش دادن بهترین داروست."],
+["Dienstag, im Zug nach Teheran (A2–B1)","سه‌شنبه، در قطار به تهران","«Ein alter Mann sucht seinen Platz. Sein Ticket ist für Wagen 7, aber er steht in Wagen 3. Wir gehen zusammen durch den Zug. Am Ende lacht er: ›Ohne Sie wäre ich bis morgen gelaufen!‹» بازتاب: مسافر گمشده را چطور آرام می‌کنی؟","Wir gehen zusammen durch den Zug.","با هم از میان قطار می‌رویم."],
+["Mittwoch, im Lager (A2–B1)","چهارشنبه، در انبار","«Heute kommen 40 Paletten, aber der Stapler ist kaputt. Wir arbeiten langsam und machen viele Pausen. Am Abend ist alles fertig. Der Chef sagt: ›Gut gemacht, Team!‹» بازتاب: وقتی وسیله خراب است، چه می‌گویی؟","Der Stapler ist kaputt.","لیفتراک خراب است."],
+["Dieselbe Nacht, B2-Version","همان شب، نسخه B2","«Gegen drei Uhr morgens wurde ich von einer Klingel geweckt, die sich anfühlte wie ein Wecker im falschen Leben. Frau Y. lag wach, die Augen offen, die Angst größer als der Schmerz. Ich setzte mich, ohne auf die Uhr zu sehen, und hörte zu, bis ihre Atmung ruhiger wurde. Erst später verstand ich: In dieser Nacht hatte ich nichts geheilt, aber alles richtig gemacht.» نکته: گذشته روایی و جمله‌های بلندتر، امضای B2 است.","Ich hatte nichts geheilt, aber alles richtig gemacht.","هیچ چیز را درمان نکرده بودم، اما همه کار را درست انجام داده بودم."]
+],
+extra:"<h4>خاطره شیفت خودت را بنویس</h4><p>یک صحنه، پنج تا هشت جمله. نکته‌ها: کی و کجا؟ چه اتفاقی افتاد؟ چه گفتی؟ پایانش چه شد؟ چه یاد گرفتی؟ بدون نام واقعی هیچ‌کس.</p>"+
+"<textarea id='qDiary' rows='5' style='width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)' placeholder='Heute in der Schicht …'></textarea>"+
+"<p class='mini'>تعداد کلمه: <b id='qDiaryCount'>۰</b></p>",
+quiz:[
+["قاعده اول خاطره شیفت چیست؟",["نام همه را بنویس","ناشناس‌سازی؛ بدون نام واقعی","فقط شکایت بنویس"],1,"حریم بیمار و مسافر همیشه اول است."],
+["«Manchmal ist Zuhören die beste Medizin» یعنی:",["دارو همیشه لازم است","گاهی گوش دادن بهترین داروست","شب‌ها نباید خوابید"],1,"Zuhören یعنی گوش دادن."],
+["نسخه B2 چه فرقی دارد؟",["جمله کوتاه‌تر","گذشته روایی و جمله بلندتر","بدون فعل"],1,"روایت B2 با Präteritum و جمله‌های پیچیده‌تر است."],
+["مسافر در واگن اشتباه است؛ جمله درست:",["Ihr Platz ist in Wagen 7, ich bringe Sie hin.","Gehen Sie weg!","Das ist nicht mein Problem."],0,"کمک مؤدبانه و همراهی تا صندلی."]
+]},
+{id:"idiom27",title:"اصطلاح و ضرب‌المثل تازه",level:"A2–B2",intro:"سه کارت تازه با مثال شغلی و هشدار موقعیت؛ اصطلاح را اول بشناس، بعد با احتیاط استفاده کن.",
+cards:[
+["sich nichts gefallen lassen","سرزنش ناحق را نپذیرفتن؛ زیر بار حرف زور نرفتن","یعنی از خودت دفاع کنی و هر حرفی را قبول نکنی. هشدار: با رئیس مستقیم نگو؛ این جمله توصیف شخصیت است، نه جمله دعوا.","Sie lässt sich nichts gefallen und sagt ihre Meinung.","او زیر بار حرف ناحق نمی‌رود و نظرش را می‌گوید."],
+["Was du heute kannst besorgen, das verschiebe nicht auf morgen.","کار امروز را به فردا نینداز","ضرب‌المثل کلاسیک برنامه‌ریزی. در شیفت یعنی سند و گزارش امروز، امروز تمام شود.","Er schreibt den Bericht sofort: Was du heute kannst besorgen …","گزارش را همان لحظه می‌نویسد: کار امروز را به فردا نینداز…"],
+["Jetzt ist der Salat da! / Da haben wir den Salat.","حالا خرابکاری شد! گندش درآمد!","محاوره‌ای و کمی طنز؛ وقتی چیزی خراب شده می‌گویند. هشدار: در ایمیل رسمی هرگز؛ با همکار صمیمی بامزه است.","Der Zug hat Verspätung und der Anschluss ist weg. Da haben wir den Salat!","قطار تأخیر دارد و قطار بعدی رفت. حالا خرابکاری شد!"]
+],
+quiz:[
+["«زیر بار حرف زور نمی‌رود» کدام است؟",["Er lässt sich nichts gefallen.","Er lässt alles fallen.","Er gefällt allen."],0,"sich nichts gefallen lassen یعنی دفاع از خود."],
+["ضرب‌المثل کار امروز چه می‌گوید؟",["همه را فردا انجام بده","کار امروز را به فردا نینداز","امروز استراحت کن"],1,"besorgen یعنی انجام دادن و تهیه کردن."],
+["«Da haben wir den Salat!» کجا مناسب نیست؟",["با همکار صمیمی","در ایمیل رسمی به مدیر","وقتی چیزی خراب شده"],1,"محاوره‌ای است؛ جای رسمی ندارد."]
+]},
+{id:"indem28",title:"بیان وسیله و روش: indem",level:"B1–B2",intro:"چطور؟ با چه روشی؟ سه راه: indem + جمله فرعی، dadurch, dass و auf diese Weise. در شرح فرایند کاری خیلی به کار می‌آید.",
+cards:[
+["indem + Nebensatz","با انجام دادنِ… (روش)","فعل جمله فرعی آخر می‌آید: «Man spart Zeit, indem man die Belege sofort sortiert.» یعنی با مرتب‌کردن فوری سندها وقت ذخیره می‌شود.","Er lernt Deutsch, indem er jeden Tag zehn Minuten liest.","با روزی ده دقیقه خواندن آلمانی یاد می‌گیرد."],
+["dadurch, dass …","از این راه که…","رسمی‌تر و نوشتاری‌تر از indem: «Dadurch, dass wir früher anfangen, sind wir pünktlich fertig.»","Dadurch, dass sie gut plant, macht sie keine Fehler.","از این راه که خوب برنامه‌ریزی می‌کند، اشتباه نمی‌کند."],
+["auf diese Weise","به این روش / این‌طوری","در جمله اصلی می‌نشیند: «Wir prüfen jeden Beleg zweimal. Auf diese Weise finden wir Fehler schnell.»","Auf diese Weise bleibt der Zug sauber.","به این روش قطار تمیز می‌ماند."]
+],
+quiz:[
+["جمله درست کدام است؟",["Man spart Zeit, indem man sortiert die Belege.","Man spart Zeit, indem man die Belege sortiert.","Man spart Zeit, indem sortiert man die Belege."],1,"در جمله فرعی فعل آخر است."],
+["«به این روش» کدام است؟",["auf diese Weise","in diesem Zug","an diesem Tag"],0,"auf diese Weise یعنی به این روش."],
+["dadurch, dass بیشتر کجا دیده می‌شود؟",["در چت دوستانه","در متن رسمی و گزارش","در فریاد"],1,"رسمی‌تر و نوشتاری‌تر است."]
+]},
+{id:"nichtnur29",title:"رابط دوتایی: nicht nur … sondern auch",level:"B2",intro:"نه فقط… بلکه همچنین…؛ برای جمله‌های قوی در ارائه و مصاحبه کاری. دقت: هر دو بخش هم‌سطح باشند؛ دو اسم، دو صفت یا دو جمله.",
+cards:[
+["nicht nur … sondern auch …","نه فقط … بلکه همچنین …","«Der Zug ist nicht nur schnell, sondern auch bequem.» هر دو صفت‌اند. اگر بخش دوم جمله کامل است، فعل بعد از sondern auch می‌آید: «Sie spricht nicht nur Deutsch, sondern sie schreibt es auch sehr gut.»","Er ist nicht nur pünktlich, sondern auch freundlich.","او نه فقط وقت‌شناس است، بلکه مهربان هم هست."],
+["auch weglassen?","حذف auch ممکن است؟","بله، sondern allein هم درست است، اما sondern auch تأکید را بیشتر می‌کند. در ارائه کاری با auch قوی‌تر شنیده می‌شود.","Das ist nicht nur ein Job, sondern auch eine Chance.","این نه فقط یک شغل، بلکه یک فرصت هم هست."]
+],
+quiz:[
+["جمله درست:",["Sie ist nicht nur klug, aber auch nett.","Sie ist nicht nur klug, sondern auch nett.","Sie ist nur nicht klug, sondern nett."],1,"جفت درست: nicht nur … sondern auch."],
+["کدام دو بخش هم‌سطح‌اند؟",["nicht nur schnell, sondern auch der Zug","nicht nur schnell, sondern auch bequem","nicht nur der Zug, sondern auch schnell"],1,"هر دو صفت‌اند: schnell و bequem."],
+["در مصاحبه کاری این ساختار چه حسی می‌دهد؟",["ضعف","تأکید و قدرت","عذرخواهی"],1,"برای برجسته‌کردن دو مزیت هم‌زمان است."]
+]},
+{id:"gewohnt30",title:"عادت و روتین: gewöhnt sein an",level:"A2–B1",intro:"به چیزی عادت داشتن: gewöhnt sein an + Akkusativ. برای شیفت شب، زندگی در شهر تازه و روتین کاری.",
+cards:[
+["an etwas gewöhnt sein","به چیزی عادت داشتن","«Ich bin an die Nachtschicht gewöhnt.» یعنی به شیفت شب عادت دارم. دقت: an + Akkusativ، پس an die Nachtschicht، an den Lärm، an das frühe Aufstehen.","Sie ist an das frühe Aufstehen gewöhnt.","او به زود بیدار شدن عادت دارد."],
+["sich an etwas gewöhnen","به چیزی عادت کردن (فرایند)","تفاوت ظریف: gewöhnt sein حالت است، sich gewöhnen مسیر رسیدن. «Am Anfang war es schwer, aber ich habe mich an die Arbeit gewöhnt.»","Ich habe mich an das Wetter gewöhnt.","به آب‌وهوا عادت کرده‌ام."]
+],
+quiz:[
+["جمله درست:",["Ich bin an die Nachtschicht gewöhnt.","Ich bin in die Nachtschicht gewöhnt.","Ich bin auf die Nachtschicht gewöhnt."],0,"gewöhnt sein an + Akkusativ."],
+["«عادت کرده‌ام» به‌صورت فرایند:",["Ich gewöhne mich daran.","Ich bin daran gewohnt.","Ich wohne daran."],0,"sich gewöhnen یعنی عادت کردن."],
+["an den Lärm یعنی:",["به سر و صدا عادت داشتن","از سر و صدا فرار کردن","سر و صدا ساختن"],0,"der Lärm یعنی سر و صدا."]
+]},
+{id:"confuse31",title:"واژه‌های مشابه و گیج‌کننده",level:"A2–B1",intro:"جفت‌هایی که شبیه هم‌اند و همه را گیج می‌کنند؛ هر جفت با مثال و تفاوت روشن.",
+cards:[
+["kennen vs. wissen","شناختن (شخص/جا) در برابر دانستن (اطلاعات)","«Ich kenne den Bahnhof.» اما «Ich weiß die Abfahrtszeit.» شخص و مکان با kennen، واقعیت و جمله با wissen.","Ich kenne ihn, aber ich weiß seine Nummer nicht.","او را می‌شناسم، اما شماره‌اش را نمی‌دانم."],
+["leihen vs. borgen","قرض دادن / قرض گرفتن","در آلمانی روزمره هر دو برای هر دو جهت شنیده می‌شوند، اما دقیقش: leihen بیشتر قرض دادن، sich borgen قرض گرفتن. «Kannst du mir dein Buch leihen?»","Kannst du mir zehn Euro leihen?","می‌توانی ده یورو به من قرض بدهی؟"],
+["der See vs. die See","دریاچه در برابر دریا","der See یعنی دریاچه، die See یعنی دریا. یک آرتیکل، دو دنیای متفاوت!","Im Sommer fahren wir an den See.","تابستان به دریاچه می‌رویم."],
+["das Schloss: قفل یا قصر؟","یک واژه، دو معنی","das Schloss هم قفل در است هم قصر. بافت جمله مشخص می‌کند: «Das Schloss an der Tür ist kaputt.» در برابر «Das Schloss steht auf einem Berg.»","Das Schloss an der Tür ist neu.","قفل در تازه است."],
+["schon vs. schön","قبلاً/دیگر در برابر زیبا","فقط دو نقطه فرق است! schon یعنی قبلاً، schön یعنی زیبا. «Das ist schon schön.» یعنی این واقعاً زیباست.","Sie ist schon hier.","او همین حالا اینجاست."],
+["bekommen vs. become","گرفتن، نه شدن!","دام کلاسیک انگلیسی‌زبان‌ها: bekommen یعنی دریافت کردن، nicht werden. «Ich bekomme ein Paket.» یعنی بسته می‌گیرم، نه بسته می‌شوم!","Ich bekomme heute mein Gehalt.","امروز حقوقم را می‌گیرم."]
+],
+quiz:[
+["«ایستگاه را می‌شناسم»:",["Ich weiß den Bahnhof.","Ich kenne den Bahnhof.","Ich kann den Bahnhof."],1,"مکان با kennen."],
+["der See یعنی:",["دریا","دریاچه","رودخانه"],1,"der See دریاچه، die See دریا."],
+["«بسته می‌گیرم»:",["Ich werde ein Paket.","Ich bekomme ein Paket.","Ich bin ein Paket."],1,"bekommen یعنی دریافت کردن."],
+["schön یعنی:",["قبلاً","زیبا","سریع"],1,"schon قبلاً، schön زیبا."]
+]},
+{id:"hangt32",title:"پاسخ مشروط: Das hängt davon ab",level:"B2",intro:"«بستگی دارد»؛ پاسخ حرفه‌ای وقتی جواب قطعی وجود ندارد. ساختار: Das hängt davon ab, ob/wann/wie …",
+cards:[
+["Das hängt davon ab, ob …","بستگی دارد به اینکه آیا…","«Kommen wir pünktlich an? – Das hängt davon ab, ob der Zug Verspätung hat.» بعد از ob جمله فرعی با فعل در آخر می‌آید.","Das hängt davon ab, ob wir genug Zeit haben.","بستگی دارد به اینکه وقت کافی داشته باشیم یا نه."],
+["Es kommt darauf an","همان معنی، کمی رسمی‌تر","«Es kommt darauf an, wie viel Gepäck Sie haben.» در مکالمه کاری هر دو طبیعی‌اند.","Es kommt darauf an, wann Sie fahren.","بستگی دارد کی سفر کنید."]
+],
+quiz:[
+["جمله درست:",["Das hängt davon ab, ob der Zug kommt pünktlich.","Das hängt davon ab, ob der Zug pünktlich kommt.","Das hängt ab davon, ob kommt der Zug."],1,"بعد از ob فعل آخر جمله است."],
+["«بستگی دارد» رسمی‌تر:",["Es kommt darauf an.","Es geht darauf.","Es steht darauf."],0,"Es kommt darauf an همان معنی را می‌دهد."],
+["کی این پاسخ حرفه‌ای است؟",["وقتی جواب را نمی‌دانی و حدس می‌زنی","وقتی جواب واقعاً به شرطی وابسته است","همیشه"],1,"شرط واقعی، نه فرار از جواب."]
+]},
+{id:"particles33",title:"ذره‌های معنایی: eben، halt، einfach",level:"B1–B2",intro:"نمک جمله آلمانی؛ این سه ذره معنی جمله را عوض نمی‌کنند، حس گوینده را نشان می‌دهند: پذیرش، تسلیم آرام یا سادگی.",
+cards:[
+["eben / halt","همینه که هست؛ چاره‌ای نیست","«Der Zug ist eben voll.» یعنی قطار شلوغ است دیگر، کاریش نمی‌شود کرد. halt جنوبی‌تر و محاوره‌ای‌تر است، eben خنثی‌تر. هر دو یعنی پذیرش واقعیت.","Es ist halt so, wir warten.","همینه که هست، صبر می‌کنیم."],
+["einfach","به‌سادگی؛ فقط همین کار را بکن","«Ruf ihn einfach an!» یعنی فقط زنگ بزن، سختش نکن. einfach جمله را سبک و بی‌تکلف می‌کند.","Frag einfach den Schaffner.","فقط از مهماندار بپرس."],
+["doch + eben","ترکیب تأکید و پذیرش","«Das habe ich doch eben gesagt!» یعنی همین الان گفتم که! doch برای یادآوری، eben برای «همین حالا».","Ich habe es doch eben erklärt.","همین الان توضیحش دادم که."]
+],
+quiz:[
+["«Der Zug ist eben voll» چه حسی دارد؟",["خشم شدید","پذیرش: همینه که هست","شادی"],1,"eben یعنی واقعیت را پذیرفته‌ای."],
+["«Ruf ihn einfach an!» یعنی:",["زنگ زدن سخت است","فقط زنگ بزن، سختش نکن","هرگز زنگ نزن"],1,"einfach کار را ساده نشان می‌دهد."],
+["halt بیشتر کجا شنیده می‌شود؟",["در قانون","در گفت‌وگوی روزمره، به‌ویژه جنوب","در ایمیل رسمی"],1,"halt محاوره‌ای است."]
+]},
+{id:"zwar34",title:"تفاوت zwar … aber با trotzdem",level:"B1",intro:"هر دو «با اینکه»‌اند، اما ساختارشان فرق دارد: zwar در جمله اول، aber در جمله دوم؛ trotzdem قید جمله دوم است و فعل را جابه‌جا می‌کند.",
+cards:[
+["zwar … aber","درست است که… اما…","«Der Zug ist zwar alt, aber sehr bequem.» اول یک نکته منفی را قبول می‌کنی، بعد نکته مثبت را می‌گویی. ترتیب کلمات عادی می‌ماند.","Die Arbeit ist zwar schwer, aber interessant.","کار درست است که سخت است، اما جالب است."],
+["trotzdem","با این حال (قید)","«Es regnet. Trotzdem gehen wir spazieren.» بعد از trotzdem فعل دوم می‌آید: Trotzdem gehen wir… نه Trotzdem wir gehen.","Er ist müde, trotzdem arbeitet er weiter.","خسته است، با این حال به کار ادامه می‌دهد."]
+],
+quiz:[
+["جمله درست:",["Trotzdem wir gehen spazieren.","Trotzdem gehen wir spazieren.","Wir trotzdem gehen spazieren."],1,"بعد از trotzdem فعل در جای دوم است."],
+["zwar … aber چه کار می‌کند؟",["اول قبول، بعد نکته مقابل","دو سؤال می‌پرسد","گذشته می‌سازد"],0,"امتیاز دادن و بعد جواب دادن."],
+["«Der Zug ist zwar alt, aber bequem» یعنی:",["قطار قدیمی و ناراحت است","قطار قدیمی است اما راحت است","قطار تازه است"],1,"zwar نکته منفی، aber نکته مثبت."]
+]},
+{id:"ausmachen35",title:"یک فعل، چند معنی: ausmachen",level:"A2–B1",intro:"ausmachen چهار چهره دارد؛ بافت جمله مشخص می‌کند کدام است. کنار einstellen، دومین فعل چندمعنایی مهم محل کار.",
+cards:[
+["das Licht ausmachen","خاموش کردن (چراغ، دستگاه)","«Mach bitte das Licht aus!» در کوپه و دفتر هر روز شنیده می‌شود. مخالفش anmachen است.","Er macht den Computer aus.","کامپیوتر را خاموش می‌کند."],
+["einen Termin ausmachen","قرار گذاشتن / هماهنگ کردن","«Wir machen einen Termin für Dienstag aus.» یعنی برای سه‌شنبه قرار می‌گذاریم.","Machen wir morgen einen Termin aus?","برای فردا قرار بگذاریم؟"],
+["Das macht nichts aus.","مهم نیست؛ اشکالی ندارد","وقتی کسی عذرخواهی می‌کند: «Entschuldigung! – Das macht nichts aus.» یعنی مهم نیست، راحت باش.","Das macht mir nichts aus.","برای من مهم نیست."],
+["Wie viel macht das aus?","مبلغش چقدر می‌شود؟","در مغازه و حسابداری: مجموع قیمت را می‌پرسی. «Das macht 20 Euro aus.»","Wie viel macht das zusammen aus?","مجموعش چقدر می‌شود؟"]
+],
+quiz:[
+["«Mach das Licht aus!» یعنی:",["چراغ را روشن کن","چراغ را خاموش کن","چراغ را بشکن"],1,"ausmachen یعنی خاموش کردن."],
+["«Wir machen einen Termin aus» یعنی:",["قرار را لغو می‌کنیم","قرار می‌گذاریم","دیر می‌رسیم"],1,"Termin ausmachen یعنی هماهنگ کردن قرار."],
+["کسی عذرخواهی می‌کند؛ جواب آرام:",["Das macht nichts aus.","Das macht Licht aus.","Das macht Termin aus."],0,"یعنی مهم نیست، اشکالی ندارد."],
+["«Wie viel macht das aus?» کجا گفته می‌شود؟",["در خواب","هنگام پرداخت و حساب","در قطار خواب"],1,"مجموع مبلغ را می‌پرسد."]
+]}
+];
+
+var cur=null;
+function renderHome(){
+ body.innerHTML="<p class='mini'>"+fa(SECTIONS.length)+" بخش تازه؛ هر بخش کارت، شنیدن عادی و آهسته، ذخیره در جعبه مرور و تمرین فوری دارد.</p>"+
+ "<div class='hub-list'>"+SECTIONS.map(function(s,i){
+  return "<button class='hub-item' data-qsec='"+i+"'><b>"+esc(s.title)+"</b><span>"+esc(s.level)+" · "+fa(s.cards.length)+" کارت · "+fa(s.quiz.length)+" تمرین</span></button>";}).join("")+"</div>";
+ body.querySelectorAll("[data-qsec]").forEach(function(b){b.onclick=function(){cur=SECTIONS[+b.getAttribute("data-qsec")];renderSection(cur);};});
+}
+function renderSection(sec){
+ body.innerHTML="<button class='back-btn' id='queueHome'>→ همه بخش‌ها</button>"+
+ "<h3>"+esc(sec.title)+" <small>"+esc(sec.level)+"</small></h3><p>"+esc(sec.intro)+"</p>"+
+ sec.cards.map(function(c,i){return "<div class='phrase-card' style='padding:14px;margin:10px 0'>"+
+  "<div dir='ltr' style='text-align:left;font-weight:900;font-size:1.05rem'>"+esc(c[0])+"</div>"+
+  "<div>"+esc(c[1])+"</div>"+(c[2]?"<p class='mini' style='white-space:pre-line'>"+esc(c[2])+"</p>":"")+
+  (c[3]?"<div dir='ltr' style='text-align:left'>"+esc(c[3])+"</div><div class='mini'>"+esc(c[4]||"")+"</div>":"")+
+  "<div class='row'><button class='chip' data-qspeak='"+i+"'>🔊 گوش کن</button>"+
+  "<button class='chip' data-qslow='"+i+"'>🐢 آهسته</button>"+
+  "<button class='chip' data-qsave='"+i+"'>"+(saved(c[0])?"✓ در مرور":"＋ ذخیره در مرور")+"</button></div></div>";}).join("")+
+ (sec.extra||"")+
+ "<h4>تمرین فوری</h4>"+sec.quiz.map(function(q,qi){
+  return "<div class='phrase-card' style='padding:14px;margin:10px 0'><b>"+fa(qi+1)+". "+esc(q[0])+"</b>"+
+  q[1].map(function(opt,oi){return "<div><button class='chip' data-qq='"+qi+"' data-qo='"+oi+"' style='margin:4px 0'>"+esc(opt)+"</button></div>";}).join("")+
+  "<p class='mini' id='qFeed"+qi+"'></p></div>";}).join("");
+ document.getElementById("queueHome").onclick=function(){cur=null;renderHome();window.scrollTo({top:0,behavior:"instant"});};
+ body.querySelectorAll("[data-qspeak]").forEach(function(b){b.onclick=function(){var c=sec.cards[+b.getAttribute("data-qspeak")];speakQ(c[3]||c[0],false);};});
+ body.querySelectorAll("[data-qslow]").forEach(function(b){b.onclick=function(){var c=sec.cards[+b.getAttribute("data-qslow")];speakQ(c[3]||c[0],true);};});
+ body.querySelectorAll("[data-qsave]").forEach(function(b){b.onclick=function(){var c=sec.cards[+b.getAttribute("data-qsave")];saveW(c[0],c[1]);b.textContent="✓ در مرور";};});
+ body.querySelectorAll("[data-qdlg]").forEach(function(b){b.onclick=function(){
+  var lines=body.querySelectorAll("[data-qdlg]");var idx=+b.getAttribute("data-qdlg");
+  var card=b.closest(".phrase-card");var de=card.querySelector("[dir='ltr']").textContent;
+  speakQ(de,false,b.getAttribute("data-qf")==="f");};});
+ body.querySelectorAll("[data-qstory]").forEach(function(b){b.onclick=function(){
+  var out=document.getElementById("qStoryOut");var k=b.getAttribute("data-qstory");
+  out.textContent=k==="b"?"نه! قانون طلایی: Keine Buchung ohne Beleg. بدون سند ثبت نکن؛ اول سند را پیدا کن یا نسخه دوم بگیر.":
+   (k==="a"?"آفرین؛ اول جست‌وجو در ایمیل و پوشه‌های دیگر، بعد اگر نبود از فروشنده نسخه دوم بخواه.":"درست است؛ نسخه دوم سند از فروشنده، راه رسمی و امن است.");};});
+ [["qWrite","qWriteCount"],["qDiary","qDiaryCount"]].forEach(function(pair){
+  var ta=document.getElementById(pair[0]);if(!ta)return;
+  ta.oninput=function(){var n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+   document.getElementById(pair[1]).textContent=fa(n);};});
+ body.querySelectorAll("[data-qq]").forEach(function(b){b.onclick=function(){
+  var qi=+b.getAttribute("data-qq"),oi=+b.getAttribute("data-qo"),q=sec.quiz[qi];
+  var feed=document.getElementById("qFeed"+qi);
+  if(oi===q[2]){feed.textContent="✓ درست است. "+q[3];
+   if(window.state){window.state.xp=(window.state.xp||0)+2;if(typeof saveProgress==="function")saveProgress();}}
+  else feed.textContent="✗ نه؛ دوباره فکر کن. "+q[3];};});
+ window.scrollTo({top:0,behavior:"instant"});
+}
+function openQueue(){if(typeof showOnly==="function")showOnly("queueView");renderHome();window.scrollTo({top:0,behavior:"instant"});}
+window.openQueue=openQueue;
+var back=document.getElementById("queueBack");
+if(back)back.onclick=function(){showOnly("practiceView");};
+var hub=document.querySelector("#practiceView .hub-list");
+if(hub&&!document.getElementById("queueHub")){
+ var b=document.createElement("button");b.className="hub-item";b.id="queueHub";b.type="button";
+ b.innerHTML="<b>بسته تازه: از حسابداری تا اصطلاح</b><span>حسابداری مالی، کارت تکنیک پرستاری، خواندن و نوشتن B1، دفترچه شیفت و نه بخش زبان واقعی</span>";
+ b.onclick=openQueue;hub.insertBefore(b,hub.firstChild);
 }
 })();
 </script>
