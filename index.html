@@ -10248,7 +10248,7 @@ function nativeHtml(career){
    var answered=st.nativeQuiz[career+"-"+i];
    var opts=i%2===0?[pr[1],pr[0]]:[pr[0],pr[1]];
    var rightIdx=opts.indexOf(pr[1]);
-   h+="<div class=\"ladder-q\"><b>سؤال "+faNum(i+1)+":</b> کدام نسخه در گفت‌وگوی روزمرهٔ محل کار طبیعی‌تر است؟";
+   h+="<div class=\"ladder-q\"><b>سؤال <bdi>"+faNum(i+1)+":</bdi></b> کدام نسخه در گفت‌وگوی روزمرهٔ محل کار طبیعی‌تر است؟";
    opts.forEach(function(o,oi){
      var cls="ladder-opt";
      if(answered!=null){if(oi===rightIdx)cls+=" right";else if(oi===answered)cls+=" wrong";}
@@ -10317,7 +10317,7 @@ function particlesHtml(){
  h+="</div>";
  PARTICLE_QUIZ.forEach(function(q,qi){
    var answered=(st.particleQuiz||{})[qi];
-   h+="<div class=\"ladder-q\"><b>سؤال "+faNum(qi+1)+":</b> "+esc(q[0]);
+   h+="<div class=\"ladder-q\"><b>سؤال <bdi>"+faNum(qi+1)+":</bdi></b> "+esc(q[0]);
    q[1].forEach(function(o,oi){
      var cls="ladder-opt";
      if(answered!=null){if(oi===q[2])cls+=" right";else if(oi===answered)cls+=" wrong";}
@@ -10335,7 +10335,7 @@ function quizHtml(l){
    /* چرخش قطعی گزینه‌ها تا جواب همیشه اول نباشد */
    var rot=qi%3;opts=opts.slice(rot).concat(opts.slice(0,rot));
    var answered=st.quiz[l.id+"-"+qi];
-   var h="<div class=\"ladder-q\"><b>سؤال "+faNum(qi+1)+":</b> کدام جمله سطح <b dir=\"ltr\">"+step[0]+"</b> این نردبان است؟";
+   var h="<div class=\"ladder-q\"><b>سؤال <bdi>"+faNum(qi+1)+":</bdi></b> کدام جمله سطح <b dir=\"ltr\">"+step[0]+"</b> این نردبان است؟";
    opts.forEach(function(oi){
      var cls="ladder-opt";
      if(answered!=null){if(oi===stepIdx)cls+=" right";else if(oi===answered)cls+=" wrong";}
