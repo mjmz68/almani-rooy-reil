@@ -9009,7 +9009,8 @@ function openCareer(i){
         var due=st[key(it)+"|due"];
         return !!(due && due<=now); /* known returns only at long-term due date */
       }); }
-    function render(){
+  
+  function render(){
       var vis=visible(), st=cwStore(), known=items.filter(function(it){return st[key(it)]===1;}).length;
       var count=root.querySelector("[data-cw-count]"), bar=root.querySelector("[data-cw-bar]"), body=root.querySelector("[data-cw-body]");
       if(count)count.textContent=faNum(known)+" از "+faNum(items.length)+" واژه را بلدی · "+faNum(vis.length)+" واژه در این نما";
@@ -14591,7 +14592,7 @@ html[data-theme="dark"] .lex-stat b{color:#ffd27a}
  display:none;align-items:center;justify-content:center;font-size:1.25rem;font-family:inherit}
 .lex-clear.visible{display:flex}
 .lex-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-.lex-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;
+.lex-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px;
  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow)}
 .lex-tabs button{border:0;border-radius:13px;min-height:48px;padding:10px 4px;background:transparent;
  color:var(--ink);font:inherit;font-weight:900;cursor:pointer;min-width:0;line-height:1.45}
@@ -14649,7 +14650,21 @@ html[data-theme="dark"] .lex-form-msg{color:#86efac}
  border-radius:999px;overflow:hidden}
 .lex-card-prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber))}
 .lex-card-prog small{display:block;margin-top:5px;color:var(--muted);font-weight:800}
-@media(max-width:560px){.lex-tabs button{font-size:.86rem}.lex-stat b{font-size:1.3rem}}
+.lex-flash{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:22px 18px;margin-top:14px;text-align:center;box-shadow:var(--shadow);cursor:pointer;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.lex-flash .fc-count{color:var(--muted);font-weight:800;font-size:.86rem}
+.lex-flash .fc-de{direction:ltr;font-size:1.7rem;font-weight:900;overflow-wrap:break-word}
+.lex-flash .fc-fa{font-size:1.15rem;font-weight:800;line-height:1.9}
+.lex-flash .fc-hint{color:var(--muted);font-weight:700;font-size:.9rem}
+.lex-flash-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.lex-src{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+@media(min-width:720px){.lex-src{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lex-src a{display:block;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+.lex-src b{display:block;margin-bottom:5px}
+.lex-src span{color:var(--muted);font-weight:700;line-height:1.9;font-size:.92rem}
+.lex-note{background:var(--amber-soft,#fdf0d5);border:1.5px solid var(--amber);border-radius:16px;padding:14px 16px;margin-top:14px;line-height:2;font-weight:700}
+html[data-theme="dark"] .lex-note{background:rgba(232,163,23,.12)}
+
+@media(max-width:560px){.lex-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.lex-tabs button{font-size:.86rem}.lex-stat b{font-size:1.3rem}}
 </style>
 <script>
 /* lexicon-v1 logic: search / bookmark / known / own words on real app data */
@@ -14686,7 +14701,7 @@ html[data-theme="dark"] .lex-form-msg{color:#86efac}
     customWords().forEach(function(c){
       var i=0;CAREER_TRACKS.forEach(function(m,j){if(m[0]===c.trackId)i=j;});
       out.unshift({id:"w:custom|"+c.id,trackIdx:i,trackId:"custom",trackFa:"واژه شخصی من",
-        de:c.de,fa:c.fa,extra:"",art:artOf(c.de),wip:false,custom:true,customId:c.id});
+        de:c.de,fa:c.fa,extra:[c.pl,c.lvl].filter(Boolean).join(" · "),art:artOf(c.de),wip:false,custom:true,customId:c.id});
     });
     return out;
   }
@@ -14729,7 +14744,9 @@ html[data-theme="dark"] .lex-form-msg{color:#86efac}
     +'<nav class="lex-tabs" aria-label="بخش‌های دایره‌المعارف">'
     +'<button type="button" data-lex-tab="paths" class="active">مسیرهای شغلی</button>'
     +'<button type="button" data-lex-tab="saved">نشان‌شده‌ها</button>'
-    +'<button type="button" data-lex-tab="add">افزودن واژه</button></nav>'
+    +'<button type="button" data-lex-tab="flash">مرور کارتی</button>'
+    +'<button type="button" data-lex-tab="add">افزودن واژه</button>'
+    +'<button type="button" data-lex-tab="sources">منابع رسمی</button></nav>'
     +'<div class="lex-chips" id="lexChips" aria-label="فیلتر نتیجه‌ها">'
     +'<button type="button" class="lex-chip active" data-lex-filter="all">همه</button>'
     +'<button type="button" class="lex-chip" data-lex-filter="der"><span class="de">der</span></button>'
@@ -14740,7 +14757,7 @@ html[data-theme="dark"] .lex-form-msg{color:#86efac}
     +'<div id="lexBody"></div>';
   wrap.insertBefore(panel,grid);
 
-  var state={tab:"paths",filter:"all",query:""};
+  var state={tab:"paths",filter:"all",query:"",fcIdx:0,fcFlip:false,fcScope:"all"};
   var body=document.getElementById("lexBody");
   var searchInput=document.getElementById("lexSearch");
   var clearBtn=document.getElementById("lexClear");
@@ -14848,6 +14865,10 @@ html[data-theme="dark"] .lex-form-msg{color:#86efac}
       +'<option value="">بدون آرتیکل / فعل</option></select></div>'
       +'<div class="lex-field"><label for="lexInDe">واژه آلمانی *</label>'
       +'<input id="lexInDe" class="ltr" type="text" placeholder="Computer" required></div>'
+      +'<div class="lex-field"><label for="lexInPl">جمع آلمانی</label>'
+      +'<input id="lexInPl" class="ltr" type="text" placeholder="die Computer"></div>'
+      +'<div class="lex-field"><label for="lexInLvl">سطح</label>'
+      +'<select id="lexInLvl"><option value="">نامشخص</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></div>'
       +'<div class="lex-field"><label for="lexInFa">معنی فارسی *</label>'
       +'<input id="lexInFa" type="text" placeholder="رایانه" required></div>'
       +'</div>'
@@ -14866,12 +14887,64 @@ html[data-theme="dark"] .lex-form-msg{color:#86efac}
       if(!de||!faText)return;
       if(art&&artOf(de)!==art)de=art+" "+de;
       var list=customWords();
-      list.unshift({id:"c"+Date.now(),de:de,fa:faText,trackId:trackId,ts:Date.now()});
+      list.unshift({id:"c"+Date.now(),de:de,fa:faText,trackId:trackId,pl:document.getElementById("lexInPl").value.trim(),lvl:document.getElementById("lexInLvl").value,ts:Date.now()});
       write(CUSTOM_KEY,list);
       updateStats();renderAdd();
       var msg=document.getElementById("lexAddMsg");
       if(msg)msg.textContent="ذخیره شد؛ الان در جستجو هم پیدا می‌شود.";
     });
+  }
+  function renderFlash(){
+    var bm=bookmarks();
+    var deck=allWords().filter(function(w){
+      if(state.fcScope==="saved"&&!bm[w.id])return false;
+      if(state.fcScope==="unknown"&&isKnown(w))return false;
+      return true;});
+    if(state.fcIdx>=deck.length)state.fcIdx=0;
+    var w=deck[state.fcIdx];
+    body.innerHTML=
+      '<div class="lex-chips" aria-label="محدوده مرور کارتی">'
+      +'<button type="button" class="lex-chip'+(state.fcScope==="all"?" active":"")+'" data-lex-scope="all">همه واژه‌ها</button>'
+      +'<button type="button" class="lex-chip'+(state.fcScope==="saved"?" active":"")+'" data-lex-scope="saved">نشان‌شده‌ها</button>'
+      +'<button type="button" class="lex-chip'+(state.fcScope==="unknown"?" active":"")+'" data-lex-scope="unknown">هنوز بلد نیستم</button></div>'
+      +(w?'<div class="lex-flash" id="lexFlashCard" role="button" tabindex="0" aria-label="کارت مرور؛ برای دیدن معنی بزن">'
+        +'<div class="fc-count">'+fa(state.fcIdx+1)+' از '+fa(deck.length)+' · '+esc(w.trackFa)+'</div>'
+        +'<div class="fc-de">'+esc(w.de)+'</div>'
+        +(state.fcFlip?'<div class="fc-fa">'+esc(w.fa)+'</div>'+(w.extra?'<div class="fc-hint" dir="ltr">'+esc(w.extra)+'</div>':"")
+                      :'<div class="fc-hint">برای دیدن معنی فارسی روی کارت بزن</div>')
+        +'</div>'
+        +'<div class="lex-flash-controls">'
+        +'<button type="button" class="lex-act" data-lex-fc="prev">قبلی</button>'
+        +'<button type="button" class="lex-act" data-lex-speak="'+esc(w.de)+'">تلفظ</button>'
+        +'<button type="button" class="lex-act'+(isKnown(w)?" on-known":"")+'" data-lex-known="'+esc(w.id)+'">'+(isKnown(w)?"✓ بلدم":"بلدم")+'</button>'
+        +'<button type="button" class="lex-act" data-lex-fc="next">بعدی</button></div>'
+       :'<div class="lex-empty" style="margin-top:14px">در این محدوده کارتی نیست.<br>اول چند واژه را نشان کن یا محدوده را روی «همه واژه‌ها» بگذار.</div>');
+    bindActions();
+    body.querySelectorAll("[data-lex-scope]").forEach(function(b){
+      b.onclick=function(){state.fcScope=b.getAttribute("data-lex-scope");
+        state.fcIdx=0;state.fcFlip=false;render();};});
+    body.querySelectorAll("[data-lex-fc]").forEach(function(b){
+      b.onclick=function(){
+        if(b.getAttribute("data-lex-fc")==="next")state.fcIdx=(state.fcIdx+1)%Math.max(1,deck.length);
+        else state.fcIdx=(state.fcIdx-1+deck.length)%Math.max(1,deck.length);
+        state.fcFlip=false;render();};});
+    var card=document.getElementById("lexFlashCard");
+    if(card){card.onclick=function(){state.fcFlip=!state.fcFlip;render();};
+      card.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();state.fcFlip=!state.fcFlip;render();}};}
+  }
+  function renderSources(){
+    var links=[
+      ["Make it in Germany — مشاغل کمبود نیرو","https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card","فهرست رسمی گروه‌های شغلی کمبود نیرو برای کارت آبی و کارت شانس. کمبود نیرو به گروه شغلی دقیق مربوط است، نه به یک حوزه کلی."],
+      ["اداره کار فدرال — طبقه‌بندی مشاغل KldB","https://statistik.arbeitsagentur.de/DE/Navigation/Grundlagen/Klassifikationen/Klassifikation-der-Berufe/KldB2010-Fassung2020/Onlineausgabe-KldB-2010-Fassung2020/Onlineausgabe-KldB-2010-Fassung2020-Nav.html","طبقه‌بندی رسمی مشاغل آلمان. کد صفر در این طبقه‌بندی نظامی است؛ برای عنوان دقیق شغلت همین‌جا جستجو کن."],
+      ["Anerkennung in Deutschland — ارزیابی مدرک","https://www.anerkennung-in-deutschland.de/html/en/pro/faq.php","مرجع رسمی معادل‌سازی مدرک و نظام‌مند بودن شغل‌هایی مثل پزشکی، پرستاری و معماری."],
+      ["ESCO — پایگاه مشاغل اتحادیه اروپا","https://esco.ec.europa.eu/de/use-esco/download","داده چندزبانه مشاغل و مهارت‌ها برای مقایسه عنوان و مهارت شغلی."],
+      ["Lunes — واژه‌های شغلی","https://lunes.app/","واژه تخصصی مشاغل با تصویر و صدا؛ بخشی از واژه‌های مجاز اپ از همین منبع آمده است."],
+      ["DW — آلمانی در محل کار","https://learngerman.dw.com/de/deutsch-im-job-profis-gesucht/c-39902336","تمرین و گفت‌وگوی محل کار در سطح B1؛ برای تمرین شخصی، نه کپی در اپ."],
+      ["Goethe — آلمانی در محل کار","https://www.goethe.de/de/spr/ueb/daa.html","تمرین ارتباط حرفه‌ای و ایمیل‌نویسی؛ برای تمرین شخصی، نه کپی در اپ."]
+    ];
+    body.innerHTML='<div class="lex-note">نشان «کمبود نیرو» را به کل یک حوزه نمی‌چسبانیم. فهرست رسمی بر اساس گروه شغلی دقیق و کد ISCO است؛ قبل از تصمیم مهاجرتی، عنوان دقیق شغل و مدرکت را در منبع رسمی بررسی کن.</div>'
+      +'<div class="lex-src">'+links.map(function(l){
+        return '<a href="'+l[1]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+'</b><span>'+esc(l[2])+'</span></a>';}).join("")+'</div>';
   }
   function render(){
     updateStats();
@@ -14884,6 +14957,8 @@ html[data-theme="dark"] .lex-form-msg{color:#86efac}
     wrap.classList.toggle("lex-hide-grid",searching||state.tab!=="paths");
     if(searching)renderResults();
     else if(state.tab==="saved")renderSaved();
+    else if(state.tab==="flash")renderFlash();
+    else if(state.tab==="sources")renderSources();
     else if(state.tab==="add")renderAdd();
     else body.innerHTML="";
   }
