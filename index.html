@@ -1153,12 +1153,23 @@ color:#231600;border-color:#c77400;box-shadow:0 3px 0 #c77400}
 .ex.answered .opt,.news-q.answered .opt{cursor:default}
 .opt:disabled{opacity:1}
 </style>
+
+<style>
+/* account-move-v1 */
+#accountOpen{gap:6px}
+#accountView .account-card{margin-top:14px}
+.account-card .account-head h2{color:#f2f7fb}
+@media(max-width:520px){#accountOpen{padding:6px 11px}#accountOpen .account-open-label{display:none}
+ .app-controls-inner{gap:8px;padding:10px 12px}.brand{font-size:1.02rem}
+ #themeToggle{padding:6px 11px}#themeLabel{display:none}}
+</style>
 </head>
 <body>
 
 <div class="app-controls" role="region" aria-label="تنظیمات تم">
   <div class="app-controls-inner">
     <div class="ctl-group"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19c5-9 11-9 16-14"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="5" r="2"/></svg></span><strong class="brand">آلمانی برای کار</strong><span class="brand-de">Deutsch für den Beruf</span></div><div class="ctl-group">
+      <button class="pill-btn" id="accountOpen" type="button" aria-label="حساب کاربری"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span class="account-open-label">حساب من</span></button>
       <button class="pill-btn" id="themeToggle" aria-pressed="false" aria-label="تغییر تم روز و شب">
         <span id="themeIcon" aria-hidden="true"></span><span id="themeLabel">حالت شب</span>
       </button>
@@ -1208,15 +1219,6 @@ color:#231600;border-color:#c77400;box-shadow:0 3px 0 #c77400}
       </div>
     </section>
 
-<!-- auth-ui-v1 -->
-<section class="account-card" id="accountCard" aria-label="حساب کاربری">
-  <div class="account-head">
-    <div class="account-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></div>
-    <div><h2>حساب کاربری تو</h2><p id="accountSub">با ایمیل وارد شو؛ بدون رمز عبور. پیشرفتت روی همهٔ دستگاه‌هایت می‌ماند.</p></div>
-  </div>
-  <div class="account-chips" aria-hidden="true"><span>بدون رمز عبور</span><span>همگام‌سازی پیشرفت</span><span>هفتهٔ آزمایشی روی حساب</span></div>
-  <div class="account-body" id="accountBody"></div>
-</section>
 <section class="news-card" aria-label="خبر امروز آلمانی"><div class="news-art" aria-hidden="true"><svg viewBox="0 0 400 118" preserveAspectRatio="none"><path d="M0 92 C90 60 150 104 230 66 S350 30 400 44" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="230" cy="66" r="7" fill="#e8a317"/><circle cx="60" cy="78" r="5" fill="#fff"/><circle cx="340" cy="40" r="5" fill="#fff"/></svg></div><div class="news-body"><h2 class="section" style="margin-top:0">خبر امروز آلمانی</h2><p class="section-sub" id="newsHomeSub">یک خبر کوتاه در سه سطح A1، A2 و B1؛ با صدا، واژه و سؤال. هر روز خبر تازه.</p><div class="levels" aria-hidden="true"><span class="on">A1</span><span>A2</span><span>B1</span></div><button class="ctl" id="newsOpen" type="button">خواندن خبر امروز</button></div></section>
 <section class="career-card" aria-label="مسیرهای شغلی آلمان">
       <h2 class="section" style="margin-top:0">آلمانی برای کار در آلمان</h2>
@@ -1258,6 +1260,19 @@ color:#231600;border-color:#c77400;box-shadow:0 3px 0 #c77400}
 </div>
 
 
+<!-- account-move-v1 -->
+<div id="accountView" class="hidden"><div class="wrap" style="padding-top:10px">
+<button class="back-btn" id="accountBack" type="button">→ برگشت</button>
+<!-- auth-ui-v1 -->
+<section class="account-card" id="accountCard" aria-label="حساب کاربری">
+  <div class="account-head">
+    <div class="account-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></div>
+    <div><h2>حساب کاربری تو</h2><p id="accountSub">با ایمیل وارد شو؛ بدون رمز عبور. پیشرفتت روی همهٔ دستگاه‌هایت می‌ماند.</p></div>
+  </div>
+  <div class="account-chips" aria-hidden="true"><span>بدون رمز عبور</span><span>همگام‌سازی پیشرفت</span><span>هفتهٔ آزمایشی روی حساب</span></div>
+  <div class="account-body" id="accountBody"></div>
+</section>
+</div></div>
 <div id="grammarView" class="hidden"><div class="wrap" style="padding-top:10px">
 <button class="back-btn" id="grammarBack">→ برگشت</button>
 <div class="lesson-head"><h2>گرامر کامل A1</h2><div class="de">Grammatik A1 komplett</div><p id="grammarProgress"></p></div>
@@ -8920,7 +8935,7 @@ function resetDetails(){
   });
 }
 function showOnly(id){
-  ["homeView","practiceView","lessonView","grammarView","careerView","writingView","jobsView","pairView","courseView","premiumView","newsView","p0SpeakingView","missionView","storyView","ladderView","telcView","batchView","smartView","queueView","roadmapView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
+  ["homeView","practiceView","lessonView","grammarView","careerView","writingView","jobsView","pairView","courseView","premiumView","newsView","p0SpeakingView","missionView","storyView","ladderView","telcView","batchView","smartView","queueView","roadmapView","accountView"].forEach(function(x){ $(x).classList.toggle("hidden",x!==id); });
   var navMap={homeView:"navHome",careerView:"navCareers",courseView:"navCourse",lessonView:"navCourse",practiceView:"navPractice",grammarView:"navPractice",writingView:"navPractice",jobsView:"navPractice",pairView:"navPractice",premiumView:"navPremium",newsView:"navPractice",p0SpeakingView:"navPractice",missionView:"navPractice",storyView:"navPractice",ladderView:"navPractice",telcView:"navPractice",batchView:"navPractice",smartView:"navPractice",queueView:"navPractice",roadmapView:"navCourse"};
   document.querySelectorAll(".bnav").forEach(function(b){var on=b.id===navMap[id];b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   resetDetails();
@@ -12369,9 +12384,7 @@ function onSignedIn(j,justLoggedIn){
 }
 window.__claimTrial=function(){
   if(!me){
-    showOnly("homeView");
-    var card=document.getElementById("accountCard");
-    if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+    showOnly("accountView");
     msg("info","برای هفتهٔ آزمایشی اول با ایمیل وارد شو تا روی حسابت فعال شود و با تعویض گوشی از بین نرود.");
     return;
   }
@@ -12627,12 +12640,10 @@ function arrangeHome(){
  var lib=document.createElement("details"); lib.className="rm-lib"; lib.id="rmLibrary";
  lib.innerHTML='<summary>کتابخانه و همه بخش‌ها</summary><p class="mini">هیچ بخشی حذف نشده؛ برنامه امروز، مأموریت، پیشرفت، خبر، شغل‌ها، مرور و واژه‌نامه، نوشتن، مسیر کامل، گرامر و درس‌های پایه همه اینجایند.</p>';
  wrap.insertBefore(lib,short.nextSibling);
- var account=$("accountCard");
  Array.prototype.slice.call(wrap.children).forEach(function(ch){
-   if(ch===today||ch===short||ch===lib||ch===account)return;
+   if(ch===today||ch===short||ch===lib)return;
    lib.appendChild(ch);
  });
- if(account)wrap.appendChild(account);
  $("rmShortMap").onclick=function(){renderRoadmap();showOnly("roadmapView");};
  $("rmShortNews").onclick=function(){var b=$("newsOpen");if(b)b.click();};
  $("rmShortMission").onclick=function(){goNode("hub:mission");};
@@ -13712,5 +13723,15 @@ window.__sdOpen=function(){start();};
 })();
 </script>
 
+
+<script>
+/* account-move-v1 */
+(function(){
+ var open=document.getElementById("accountOpen");
+ if(open)open.addEventListener("click",function(){showOnly("accountView");});
+ var back=document.getElementById("accountBack");
+ if(back)back.addEventListener("click",function(){showOnly("homeView");if(typeof updateProgress==="function")updateProgress();});
+})();
+</script>
 </body>
 </html>
