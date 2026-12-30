@@ -1152,6 +1152,49 @@ color:#231600;border-color:#c77400;box-shadow:0 3px 0 #c77400}
 .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .ex.answered .opt,.news-q.answered .opt{cursor:default}
 .opt:disabled{opacity:1}
+
+/* affect-patterns-v1 */
+.af-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  border:1.5px dashed var(--line);border-radius:var(--radius);background:var(--surface2);
+  padding:22px 18px;margin:12px 0;color:var(--muted);line-height:1.9}
+.af-empty .af-ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--chip);color:var(--teal);font-size:1.35rem;font-weight:900}
+.af-empty b{color:var(--ink);font-size:1.02rem}
+.af-empty p{margin:0;font-size:.92rem}
+.af-think{display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--ink);
+  border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-weight:800;font-size:.92rem}
+.af-think i{width:8px;height:8px;border-radius:50%;background:var(--teal);
+  animation:afPulse 1s ease-in-out infinite}
+.af-think i:nth-child(2){animation-delay:.15s;background:var(--amber)}
+.af-think i:nth-child(3){animation-delay:.3s}
+@keyframes afPulse{0%,100%{transform:scale(.7);opacity:.45}50%{transform:scale(1.25);opacity:1}}
+.af-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px 18px;margin:0 0 18px}
+.af-card h3{margin:0 0 6px;font-size:1.05rem}
+.af-card .af-sub{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.9}
+.af-changes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.af-changes li{display:flex;gap:10px;align-items:flex-start;line-height:1.85;font-size:.95rem}
+.af-changes .af-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:9px;background:var(--amber)}
+.af-changes li:nth-child(2) .af-dot{background:var(--teal)}
+.af-changes li:nth-child(3) .af-dot{background:var(--navy2)}
+.af-changes li:nth-child(4) .af-dot{background:var(--green)}
+.af-decide{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.af-choice{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
+  border-radius:14px;padding:14px 12px;font:inherit;font-weight:900;cursor:pointer;line-height:1.7;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.af-choice small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+.af-choice:hover{border-color:var(--teal);transform:translateY(-2px)}
+.af-choice:active{transform:translateY(0) scale(.98)}
+.af-done{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.af-link{background:none;border:0;color:var(--teal);font:inherit;font-weight:900;cursor:pointer;padding:6px 2px}
+.af-rise{animation:afRise .45s ease both}
+@keyframes afRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .af-think i,.af-rise{animation:none}
+  .af-choice{transition:none}
+  .af-choice:hover{transform:none}
+}
+
 </style>
 
 <style>
@@ -1263,6 +1306,23 @@ color:#231600;border-color:#c77400;box-shadow:0 3px 0 #c77400}
   <div class="wrap">
     
     <section class="today-card" id="todayPlanCard" aria-label="برنامه امروز من"><div id="todayPlanBody"></div></section>
+<section class="af-card af-rise" id="afDecideCard" aria-label="تصمیم امروز">
+  <h3>تصمیم امروز</h3>
+  <p class="af-sub">امروز اول کدام؟ یک ضربه کافی است؛ بقیه برنامه سر جایش می‌ماند.</p>
+  <div id="afDecideBody"></div>
+</section>
+<section class="af-card af-rise hidden" id="afChangesCard" aria-label="چه تازه است">
+  <h3>چه تازه است؟</h3>
+  <p class="af-sub">تغییرهای تازه اپ، کوتاه و بدون تبلیغ:</p>
+  <ul class="af-changes">
+    <li><span class="af-dot"></span><span><b>گفت‌وگوی زنده</b> در بخش گفتاری: سؤال، انتخاب جواب و بلند گفتن.</span></li>
+    <li><span class="af-dot"></span><span><b>حساب و اشتراک یکی شدند</b> و زیر دکمه آدمک رفتند؛ صفحه اول خلوت‌تر شد.</span></li>
+    <li><span class="af-dot"></span><span><b>دکمه مرور</b> جای اشتراک در نوار پایین نشست؛ مرور کار هر روز است.</span></li>
+    <li><span class="af-dot"></span><span><b>فلش‌کارت درست شد:</b> «بلدم» از چرخه نزدیک بیرون می‌رود و فقط «هنوز نه» تکرار می‌شود.</span></li>
+  </ul>
+  <div class="af-done" style="margin-top:12px"><span class="mini">همین‌ها بود.</span>
+  <button class="af-link" id="afChangesClose" type="button">فهمیدم، ببند</button></div>
+</section>
 <section class="home-premium-banner hidden" id="homePremiumBanner" aria-label="دسترسی کامل"><div><strong>ادامهٔ مسیر با دسترسی کامل</strong><p class="mini">هفتهٔ آزمایشی رایگان و دسترسی ۳۰ یا ۹۰ روزه، بدون تمدید خودکار. پیشرفت و مرور همیشه رایگان می‌ماند.</p></div><button class="btn btn-amber" id="homePremiumBtn" type="button">دیدن اشتراک</button></section>
 <section class="mission-card" id="missionCard" aria-label="مأموریت شغلی روز"><div id="missionCardBody"></div></section>
 <section class="progress-card" aria-label="پیشرفت شما">
@@ -8651,9 +8711,12 @@ function queueMistake(v){
 function renderSrsStatus(){
   var el=$("srsStatus"); if(!el) return;
   var due=srsDueItems().length, total=Object.keys(state.srs).length;
+  if(!due && !total){
+    el.innerHTML='<span class="af-empty" style="margin:0"><span class="af-ico" aria-hidden="true">↻</span><b>جعبه مرور هنوز خالی است</b><p>«هنوز نه» در فلش‌کارت یا جواب غلط آرتیکل، واژه را اینجا می‌آورد تا سر موعد برگردد.</p></span>';
+    return;
+  }
   el.textContent = due ? faNum(due)+" واژه موعد مرور دارد؛ معنی را می‌بینی و آلمانی‌اش را تایپ می‌کنی."
-    : total ? "امروز موعدی نداری؛ "+faNum(total)+" واژه در صف مرور آینده است."
-    : "هنوز واژه‌ای در جعبه نیست؛ «هنوز نه» یا جواب غلط آرتیکل، واژه را اینجا می‌آورد.";
+    : "امروز موعدی نداری؛ "+faNum(total)+" واژه در صف مرور آینده است.";
 }
 function normDe(x){
   return (x||"").toLowerCase().trim().replace(/\s+/g," ")
@@ -8663,7 +8726,7 @@ var srsQueue=[], srsPos=0;
 function renderSrsCard(){
   var box=$("srsBox");
   if(srsPos>=srsQueue.length){
-    box.innerHTML='<p class="mini">مرور تمام شد ✓ واژه‌های درست در ۱، ۳، ۷ و ۲۱ روز آینده برمی‌گردند.</p>';
+    box.innerHTML='<div class="af-empty"><span class="af-ico" aria-hidden="true">✓</span><b>مرور تمام شد</b><p>واژه‌های درست در ۱، ۳، ۷ و ۲۱ روز آینده برمی‌گردند؛ امروز کار دیگری با این جعبه نداری.</p></div>';
     renderSrsStatus(); return;
   }
   var v=srsQueue[srsPos];
@@ -9063,7 +9126,9 @@ function openWriting(i){
   "<div class='lesson-nav'><button class='ctl' id='writingPrev'>→ ماژول قبلی</button><span class='nav-pos num'>"+faNum(i+1)+"/"+faNum(WRITING_MODULES.length)+"</span><button class='ctl' id='writingNext'>ماژول بعدی ←</button></div></section>";
   bindModuleExercises("writing",WRITING_MODULES);
   $("copyTemplate").addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(m[5]); $("copyTemplate").textContent="کپی شد ✓"; });
-  $("writingAnalyze").addEventListener("click",function(){ var fb=$("writingFeedback"); fb.className="feedback show ok"; fb.textContent=analyzeWriting($("writingText").value); });
+  $("writingAnalyze").addEventListener("click",function(){ var fb=$("writingFeedback"); var txt=$("writingText").value;
+  fb.className="feedback show"; fb.innerHTML='<span class="af-think" role="status"><i></i><i></i><i></i>دارم متن را بررسی می‌کنم…</span>';
+  setTimeout(function(){ fb.className="feedback show ok"; fb.textContent=analyzeWriting(txt); },650); });
   var checks={}; try{checks=JSON.parse(localStorage.getItem("writing-checks")||"{}");}catch(e){}
   document.querySelectorAll("[data-wcheck]").forEach(function(box){ box.checked=!!checks[box.getAttribute("data-wcheck")]; box.addEventListener("change",function(){ checks[box.getAttribute("data-wcheck")]=box.checked; localStorage.setItem("writing-checks",JSON.stringify(checks)); }); });
   $("writingPrev").disabled=i===0; $("writingNext").disabled=i===WRITING_MODULES.length-1;
@@ -9714,7 +9779,9 @@ function checkSpeaking(){
  if(score>=60&&typeof awardXp==="function")awardXp("p0-speaking|"+todayKey()+"|"+key,10);
  renderDashboard();
 }
-if($("p0SpeakCheck"))$("p0SpeakCheck").onclick=checkSpeaking;
+if($("p0SpeakCheck"))$("p0SpeakCheck").onclick=function(){ var fb=$("p0SpeakFeedback");
+  if(fb){ fb.className="feedback show"; fb.innerHTML='<span class="af-think" role="status"><i></i><i></i><i></i>دارم گفته‌ات را بررسی می‌کنم…</span>'; }
+  setTimeout(checkSpeaking,650); };
 
 /* ---- criteria-based writing feedback (transparent local heuristics) ---- */
 window.analyzeWriting=function(text){
@@ -13496,7 +13563,7 @@ function renderNotebook(){
    +'<select data-ps-note-tag="'+i+'" aria-label="برچسب موقعیت">'+TAGS.map(function(t){return '<option'+(n.tag===t?" selected":"")+'>'+t+'</option>';}).join("")+'</select>'
    +'<button class="ps-btn" type="button" data-ps-note-say="'+i+'">شنیدن</button>'
    +'<button class="ps-btn" type="button" data-ps-note-del="'+i+'">حذف</button></div>';}).join("")
-  :'<p class="ps-mini">دفترچه هنوز خالی است. از کارت واژه ذخیره کن یا همین‌جا دستی اضافه کن.</p>';
+  :'<div class="af-empty"><span class="af-ico" aria-hidden="true">✎</span><b>دفترچه هنوز خالی است</b><p>از کارت واژه ذخیره کن یا همین پایین دستی اضافه کن؛ واژه‌های خودت اینجا جمع می‌شوند.</p></div>';
  $("psNotebook").innerHTML=list
   +'<div class="ps-row"><input class="ps-input" id="psNoteDe" dir="ltr" placeholder="der Bahnsteig" aria-label="واژه آلمانی">'
   +'<input class="ps-input" id="psNoteFa" placeholder="معنی فارسی" aria-label="معنی فارسی">'
@@ -13843,6 +13910,51 @@ window.__sdOpen=function(){start();};
  var home=document.getElementById("navHome");
  if(home)home.addEventListener("click",function(){setTimeout(render,0);});
  window.__renderHomePremiumBanner=render;
+})();
+</script>
+
+<script>
+/* affect-patterns-v1 logic */
+(function(){
+  function today(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+  var body=document.getElementById("afDecideBody");
+  function renderDecide(){
+    if(!body) return;
+    var saved=null;
+    try{ saved=JSON.parse(localStorage.getItem("af-decide")||"null"); }catch(e){}
+    if(saved && saved.day===today()){
+      body.innerHTML='<div class="af-done"><span>امروز اول: <b>'+(saved.choice==="review"?"مرور واژه‌ها":"درس تازه")+'</b> ✓</span>'
+        +'<button class="af-link" id="afDecideAgain" type="button">عوضش کن</button></div>';
+      document.getElementById("afDecideAgain").onclick=function(){
+        try{localStorage.removeItem("af-decide");}catch(e){} renderDecide();
+      };
+      return;
+    }
+    body.innerHTML='<div class="af-decide">'
+      +'<button class="af-choice" id="afPickReview" type="button">مرور واژه‌ها<small>همان‌هایی که داری فراموش می‌کنی</small></button>'
+      +'<button class="af-choice" id="afPickLesson" type="button">درس تازه<small>قدم بعدی مسیر یادگیری</small></button></div>';
+    function pick(choice,targetId){
+      try{localStorage.setItem("af-decide",JSON.stringify({day:today(),choice:choice}));}catch(e){}
+      renderDecide();
+      var t=document.getElementById(targetId);
+      if(t) t.click();
+    }
+    document.getElementById("afPickReview").onclick=function(){pick("review","navReview");};
+    document.getElementById("afPickLesson").onclick=function(){pick("lesson","courseBtn");};
+  }
+  renderDecide();
+
+  var card=document.getElementById("afChangesCard");
+  if(card){
+    var seen=false;
+    try{ seen=localStorage.getItem("af-whatsnew-v1")==="1"; }catch(e){}
+    if(!seen) card.classList.remove("hidden");
+    var close=document.getElementById("afChangesClose");
+    if(close) close.onclick=function(){
+      card.classList.add("hidden");
+      try{localStorage.setItem("af-whatsnew-v1","1");}catch(e){}
+    };
+  }
 })();
 </script>
 </body>
